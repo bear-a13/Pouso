@@ -17,6 +17,7 @@ struct TelaLeitura: View {
     @State private var abertaEm = Date.now
     /// O registro de hoje, criado no "Terminei a leitura". Abre a tela 7.
     @State private var registroFeito: RegistroDoDia?
+    @State private var mostrarRecompensa = false
     @State private var ajustes = Ajustes.shared
     @State private var mostrarAparencia = false
     @State private var mostrarVersao = false
@@ -121,10 +122,13 @@ struct TelaLeitura: View {
             .sheet(isPresented: $mostrarAparencia) { AparenciaLeitura() }
             .sheet(isPresented: $mostrarVersao) { VersaoBiblia() }
             .navigationDestination(item: $registroFeito) { registro in
-                TelaOQueFicou(registro: registro) {
-                    aoTerminar()
-                    dismiss()
-                }
+                TelaOQueFicou(registro: registro) { mostrarRecompensa = true }
+                    .navigationDestination(isPresented: $mostrarRecompensa) {
+                        TelaRecompensa(registro: registro) {
+                            aoTerminar()
+                            dismiss()
+                        }
+                    }
             }
         }
         .preferredColorScheme(esquema)

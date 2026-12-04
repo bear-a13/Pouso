@@ -20,6 +20,29 @@ enum Registros {
         return try? contexto.fetch(busca).first
     }
 
+    /// Dias ativos seguidos com leitura feita, até hoje. Dias fora dos escolhidos não quebram.
+    /// Hoje ainda sem leitura não quebra (o dia não acabou).
+    static func sequencia(em contexto: ModelContext) -> Int {
+        let busca = FetchDescriptor<RegistroDoDia>(sortBy: [SortDescriptor(\.data)])
+        guard let registros = try? contexto.fetch(busca), let primeiro = registros.first?.data else { return 0 }
+        let feitos = Set(registros.filter { $0.status == .feito }.map(\.data))
+        let calendario = Calendar.current
+        let ativos = Ajustes.shared.dias
+        let hoje = calendario.startOfDay(for: .now)
+        var dia = hoje
+        var total = 0
+        while dia >= primeiro {
+            if feitos.contains(dia) {
+                total += 1
+            } else if ativos.contains(calendario.component(.weekday, from: dia)), dia != hoje {
+                break
+            }
+            guard let anterior = calendario.date(byAdding: .day, value: -1, to: dia) else { break }
+            dia = anterior
+        }
+        return total
+    }
+
     /// "Terminei a leitura": marca o dia como feito com o capítulo e o tempo de leitura.
     @discardableResult
     static func concluirLeitura(livro: String, capitulo: Int, duracao: TimeInterval,
