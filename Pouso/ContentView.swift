@@ -41,6 +41,9 @@ struct ContentView: View {
                         Pausa.zerarDia()
                         aviso = "Dia zerado: a pausa volta a valer hoje."
                     }
+                    Button("Refazer onboarding") {
+                        Ajustes.shared.onboardingConcluido = false
+                    }
                 }
                 .buttonStyle(.bordered)
             }

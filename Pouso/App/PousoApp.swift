@@ -3,10 +3,15 @@ import SwiftUI
 @main
 struct PousoApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State private var ajustes = Ajustes.shared
 
     var body: some Scene {
         WindowGroup {
-            Abas()
+            if ajustes.onboardingConcluido {
+                Abas()
+            } else {
+                Onboarding()
+            }
         }
     }
 }

@@ -11,26 +11,26 @@ struct DiaDaSemana: View {
     let estado: Estado
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 2) {
             Text(letra)
-                .font(.legenda)
-                .foregroundStyle(.texto2)
+                .font(.legenda.weight(.semibold))
             Text("\(numero)")
                 .font(.numeroCalendario)
-                .foregroundStyle(corDoNumero)
-                .frame(width: 40, height: 40)
-                .background { fundo }
         }
+        .foregroundStyle(corDoNumero)
+        .frame(maxWidth: .infinity, minHeight: 60)
+        .background { fundo }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Dia \(numero), \(descricao)")
     }
 
     @ViewBuilder private var fundo: some View {
+        let forma = RoundedRectangle(cornerRadius: 22)
         switch estado {
-        case .feito: Circle().fill(.freaks)
-        case .hoje: Circle().strokeBorder(.atos, lineWidth: 2)
-        case .futuro: Circle().fill(.card)
-        case .semLeitura: Circle().strokeBorder(.texto2, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+        case .feito: forma.fill(.freaks)
+        case .hoje: forma.strokeBorder(.atos, lineWidth: 2)
+        case .futuro: forma.fill(.card)
+        case .semLeitura: forma.strokeBorder(.texto2, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
         }
     }
 
@@ -54,7 +54,7 @@ struct DiaDaSemana: View {
 }
 
 #Preview {
-    HStack {
+    HStack(spacing: 6) {
         DiaDaSemana(letra: "D", numero: 29, estado: .feito)
         DiaDaSemana(letra: "S", numero: 30, estado: .semLeitura)
         DiaDaSemana(letra: "T", numero: 1, estado: .feito)

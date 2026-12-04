@@ -29,16 +29,9 @@ struct CardLeitura: View {
 
             if !feita {
                 Button(action: aoLer) {
-                    HStack {
-                        Text("Ler agora · 5 min")
-                        Spacer()
-                        Image(systemName: "arrow.right")
-                    }
-                    .font(.botao)
-                    .foregroundStyle(.acaoTexto)
-                    .padding(.horizontal, 20)
-                    .frame(minHeight: 52)
-                    .background(.sobreCor, in: .capsule)
+                    Text("\(Text("Ler agora").font(.botao).foregroundStyle(.acaoTexto)) \(Text("· 5 min").font(.subheadline).foregroundStyle(.texto))")
+                        .frame(maxWidth: .infinity, minHeight: 56)
+                        .background(.sobreCor, in: .capsule)
                 }
 
                 Button(action: aoLerNaBiblia) {

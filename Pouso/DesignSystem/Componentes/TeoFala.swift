@@ -1,15 +1,15 @@
 import SwiftUI
 
-/// Teo pequeno à esquerda + balão lilás com a fala. A seta abre a conversa.
+/// Teo à esquerda + balão lilás com bico apontando pra ele. A seta abre a conversa.
 struct TeoFala: View {
     let texto: String
     var aoAbrir: (() -> Void)?
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 8) {
-            TeoAvatar(tamanho: 44)
+        HStack(alignment: .bottom, spacing: 4) {
+            TeoAvatar(tamanho: 84)
 
-            HStack(alignment: .center, spacing: 12) {
+            HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Teo")
                         .font(.teoNome)
@@ -23,17 +23,35 @@ struct TeoFala: View {
 
                 if let aoAbrir {
                     Button(action: aoAbrir) {
-                        Image(systemName: "arrow.right")
-                            .font(.subheadline.weight(.bold))
-                            .frame(width: 36, height: 36)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.bold))
+                            .frame(width: 28, height: 28)
                             .background(Color.base.opacity(0.12), in: .circle)
                     }
                     .foregroundStyle(.base)
                     .accessibilityLabel("Conversar com o Teo")
                 }
             }
-            .padding(14)
-            .background(.hope, in: .rect(cornerRadii: .init(topLeading: 20, bottomLeading: 6, bottomTrailing: 20, topTrailing: 20)))
+            .padding(16)
+            .background(.hope, in: .rect(cornerRadius: 22))
+            .background(alignment: .bottomLeading) {
+                Bico()
+                    .fill(.hope)
+                    .frame(width: 18, height: 16)
+                    .offset(x: -8)
+            }
+        }
+    }
+}
+
+/// O bico do balão, no canto de baixo à esquerda, apontando pro Teo.
+private struct Bico: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: rect.maxX, y: rect.minY))
+            p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+            p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+            p.closeSubpath()
         }
     }
 }

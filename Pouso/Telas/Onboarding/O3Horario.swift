@@ -1,0 +1,99 @@
+import SwiftUI
+
+/// O3 · Seu horário e dias.
+struct O3Horario: View {
+    let avancar: () -> Void
+    @State private var ajustes = Ajustes.shared
+
+    private let sugestoes: [(String, Int, Int)] = [
+        ("Acordando", 7, 0), ("Almoço", 12, 30), ("Antes de dormir", 22, 0),
+    ]
+    private let letras = ["D", "S", "T", "Q", "Q", "S", "S"]
+    private let nomesDosDias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"]
+
+    var body: some View {
+        TelaOnboarding(passo: PassoOnboarding.horario.rawValue) {
+            TituloOnboarding(titulo: "Que horas você quer pousar?")
+
+            VStack(spacing: 4) {
+                DatePicker("Horário", selection: horario, displayedComponents: .hourAndMinute)
+                    .datePickerStyle(.wheel)
+                    .labelsHidden()
+                Text("seus apps ficam em pausa até você ler")
+                    .font(.legenda)
+                    .foregroundStyle(.texto2)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .background(.card, in: .rect(cornerRadius: 22))
+
+            secao("Sugestões") {
+                FluxoDeChips {
+                    ForEach(sugestoes, id: \.0) { nome, hora, minuto in
+                        Button {
+                            ajustes.hora = hora
+                            ajustes.minuto = minuto
+                        } label: {
+                            Chip(texto: "\(nome) · \(hora):\(String(format: "%02d", minuto))",
+                                 selecionado: ajustes.hora == hora && ajustes.minuto == minuto)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            secao("Dias") {
+                HStack {
+                    ForEach(1...7, id: \.self) { dia in
+                        let ativo = ajustes.dias.contains(dia)
+                        Button {
+                            if ativo { ajustes.dias.remove(dia) } else { ajustes.dias.insert(dia) }
+                        } label: {
+                            Text(letras[dia - 1])
+                                .font(.numeroCalendario)
+                                .foregroundStyle(ativo ? Color.base : .texto)
+                                .frame(width: 40, height: 40)
+                                .background(ativo ? Color.freaks : .card, in: .circle)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(nomesDosDias[dia - 1])
+                        .accessibilityAddTraits(ativo ? .isSelected : [])
+                        if dia < 7 { Spacer(minLength: 0) }
+                    }
+                }
+                Text("Escolha os seus dias")
+                    .font(.teoManuscrito(22))
+                    .foregroundStyle(.texto2)
+            }
+        } botoes: {
+            Button("Continuar", action: avancar)
+                .buttonStyle(.principal)
+                .disabled(ajustes.dias.isEmpty)
+        }
+    }
+
+    /// Liga o DatePicker à hora e ao minuto dos Ajustes.
+    private var horario: Binding<Date> {
+        Binding(
+            get: { Calendar.current.date(from: DateComponents(hour: ajustes.hora, minute: ajustes.minuto)) ?? .now },
+            set: { data in
+                let partes = Calendar.current.dateComponents([.hour, .minute], from: data)
+                ajustes.hora = partes.hour ?? 7
+                ajustes.minuto = partes.minute ?? 0
+            }
+        )
+    }
+
+    private func secao(_ titulo: String, @ViewBuilder conteudo: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(titulo)
+                .font(.subheadline)
+                .foregroundStyle(.texto2)
+            conteudo()
+        }
+    }
+}
+
+#Preview {
+    NavigationStack { O3Horario {} }
+}
