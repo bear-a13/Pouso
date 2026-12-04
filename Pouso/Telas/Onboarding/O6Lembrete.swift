@@ -16,7 +16,8 @@ struct O6Lembrete: View {
 
                 // Prévia da notificação.
                 HStack(alignment: .top, spacing: 12) {
-                    TeoAvatar(tamanho: 38)
+                    Teo(pose: .icone, tamanho: 38)
+                        .clipShape(.rect(cornerRadius: 9))
                     VStack(alignment: .leading, spacing: 2) {
                         HStack {
                             Text("Hora do pouso").font(.subheadline.weight(.semibold))
@@ -33,7 +34,7 @@ struct O6Lembrete: View {
 
                 HStack {
                     Spacer()
-                    TeoAvatar(tamanho: 90)
+                    Teo(pose: .lendo, tamanho: 110)
                 }
             }
             .padding(20)

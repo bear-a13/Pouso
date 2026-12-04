@@ -7,7 +7,7 @@ struct TeoFala: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 4) {
-            TeoAvatar(tamanho: 84)
+            Teo(pose: .curioso, tamanho: 84)
 
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {

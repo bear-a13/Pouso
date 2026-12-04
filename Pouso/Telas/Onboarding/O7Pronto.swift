@@ -10,7 +10,7 @@ struct O7Pronto: View {
     var body: some View {
         TelaOnboarding(passo: PassoOnboarding.pronto.rawValue) {
             Celebracao {
-                TeoAvatar(tamanho: 180)
+                Teo(pose: .celebrando, tamanho: 220)
             }
             .frame(height: 300)
             .overlay(alignment: .topLeading) {

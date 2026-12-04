@@ -14,6 +14,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
     private func configuracao() -> ShieldConfiguration {
         ShieldConfiguration(
+            icon: UIImage(named: "teo-icone"),
             title: ShieldConfiguration.Label(text: "Hora do pouso", color: .label),
             subtitle: ShieldConfiguration.Label(text: "Seus apps voltam depois da leitura.", color: .secondaryLabel),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Ler agora", color: .black),

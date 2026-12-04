@@ -14,7 +14,7 @@ struct O4Permissao: View {
 
     var body: some View {
         TelaOnboarding(passo: PassoOnboarding.permissao.rawValue) {
-            TeoAvatar(tamanho: 120)
+            Teo(pose: .tranquilo, tamanho: 150)
                 .padding(24)
                 .frame(maxWidth: .infinity)
                 .background(.iaSuperficie, in: .rect(cornerRadius: 28))

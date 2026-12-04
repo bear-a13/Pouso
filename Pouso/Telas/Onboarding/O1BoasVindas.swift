@@ -8,7 +8,7 @@ struct O1BoasVindas: View {
 
     var body: some View {
         TelaOnboarding {
-            TeoAvatar(tamanho: 200)
+            Teo(pose: .oi, tamanho: 220)
                 .offset(y: flutuando ? -8 : 8)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 60)
