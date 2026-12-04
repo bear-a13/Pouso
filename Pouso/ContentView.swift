@@ -49,22 +49,27 @@ struct ContentView: View {
         .buttonStyle(.borderedProminent)
         .familyActivityPicker(isPresented: $mostrarPicker, selection: $selecao)
         .onChange(of: selecao) { Pausa.selecao = selecao }
-        .sheet(isPresented: abrirLeitura) {
-            VStack(spacing: 16) {
-                Text("Leitura de teste").font(.title.bold())
-                Button("Terminei a leitura") {
-                    Pausa.terminarLeitura()
-                    navegacao.destino = nil
+        .sheet(isPresented: abrirDestino) {
+            switch navegacao.destino {
+            case "tempo":
+                TelaUmTempo()
+            default:
+                VStack(spacing: 16) {
+                    Text("Leitura de teste").font(.title.bold())
+                    Button("Terminei a leitura") {
+                        Pausa.terminarLeitura()
+                        navegacao.destino = nil
+                    }
                 }
+                .buttonStyle(.borderedProminent)
             }
-            .buttonStyle(.borderedProminent)
         }
     }
 
-    /// Abre a leitura quando a notificação "Hora do pouso" é tocada.
-    private var abrirLeitura: Binding<Bool> {
+    /// Abre a tela certa quando uma notificação do Pouso é tocada.
+    private var abrirDestino: Binding<Bool> {
         Binding(
-            get: { navegacao.destino == "leitura" },
+            get: { navegacao.destino != nil },
             set: { if !$0 { navegacao.destino = nil } }
         )
     }

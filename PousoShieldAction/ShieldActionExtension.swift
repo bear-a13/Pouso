@@ -3,7 +3,7 @@ import UserNotifications
 
 // Recebe o toque nos botões da tela de bloqueio.
 // O iOS não deixa abrir o app daqui, então o "Ler agora" manda uma notificação
-// que abre o Pouso direto na leitura (plano B, tela 1b).
+// que abre o Pouso direto na leitura ou na tela de um tempo (plano B, tela 1b).
 class ShieldActionExtension: ShieldActionDelegate {
     override func handle(action: ShieldAction, for application: ApplicationToken, completionHandler: @escaping (ShieldActionResponse) -> Void) {
         responder(action, completionHandler)
@@ -14,18 +14,28 @@ class ShieldActionExtension: ShieldActionDelegate {
     }
 
     private func responder(_ action: ShieldAction, _ completionHandler: @escaping (ShieldActionResponse) -> Void) {
-        guard action == .primaryButtonPressed else {
+        switch action {
+        case .primaryButtonPressed:
+            notificar(titulo: "Hora do pouso", corpo: "Toca aqui pra abrir a leitura. Os apps voltam depois.",
+                      destino: "leitura", completionHandler)
+        case .secondaryButtonPressed:
+            notificar(titulo: "Precisa de um tempo?", corpo: "Toca aqui pra escolher quanto tempo.",
+                      destino: "tempo", completionHandler)
+        default:
             completionHandler(.close)
-            return
         }
+    }
 
+    /// Manda a notificação e fecha o app bloqueado pra ela aparecer.
+    private func notificar(titulo: String, corpo: String, destino: String,
+                           _ completionHandler: @escaping (ShieldActionResponse) -> Void) {
         let conteudo = UNMutableNotificationContent()
-        conteudo.title = "Hora do pouso"
-        conteudo.body = "Toca aqui pra abrir a leitura. Os apps voltam depois."
+        conteudo.title = titulo
+        conteudo.body = corpo
         conteudo.sound = .default
-        conteudo.userInfo = ["destino": "leitura"]
+        conteudo.userInfo = ["destino": destino]
 
-        let pedido = UNNotificationRequest(identifier: "pouso.lerAgora", content: conteudo, trigger: nil)
+        let pedido = UNNotificationRequest(identifier: "pouso.\(destino)", content: conteudo, trigger: nil)
         UNUserNotificationCenter.current().add(pedido) { _ in
             completionHandler(.close)
         }
