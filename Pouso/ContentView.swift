@@ -29,7 +29,7 @@ struct ContentView: View {
                 Button("Agendar pouso") { agendar() }
                 Text(aviso).font(.footnote)
 
-                Button("Terminei a leitura") { Pausa.terminarLeitura() }
+                Button("Abrir leitura (João \(Plano.capituloDeHoje))") { navegacao.destino = "leitura" }
 
                 // Só pra teste. Saem quando a tela Hoje chegar.
                 HStack {
@@ -52,27 +52,14 @@ struct ContentView: View {
         .buttonStyle(.borderedProminent)
         .familyActivityPicker(isPresented: $mostrarPicker, selection: $selecao)
         .onChange(of: selecao) { Pausa.selecao = selecao }
-        .sheet(isPresented: abrirDestino) {
-            switch navegacao.destino {
-            case "tempo":
-                TelaUmTempo()
-            default:
-                VStack(spacing: 16) {
-                    Text("Leitura de teste").font(.title.bold())
-                    Button("Terminei a leitura") {
-                        Pausa.terminarLeitura()
-                        navegacao.destino = nil
-                    }
-                }
-                .buttonStyle(.borderedProminent)
-            }
-        }
+        .sheet(isPresented: abrir("tempo")) { TelaUmTempo() }
+        .fullScreenCover(isPresented: abrir("leitura")) { TelaLeitura() }
     }
 
     /// Abre a tela certa quando uma notificação do Pouso é tocada.
-    private var abrirDestino: Binding<Bool> {
+    private func abrir(_ destino: String) -> Binding<Bool> {
         Binding(
-            get: { navegacao.destino != nil },
+            get: { navegacao.destino == destino },
             set: { if !$0 { navegacao.destino = nil } }
         )
     }

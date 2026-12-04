@@ -75,7 +75,7 @@ extension Font {
 }
 
 /// Nomes das fontes embarcadas (registradas no Info.plist).
-private enum Fonte {
+enum Fonte {
     static let bricolageExtraBold = "BricolageGrotesque-ExtraBold"
     static let bricolageBold = "BricolageGrotesque-Bold"
     static let sourceSerif = "SourceSerif4-Regular"

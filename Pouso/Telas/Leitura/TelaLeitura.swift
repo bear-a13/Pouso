@@ -1,0 +1,323 @@
+import SwiftUI
+
+// Tela 5: a leitura do capítulo. "Aa" abre a aparência (5b), o título abre a versão (5c).
+// Depois que a leitura do dia foi feita, o botão "Terminei a leitura" some e a leitura fica livre:
+// cada capítulo é uma página. Puxando além do fim (ou do topo) e soltando, passa pro próximo
+// (ou volta pro anterior), como no TikTok. Não mexe no plano.
+struct TelaLeitura: View {
+    var livro = Plano.livro
+    var capitulo = Plano.capituloDeHoje
+    /// Chamado depois do "Terminei a leitura" (provisório: volta pro Hoje até a tela 7 chegar).
+    var aoTerminar: () -> Void = {}
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var ajustes = Ajustes.shared
+    @State private var mostrarAparencia = false
+    @State private var mostrarVersao = false
+    /// Lido na abertura da tela: se já leu hoje, a leitura fica livre.
+    @State private var leituraFeita = Pausa.leituraFeitaHoje
+    @State private var lidos = Plano.lidos
+    /// O capítulo na tela. Começa no capítulo de hoje.
+    @State private var exibido: Int?
+    @State private var rolagem = Rolagem()
+    @State private var indoPraFrente = true
+    /// Se o dedo está na tela (só troca sozinho enquanto a pessoa puxa, não num deslize rápido).
+    @State private var arrastando = false
+
+    /// A partir daqui o iPhone começa a vibrar (forte, várias vezes seguidas enquanto puxa).
+    private let inicioDaVibracao: CGFloat = 5
+    /// A partir daqui aparece o aviso "Puxe pra ir pro João 3".
+    private let inicioDoAviso: CGFloat = 10
+    /// A partir daqui, soltar troca de capítulo ("Solte pra ir pro João 3").
+    private let limiar: CGFloat = 60
+    /// Puxando até aqui, troca sozinho, sem precisar soltar.
+    private let trocaAutomatica: CGFloat = 150
+
+    private var atual: Int { exibido ?? capitulo }
+    private var nomeLivro: String { Biblia.livro(livro)?.nome ?? "" }
+    private var totalCapitulos: Int { Biblia.livro(livro)?.capitulos.count ?? capitulo }
+    private var temProximo: Bool { leituraFeita && atual < totalCapitulos }
+    private var temAnterior: Bool { leituraFeita && atual > 1 }
+    /// Quanto puxou além do fim ou do topo (só onde tem capítulo pra ir).
+    private var puxao: CGFloat {
+        max(temProximo ? rolagem.baixo : 0, temAnterior ? rolagem.cima : 0)
+    }
+
+    /// Muda a cada 2 pontos de puxão a partir do 5: cada mudança é uma vibração.
+    private var degrau: Int {
+        puxao >= inicioDaVibracao ? Int(puxao / 2) : 0
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("\(nomeLivro) \(atual)")
+                        .font(.tituloCapitulo)
+                        .frame(maxWidth: .infinity)
+                    if let titulo = Biblia.guia(livro, atual)?.titulo {
+                        Text(titulo).font(.subtituloCapitulo)
+                    }
+                    TextoDoCapitulo(versiculos: Biblia.capitulo(livro, atual))
+                    if leituraFeita {
+                        marcarLido(atual)
+                            .padding(.top, 8)
+                    }
+                }
+                .foregroundStyle(.texto)
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
+                .padding(.bottom, 40)
+                // Os avisos ficam colados no topo e no fim do texto: aparecem quando a pessoa puxa além.
+                .overlay(alignment: .top) {
+                    if temAnterior {
+                        AvisoDePuxar(texto: rolagem.cima >= limiar ? "Solte pra voltar pro \(nomeLivro) \(atual - 1)" : "Puxe pra voltar pro \(nomeLivro) \(atual - 1)",
+                                     seta: "arrow.down", visivel: rolagem.cima >= inicioDoAviso)
+                            .offset(y: -36)
+                    }
+                }
+                .overlay(alignment: .bottom) {
+                    if temProximo {
+                        AvisoDePuxar(texto: rolagem.baixo >= limiar ? "Solte pra ir pro \(nomeLivro) \(atual + 1)" : "Puxe pra ir pro \(nomeLivro) \(atual + 1)",
+                                     seta: "arrow.up", visivel: rolagem.baixo >= inicioDoAviso)
+                            .offset(y: 20)
+                    }
+                }
+            }
+            .id(atual)
+            .transition(.push(from: indoPraFrente ? .bottom : .top))
+            .onScrollGeometryChange(for: Rolagem.self) { Rolagem($0) } action: { _, nova in
+                rolagem = nova
+                guard arrastando else { return }
+                if temProximo, nova.baixo >= trocaAutomatica { trocar(para: atual + 1) }
+                else if temAnterior, nova.cima >= trocaAutomatica { trocar(para: atual - 1) }
+            }
+            // Vibra forte a cada 2 pontos de puxão; a partir do 60 (pode soltar), no máximo.
+            .sensoryFeedback(trigger: degrau) { antes, agora in
+                guard agora > antes else { return nil }
+                return puxao >= limiar
+                    ? .impact(weight: .heavy, intensity: 1)
+                    : .impact(flexibility: .rigid, intensity: 0.85)
+            }
+            .onScrollPhaseChange { antes, agora in
+                arrastando = agora == .interacting
+                // Soltou o dedo: se puxou o bastante, troca de capítulo.
+                guard antes == .interacting else { return }
+                if temProximo, rolagem.baixo >= limiar { trocar(para: atual + 1) }
+                else if temAnterior, rolagem.cima >= limiar { trocar(para: atual - 1) }
+            }
+            .overlay(alignment: .bottom) { degrade }
+            .safeAreaInset(edge: .top, spacing: 0) { BarraDeLeitura(progresso: rolagem.progresso) }
+            .safeAreaInset(edge: .bottom) { rodape }
+            .background(fundo)
+            .toolbar { barra }
+            .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $mostrarAparencia) { AparenciaLeitura() }
+            .sheet(isPresented: $mostrarVersao) { VersaoBiblia() }
+        }
+        .preferredColorScheme(esquema)
+    }
+
+    private func trocar(para numero: Int) {
+        arrastando = false
+        indoPraFrente = numero > atual
+        rolagem = Rolagem()
+        withAnimation(.snappy(duration: 0.22)) { exibido = numero }
+    }
+
+    @ToolbarContentBuilder
+    private var barra: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button("Voltar", systemImage: "chevron.left") { dismiss() }
+        }
+        ToolbarItem(placement: .principal) {
+            Button { mostrarVersao = true } label: {
+                Text("\(nomeLivro) \(atual) · \(Biblia.versao)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.texto)
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            Button { mostrarAparencia = true } label: {
+                Text("Aa").font(.title3.weight(.medium))
+            }
+            .accessibilityLabel("Aparência")
+        }
+    }
+
+    /// No fim de cada capítulo da leitura contínua: "Marcar João 2 como lido" → "✓ João 2 lido".
+    @ViewBuilder
+    private func marcarLido(_ numero: Int) -> some View {
+        if lidos.contains(numero) {
+            Button("✓ \(nomeLivro) \(numero) lido") {}
+                .buttonStyle(.secundario)
+                .allowsHitTesting(false)
+        } else {
+            Button("Marcar \(nomeLivro) \(numero) como lido") {
+                Plano.marcarLido(numero)
+                lidos = Plano.lidos
+            }
+            .buttonStyle(.secundario)
+        }
+    }
+
+    private var rodape: some View {
+        VStack(spacing: 12) {
+            if ajustes.teoNaLeitura {
+                PerguntaProTeo()
+            }
+            if !leituraFeita {
+                Button("Terminei a leitura") {
+                    Plano.concluirHoje()
+                    aoTerminar()
+                    dismiss()
+                }
+                .buttonStyle(.principal)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
+        .background(fundo)
+    }
+
+    /// Degradê pro fundo no fim da área visível.
+    private var degrade: some View {
+        LinearGradient(colors: [fundo.opacity(0), fundo], startPoint: .top, endPoint: .bottom)
+            .frame(height: 60)
+            .allowsHitTesting(false)
+    }
+
+    // MARK: Fundo (5b)
+
+    private var fundo: Color {
+        switch ajustes.fundoLeitura {
+        case .sistema: .fundo
+        case .escuro: Color(red: 0x1F / 255, green: 0x1B / 255, blue: 0x2E / 255)
+        case .sepia: Color(red: 0xFF / 255, green: 0xF4 / 255, blue: 0xC7 / 255)
+        case .claro: Color(red: 0xFB / 255, green: 0xFB / 255, blue: 0xFB / 255)
+        }
+    }
+
+    /// Escuro força o modo escuro; sépia e claro, o claro. Assim as cores do tema acompanham.
+    private var esquema: ColorScheme? {
+        switch ajustes.fundoLeitura {
+        case .sistema: nil
+        case .escuro: .dark
+        case .sepia, .claro: .light
+        }
+    }
+}
+
+/// Onde a rolagem está: progresso do capítulo (0…1) e quanto a pessoa puxou além do fim/topo.
+private struct Rolagem: Equatable {
+    var progresso: CGFloat = 0
+    var baixo: CGFloat = 0
+    var cima: CGFloat = 0
+
+    init() {}
+
+    init(_ geo: ScrollGeometry) {
+        let topo = -geo.contentInsets.top
+        // containerSize já vem sem as margens (barra de cima e rodapé), então o fim é só isso:
+        let fim = max(geo.contentSize.height - geo.containerSize.height - geo.contentInsets.top, topo)
+        let y = geo.contentOffset.y
+        progresso = fim > topo ? min(max((y - topo) / (fim - topo), 0), 1) : 1
+        baixo = max(y - fim, 0)
+        cima = max(topo - y, 0)
+    }
+}
+
+/// "Puxe pra ir pro João 3" / "Solte pra ir pro João 3", com seta. Aparece conforme a pessoa puxa.
+private struct AvisoDePuxar: View {
+    let texto: String
+    let seta: String
+    /// Aparece a partir do 10 de puxão.
+    let visivel: Bool
+
+    var body: some View {
+        Label(texto, systemImage: seta)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.texto2)
+            .opacity(visivel ? 1 : 0)
+            .frame(maxWidth: .infinity)
+            .allowsHitTesting(false)
+    }
+}
+
+/// Barra fina de progresso em lima, logo abaixo da toolbar.
+private struct BarraDeLeitura: View {
+    let progresso: CGFloat
+
+    var body: some View {
+        GeometryReader { geo in
+            Capsule()
+                .fill(.freaks)
+                .frame(width: max(geo.size.width * progresso, 48), height: 3)
+        }
+        .frame(height: 3)
+        .padding(.horizontal, 24)
+    }
+}
+
+/// Os versículos num texto corrido, com o número em `acaoTexto`.
+private struct TextoDoCapitulo: View {
+    let versiculos: [String]
+    @State private var ajustes = Ajustes.shared
+    /// Tamanho do Figma (20), que cresce com o Dynamic Type.
+    @ScaledMetric(relativeTo: .title3) private var base: CGFloat = 20
+
+    /// Os 5 passos do "Tamanho do texto". O do meio é o padrão.
+    private static let escalas: [CGFloat] = [0.8, 0.9, 1, 1.15, 1.3]
+
+    private var tamanho: CGFloat { base * Self.escalas[min(max(ajustes.tamanhoTexto, 0), 4)] }
+
+    var body: some View {
+        Text(texto)
+            // 20/32 no Figma: entrelinha = 60% do tamanho.
+            .lineSpacing(tamanho * 0.6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var texto: AttributedString {
+        let fonte: Font = ajustes.serifa
+            ? .custom(Fonte.sourceSerif, fixedSize: tamanho)
+            : .system(size: tamanho, weight: .medium)
+        var resultado = AttributedString()
+        for (i, versiculo) in versiculos.enumerated() {
+            if ajustes.mostrarNumeros {
+                var numero = AttributedString("\(i + 1) ")
+                numero.font = .system(size: tamanho * 0.75, weight: .semibold)
+                numero.foregroundColor = .acaoTexto
+                resultado += numero
+            }
+            var corpo = AttributedString(versiculo + " ")
+            corpo.font = fonte
+            resultado += corpo
+        }
+        return resultado
+    }
+}
+
+/// Pill tracejada lilás "Ficou com dúvida? Pergunta pro Teo" (a conversa, tela 6, ainda não existe).
+private struct PerguntaProTeo: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            Teo(pose: .icone, tamanho: 30)
+                .clipShape(.circle)
+            Text("Ficou com dúvida? Pergunta pro Teo")
+                .font(.subheadline)
+                .foregroundStyle(.iaTexto)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 56)
+        .overlay {
+            RoundedRectangle(cornerRadius: 18)
+                .strokeBorder(.iaTexto.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+        }
+    }
+}
+
+#Preview {
+    TelaLeitura(capitulo: 4)
+}

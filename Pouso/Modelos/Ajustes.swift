@@ -19,6 +19,24 @@ final class Ajustes {
     var lembreteAtivo: Bool { didSet { defaults.set(lembreteAtivo, forKey: "lembreteAtivo") } }
     var onboardingConcluido: Bool { didSet { defaults.set(onboardingConcluido, forKey: "onboardingConcluido") } }
 
+    // MARK: Plano
+
+    /// Capítulo de João que o usuário lê hoje (1…21).
+    var capituloAtual: Int { didSet { defaults.set(capituloAtual, forKey: "capituloAtual") } }
+
+    // MARK: Aparência da leitura (5b)
+
+    enum FundoLeitura: String, CaseIterable {
+        case sistema, escuro, sepia, claro
+    }
+
+    /// 0…4. O padrão (2) é o tamanho do Figma.
+    var tamanhoTexto: Int { didSet { defaults.set(tamanhoTexto, forKey: "tamanhoTexto") } }
+    var serifa: Bool { didSet { defaults.set(serifa, forKey: "serifa") } }
+    var fundoLeitura: FundoLeitura { didSet { defaults.set(fundoLeitura.rawValue, forKey: "fundoLeitura") } }
+    var mostrarNumeros: Bool { didSet { defaults.set(mostrarNumeros, forKey: "mostrarNumeros") } }
+    var teoNaLeitura: Bool { didSet { defaults.set(teoNaLeitura, forKey: "teoNaLeitura") } }
+
     @ObservationIgnored private let defaults = AppGroup.defaults
 
     private init() {
@@ -30,6 +48,12 @@ final class Ajustes {
         dias = Set(d.array(forKey: "dias") as? [Int] ?? Array(1...7))
         lembreteAtivo = d.bool(forKey: "lembreteAtivo")
         onboardingConcluido = d.bool(forKey: "onboardingConcluido")
+        capituloAtual = d.object(forKey: "capituloAtual") as? Int ?? 1
+        tamanhoTexto = d.object(forKey: "tamanhoTexto") as? Int ?? 2
+        serifa = d.bool(forKey: "serifa")
+        fundoLeitura = d.string(forKey: "fundoLeitura").flatMap(FundoLeitura.init) ?? .sistema
+        mostrarNumeros = d.object(forKey: "mostrarNumeros") as? Bool ?? true
+        teoNaLeitura = d.object(forKey: "teoNaLeitura") as? Bool ?? true
     }
 
     /// "7:00"

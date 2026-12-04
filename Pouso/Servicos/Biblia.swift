@@ -7,8 +7,24 @@ struct Livro: Decodable, Identifiable {
     let abreviacao: String  // "Jo"
     let testamento: String  // "antigo" ou "novo"
     let capitulos: [[String]]
+    /// Título, versículo em destaque e fala do Teo de cada capítulo. Por enquanto só João tem.
+    let guia: [Guia]?
 
     var id: String { codigo }
+}
+
+/// O que o app mostra sobre um capítulo, sem depender da IA.
+struct Guia: Decodable {
+    let capitulo: Int
+    let titulo: String       // "Jesus e a mulher samaritana" (tela de leitura)
+    let tituloCurto: String  // "A mulher samaritana" (card do Hoje)
+    let destaque: Destaque   // versículo em serifa no card
+    let teo: String          // fala do Teo no Hoje
+
+    struct Destaque: Decodable {
+        let versiculo: Int
+        let texto: String
+    }
 }
 
 /// O texto bíblico embarcado: Almeida 1911 (domínio público).
@@ -33,6 +49,11 @@ enum Biblia {
     static func capitulo(_ codigo: String, _ numero: Int) -> [String] {
         guard let livro = livro(codigo), livro.capitulos.indices.contains(numero - 1) else { return [] }
         return livro.capitulos[numero - 1]
+    }
+
+    /// O guia do capítulo (título, destaque, fala do Teo), se existir.
+    static func guia(_ codigo: String, _ capitulo: Int) -> Guia? {
+        livro(codigo)?.guia?.first { $0.capitulo == capitulo }
     }
 
     /// Trecho de um capítulo, com o número de cada versículo. Usado pelo Teo pra citar certo.
