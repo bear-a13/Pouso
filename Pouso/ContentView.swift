@@ -1,5 +1,6 @@
 import FamilyControls
 import SwiftUI
+import UserNotifications
 
 // Tela de teste, sem design. Só pra ver o bloqueio funcionando.
 struct ContentView: View {
@@ -8,6 +9,7 @@ struct ContentView: View {
     @State private var selecao = Pausa.selecao
     @State private var horario = Date.now
     @State private var aviso = ""
+    @State private var navegacao = Navegacao.shared
 
     var body: some View {
         VStack(spacing: 16) {
@@ -21,18 +23,57 @@ struct ContentView: View {
             } else {
                 Text("\(selecao.applicationTokens.count) apps · \(selecao.categoryTokens.count) categorias")
                 Button("Escolher apps") { mostrarPicker = true }
+                Button("Permitir notificações") { pedirNotificacoes() }
 
                 DatePicker("Horário", selection: $horario, displayedComponents: .hourAndMinute)
                 Button("Agendar pouso") { agendar() }
                 Text(aviso).font(.footnote)
 
                 Button("Terminei a leitura") { Pausa.terminarLeitura() }
+
+                // Só pra teste. Saem quando a tela Hoje chegar.
+                HStack {
+                    Button("Pausar agora") {
+                        Pausa.ligar()
+                        aviso = "Pausa ligada."
+                    }
+                    Button("Zerar o dia") {
+                        Pausa.zerarDia()
+                        aviso = "Dia zerado: a pausa volta a valer hoje."
+                    }
+                }
+                .buttonStyle(.bordered)
             }
         }
         .padding()
         .buttonStyle(.borderedProminent)
         .familyActivityPicker(isPresented: $mostrarPicker, selection: $selecao)
         .onChange(of: selecao) { Pausa.selecao = selecao }
+        .sheet(isPresented: abrirLeitura) {
+            VStack(spacing: 16) {
+                Text("Leitura de teste").font(.title.bold())
+                Button("Terminei a leitura") {
+                    Pausa.terminarLeitura()
+                    navegacao.destino = nil
+                }
+            }
+            .buttonStyle(.borderedProminent)
+        }
+    }
+
+    /// Abre a leitura quando a notificação "Hora do pouso" é tocada.
+    private var abrirLeitura: Binding<Bool> {
+        Binding(
+            get: { navegacao.destino == "leitura" },
+            set: { if !$0 { navegacao.destino = nil } }
+        )
+    }
+
+    private func pedirNotificacoes() {
+        Task {
+            let ok = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+            aviso = ok == true ? "Notificações liberadas." : "Notificações negadas. Libere em Ajustes."
+        }
     }
 
     private func agendar() {

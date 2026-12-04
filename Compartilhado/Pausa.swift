@@ -40,4 +40,9 @@ enum Pausa {
         AppGroup.defaults.set(Date(), forKey: chaveLeitura)
         desligar()
     }
+
+    /// Só pra teste: esquece que a leitura de hoje foi feita.
+    static func zerarDia() {
+        AppGroup.defaults.removeObject(forKey: chaveLeitura)
+    }
 }
