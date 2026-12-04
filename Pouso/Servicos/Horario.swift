@@ -32,6 +32,7 @@ enum Horario {
         let calendario = Calendar.current
         let agora = Date.now
         let fim = agora.addingTimeInterval(TimeInterval(minutos * 60))
+        Pausa.comecarUmTempo(minutos: minutos, ate: fim)
 
         // Se passar da meia-noite o dia já acabou: não tem pausa pra voltar.
         guard calendario.isDate(fim, inSameDayAs: agora) else { return }

@@ -20,6 +20,7 @@ struct Guia: Decodable {
     let tituloCurto: String  // "A mulher samaritana" (card do Hoje)
     let destaque: Destaque   // versículo em serifa no card
     let teo: String          // fala do Teo no Hoje
+    let teoAmanha: String?   // fala do Teo no Hoje da véspera (2b): "Mandou bem! Amanhã…"
 
     struct Destaque: Decodable {
         let versiculo: Int

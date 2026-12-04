@@ -24,11 +24,16 @@ enum Registros {
     /// Hoje ainda sem leitura não quebra (o dia não acabou).
     static func sequencia(em contexto: ModelContext) -> Int {
         let busca = FetchDescriptor<RegistroDoDia>(sortBy: [SortDescriptor(\.data)])
-        guard let registros = try? contexto.fetch(busca), let primeiro = registros.first?.data else { return 0 }
+        return sequencia(de: (try? contexto.fetch(busca)) ?? [])
+    }
+
+    /// Mesma conta, a partir dos registros já carregados (em ordem de data).
+    static func sequencia(de registros: [RegistroDoDia], ate agora: Date = .now) -> Int {
+        guard let primeiro = registros.first?.data else { return 0 }
         let feitos = Set(registros.filter { $0.status == .feito }.map(\.data))
         let calendario = Calendar.current
         let ativos = Ajustes.shared.dias
-        let hoje = calendario.startOfDay(for: .now)
+        let hoje = calendario.startOfDay(for: agora)
         var dia = hoje
         var total = 0
         while dia >= primeiro {

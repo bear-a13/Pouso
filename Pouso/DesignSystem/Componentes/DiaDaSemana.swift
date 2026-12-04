@@ -4,6 +4,8 @@ import SwiftUI
 struct DiaDaSemana: View {
     enum Estado {
         case feito, hoje, futuro, semLeitura
+        /// Hoje durante o "um tempo" (2c): contorno amarelo tracejado.
+        case hojeLivre
     }
 
     let letra: String
@@ -31,13 +33,14 @@ struct DiaDaSemana: View {
         case .hoje: forma.strokeBorder(.atos, lineWidth: 2)
         case .futuro: forma.fill(.card)
         case .semLeitura: forma.strokeBorder(.texto2, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+        case .hojeLivre: forma.strokeBorder(.atos, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
         }
     }
 
     private var corDoNumero: Color {
         switch estado {
         case .feito: .base
-        case .hoje: .hojeTexto
+        case .hoje, .hojeLivre: .hojeTexto
         case .futuro: .texto
         case .semLeitura: .texto2
         }
@@ -46,7 +49,7 @@ struct DiaDaSemana: View {
     private var descricao: String {
         switch estado {
         case .feito: "leitura feita"
-        case .hoje: "hoje"
+        case .hoje, .hojeLivre: "hoje"
         case .futuro: "ainda não chegou"
         case .semLeitura: "sem leitura"
         }

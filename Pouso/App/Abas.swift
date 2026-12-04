@@ -2,18 +2,21 @@ import SwiftUI
 
 /// As 4 abas do Pouso (tab bar nativa do iOS 26). A aba ativa usa o AccentColor (acaoTexto).
 struct Abas: View {
+    enum Aba { case hoje, biblia, diario, pombos }
+    @State private var aba = Aba.hoje
+
     var body: some View {
-        TabView {
-            Tab("Hoje", systemImage: "sun.max.fill") {
-                ContentView() // provisório: a tela de teste do bloqueio até a Hoje chegar
+        TabView(selection: $aba) {
+            Tab("Hoje", systemImage: "sun.max.fill", value: .hoje) {
+                TelaHoje { aba = .diario }
             }
-            Tab("Bíblia", systemImage: "book.fill") {
+            Tab("Bíblia", systemImage: "book.fill", value: .biblia) {
                 EmConstrucao(nome: "Bíblia", icone: "book.fill")
             }
-            Tab("Diário", systemImage: "calendar") {
+            Tab("Diário", systemImage: "calendar", value: .diario) {
                 EmConstrucao(nome: "Diário", icone: "calendar")
             }
-            Tab("Pombos", systemImage: "quote.bubble.fill") {
+            Tab("Pombos", systemImage: "quote.bubble.fill", value: .pombos) {
                 EmConstrucao(nome: "Pombos", icone: "quote.bubble.fill")
             }
         }

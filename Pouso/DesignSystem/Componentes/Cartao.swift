@@ -13,17 +13,22 @@ extension View {
 /// Selo pequeno em caixa alta ("LEITURA DE HOJE", "✓ LEITURA FEITA").
 struct Selo: View {
     let texto: String
+    var icone: String?
     var fundo: Color = .base
     var cor: Color = .atos
 
-    init(_ texto: String, fundo: Color = .base, cor: Color = .atos) {
+    init(_ texto: String, icone: String? = nil, fundo: Color = .base, cor: Color = .atos) {
         self.texto = texto
+        self.icone = icone
         self.fundo = fundo
         self.cor = cor
     }
 
     var body: some View {
-        Text(texto)
+        HStack(spacing: 6) {
+            if let icone { Image(systemName: icone) }
+            Text(texto)
+        }
             .font(.selo)
             .tracking(0.7)
             .textCase(.uppercase)

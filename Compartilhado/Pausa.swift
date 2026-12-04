@@ -9,6 +9,8 @@ enum Pausa {
     private static let chave = "selecaoDeApps"
     private static let chaveLeitura = "leituraFeitaEm"
     private static let chavePermitirUmTempo = "permitirUmTempo"
+    private static let chaveUmTempoAte = "umTempoAte"
+    private static let chaveUmTempoMinutos = "umTempoMinutos"
 
     /// Nome do monitoramento do "um tempo" (o Monitor usa pra saber quando reativar a pausa).
     static let atividadeUmTempo = "pouso.umtempo"
@@ -18,6 +20,20 @@ enum Pausa {
     static var permitirUmTempo: Bool {
         get { AppGroup.defaults.object(forKey: chavePermitirUmTempo) as? Bool ?? true }
         set { AppGroup.defaults.set(newValue, forKey: chavePermitirUmTempo) }
+    }
+
+    /// Fim do "um tempo" em andamento (nil se não tem nenhum).
+    static var umTempoAte: Date? {
+        guard let fim = AppGroup.defaults.object(forKey: chaveUmTempoAte) as? Date, fim > .now else { return nil }
+        return fim
+    }
+
+    /// Quantos minutos a pessoa pediu no último "um tempo" (15, 30 ou 60).
+    static var umTempoMinutos: Int { AppGroup.defaults.integer(forKey: chaveUmTempoMinutos) }
+
+    static func comecarUmTempo(minutos: Int, ate fim: Date) {
+        AppGroup.defaults.set(fim, forKey: chaveUmTempoAte)
+        AppGroup.defaults.set(minutos, forKey: chaveUmTempoMinutos)
     }
 
     /// Os apps que o usuário escolheu, salvos no App Group.
@@ -51,6 +67,7 @@ enum Pausa {
 
     static func terminarLeitura() {
         AppGroup.defaults.set(Date(), forKey: chaveLeitura)
+        AppGroup.defaults.removeObject(forKey: chaveUmTempoAte)
         desligar()
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [avisoFimDoTempo])
     }

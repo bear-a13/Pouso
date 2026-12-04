@@ -2,14 +2,13 @@ import FamilyControls
 import SwiftUI
 import UserNotifications
 
-// Tela de teste, sem design. Só pra ver o bloqueio funcionando.
+// Tela de teste, sem design. Abre pelo avatar da Hoje até os Ajustes (E3) chegarem.
 struct ContentView: View {
     @State private var autorizado = AuthorizationCenter.shared.authorizationStatus == .approved
     @State private var mostrarPicker = false
     @State private var selecao = Pausa.selecao
     @State private var horario = Date.now
     @State private var aviso = ""
-    @State private var navegacao = Navegacao.shared
 
     var body: some View {
         VStack(spacing: 16) {
@@ -28,8 +27,6 @@ struct ContentView: View {
                 DatePicker("Horário", selection: $horario, displayedComponents: .hourAndMinute)
                 Button("Agendar pouso") { agendar() }
                 Text(aviso).font(.footnote)
-
-                Button("Abrir leitura (João \(Plano.capituloDeHoje))") { navegacao.destino = "leitura" }
 
                 // Só pra teste. Saem quando a tela Hoje chegar.
                 HStack {
@@ -52,16 +49,6 @@ struct ContentView: View {
         .buttonStyle(.borderedProminent)
         .familyActivityPicker(isPresented: $mostrarPicker, selection: $selecao)
         .onChange(of: selecao) { Pausa.selecao = selecao }
-        .sheet(isPresented: abrir("tempo")) { TelaUmTempo() }
-        .fullScreenCover(isPresented: abrir("leitura")) { TelaLeitura() }
-    }
-
-    /// Abre a tela certa quando uma notificação do Pouso é tocada.
-    private func abrir(_ destino: String) -> Binding<Bool> {
-        Binding(
-            get: { navegacao.destino == destino },
-            set: { if !$0 { navegacao.destino = nil } }
-        )
     }
 
     private func pedirNotificacoes() {

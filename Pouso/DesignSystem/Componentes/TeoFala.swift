@@ -3,11 +3,12 @@ import SwiftUI
 /// Teo à esquerda + balão lilás com bico apontando pra ele. A seta abre a conversa.
 struct TeoFala: View {
     let texto: String
+    var pose: Teo.Pose = .curioso
     var aoAbrir: (() -> Void)?
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 4) {
-            Teo(pose: .curioso, tamanho: 84)
+            Teo(pose: pose, tamanho: 84)
 
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
