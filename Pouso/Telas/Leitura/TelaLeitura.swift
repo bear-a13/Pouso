@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 // Tela 5: a leitura do capítulo. "Aa" abre a aparência (5b), o título abre a versão (5c).
@@ -7,10 +8,15 @@ import SwiftUI
 struct TelaLeitura: View {
     var livro = Plano.livro
     var capitulo = Plano.capituloDeHoje
-    /// Chamado depois do "Terminei a leitura" (provisório: volta pro Hoje até a tela 7 chegar).
+    /// Chamado no fim do fluxo (provisório: depois da tela 7 volta pro Hoje até a tela 8 chegar).
     var aoTerminar: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var contexto
+    /// Quando a tela abriu: o tempo de leitura vai daqui até o "Terminei a leitura".
+    @State private var abertaEm = Date.now
+    /// O registro de hoje, criado no "Terminei a leitura". Abre a tela 7.
+    @State private var registroFeito: RegistroDoDia?
     @State private var ajustes = Ajustes.shared
     @State private var mostrarAparencia = false
     @State private var mostrarVersao = false
@@ -114,6 +120,12 @@ struct TelaLeitura: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $mostrarAparencia) { AparenciaLeitura() }
             .sheet(isPresented: $mostrarVersao) { VersaoBiblia() }
+            .navigationDestination(item: $registroFeito) { registro in
+                TelaOQueFicou(registro: registro) {
+                    aoTerminar()
+                    dismiss()
+                }
+            }
         }
         .preferredColorScheme(esquema)
     }
@@ -169,8 +181,9 @@ struct TelaLeitura: View {
             if !leituraFeita {
                 Button("Terminei a leitura") {
                     Plano.concluirHoje()
-                    aoTerminar()
-                    dismiss()
+                    registroFeito = Registros.concluirLeitura(
+                        livro: livro, capitulo: atual,
+                        duracao: Date.now.timeIntervalSince(abertaEm), em: contexto)
                 }
                 .buttonStyle(.principal)
             }

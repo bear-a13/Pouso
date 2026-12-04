@@ -1,0 +1,211 @@
+import PhotosUI
+import SwiftData
+import SwiftUI
+
+// Tela 7: "O que ficou pra você hoje?". Opcional: frase e/ou uma foto.
+// A foto segue o jeito do app Diário da Apple: um botão discreto abaixo do texto
+// e, depois de escolhida, uma miniatura com "x" pra tirar.
+struct TelaOQueFicou: View {
+    let registro: RegistroDoDia
+    /// Chamado ao salvar ou pular (provisório: volta pro Hoje até a tela 8 chegar).
+    var aoContinuar: () -> Void = {}
+
+    @Environment(\.modelContext) private var contexto
+    @State private var frase = ""
+    @State private var foto: UIImage?
+    @State private var escolherOrigem = false
+    @State private var abrirCamera = false
+    @State private var abrirGaleria = false
+    @State private var itemDaGaleria: PhotosPickerItem?
+    @FocusState private var escrevendo: Bool
+
+    private var nomeLivro: String { Biblia.livro(registro.livro)?.nome ?? "" }
+    private var temAlgo: Bool { !frase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || foto != nil }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Chip(texto: "\(nomeLivro) \(registro.capitulo)", icone: "book.fill", corIcone: .acaoTexto)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("O que ficou pra você hoje?")
+                        .font(.tituloOnboarding)
+                    Text("Uma frase já vale.")
+                        .font(.corpo)
+                        .foregroundStyle(.texto2)
+                }
+
+                campoDeTexto
+                areaDaFoto
+
+                HStack(spacing: 10) {
+                    Teo(pose: .tranquilo, tamanho: 40)
+                    Text("Teo: “Sem pressão, escreve do seu jeito.”")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.iaTexto)
+                }
+            }
+            .foregroundStyle(.texto)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom) { rodape }
+        .background(.fundo)
+        .photosPicker(isPresented: $abrirGaleria, selection: $itemDaGaleria, matching: .images)
+        .onChange(of: itemDaGaleria) { carregarDaGaleria() }
+        .fullScreenCover(isPresented: $abrirCamera) {
+            Camera { foto = $0 }.ignoresSafeArea()
+        }
+        .onAppear {
+            frase = registro.oQueFicou ?? ""
+            foto = registro.foto.flatMap(UIImage.init(data:))
+        }
+    }
+
+    private var campoDeTexto: some View {
+        TextEditor(text: $frase)
+            .focused($escrevendo)
+            .font(.corpo)
+            .scrollContentBackground(.hidden)
+            .tint(.freaks)
+            .padding(14)
+            .frame(minHeight: 190, alignment: .topLeading)
+            .background(.card, in: .rect(cornerRadius: 22))
+            .overlay(alignment: .topLeading) {
+                if frase.isEmpty {
+                    Text("Escreve aqui…")
+                        .font(.corpo)
+                        .foregroundStyle(.texto2)
+                        .padding(.horizontal, 19)
+                        .padding(.vertical, 22)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+
+    @ViewBuilder
+    private var areaDaFoto: some View {
+        if let foto {
+            Image(uiImage: foto)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 120, height: 150)
+                .clipShape(.rect(cornerRadius: 18))
+                .overlay(alignment: .topTrailing) {
+                    Button("Tirar foto", systemImage: "xmark") { self.foto = nil }
+                        .labelStyle(.iconOnly)
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 28, height: 28)
+                        .background(.black.opacity(0.55), in: .circle)
+                        .padding(6)
+                        .accessibilityLabel("Remover foto")
+                }
+                .accessibilityLabel("Foto do que ficou")
+        } else {
+            Button {
+                escrevendo = false
+                escolherOrigem = true
+            } label: {
+                Label("Adicionar foto", systemImage: "camera.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.texto)
+                    .padding(.horizontal, 16)
+                    .frame(height: 44)
+                    .background(.card, in: .capsule)
+            }
+            // O menu sai do próprio botão.
+            .confirmationDialog("Adicionar foto", isPresented: $escolherOrigem) {
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    Button("Tirar foto") { abrirCamera = true }
+                }
+                Button("Escolher da galeria") { abrirGaleria = true }
+            }
+        }
+    }
+
+    private var rodape: some View {
+        VStack(spacing: 4) {
+            Button("Salvar e continuar") { salvar() }
+                .buttonStyle(.principal)
+                .disabled(!temAlgo)
+            Button("Pular esse passo") { aoContinuar() }
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.texto2)
+                .frame(minHeight: 44)
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
+        .background(.fundo)
+    }
+
+    private func carregarDaGaleria() {
+        guard let item = itemDaGaleria else { return }
+        Task {
+            if let dados = try? await item.loadTransferable(type: Data.self), let imagem = UIImage(data: dados) {
+                foto = imagem
+            }
+            itemDaGaleria = nil
+        }
+    }
+
+    private func salvar() {
+        let texto = frase.trimmingCharacters(in: .whitespacesAndNewlines)
+        registro.oQueFicou = texto.isEmpty ? nil : texto
+        registro.foto = foto.flatMap { Self.comprimir($0) }
+        try? contexto.save()
+        aoContinuar()
+    }
+
+    /// Reduz pra no máximo 1600 px e JPEG, pra não pesar no iPhone.
+    private static func comprimir(_ imagem: UIImage) -> Data? {
+        let maior = max(imagem.size.width, imagem.size.height)
+        let escala = min(1, 1600 / maior)
+        let tamanho = CGSize(width: imagem.size.width * escala, height: imagem.size.height * escala)
+        let formato = UIGraphicsImageRendererFormat()
+        formato.scale = 1
+        let reduzida = UIGraphicsImageRenderer(size: tamanho, format: formato).image { _ in
+            imagem.draw(in: CGRect(origin: .zero, size: tamanho))
+        }
+        return reduzida.jpegData(compressionQuality: 0.8)
+    }
+}
+
+/// A câmera do iOS (o PhotosPicker só abre a galeria).
+private struct Camera: UIViewControllerRepresentable {
+    let aoTirar: (UIImage) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let controle = UIImagePickerController()
+        controle.sourceType = .camera
+        controle.delegate = context.coordinator
+        return controle
+    }
+
+    func updateUIViewController(_ controle: UIImagePickerController, context: Context) {}
+
+    func makeCoordinator() -> Coordenador { Coordenador(self) }
+
+    final class Coordenador: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        let pai: Camera
+        init(_ pai: Camera) { self.pai = pai }
+
+        func imagePickerController(_ picker: UIImagePickerController,
+                                   didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+            if let imagem = info[.originalImage] as? UIImage { pai.aoTirar(imagem) }
+            pai.dismiss()
+        }
+
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+            pai.dismiss()
+        }
+    }
+}
+
+#Preview {
+    let registro = RegistroDoDia(data: .now, livro: "JHN", capitulo: 4)
+    return NavigationStack { TelaOQueFicou(registro: registro) }
+        .modelContainer(for: RegistroDoDia.self, inMemory: true)
+}
