@@ -11,7 +11,21 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Pouso", "target-membership": [ "Pouso" ] },
+    {
+      "kind": "folder",
+      "path": "Pouso",
+      "target-membership": [
+        "Pouso",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Pouso",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "Compartilhado", "target-membership": [ "Pouso", "PousoMonitor", "PousoShieldAction", "PousoShieldConfiguration", "PousoWidget" ] },
     {
       "kind": "folder",
@@ -112,6 +126,7 @@
         "DEVELOPMENT_TEAM": "653339QRYZ",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Pouso/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Pouso",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",

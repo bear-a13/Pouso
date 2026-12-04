@@ -36,8 +36,7 @@ enum Horario {
         // Se passar da meia-noite o dia já acabou: não tem pausa pra voltar.
         guard calendario.isDate(fim, inSameDayAs: agora) else { return }
 
-        // O início vai sem segundos e o fim com segundos, pra nunca ficar abaixo
-        // dos 15 min mínimos que a Apple exige.
+    
         let agenda = DeviceActivitySchedule(
             intervalStart: calendario.dateComponents([.year, .month, .day, .hour, .minute], from: agora),
             intervalEnd: calendario.dateComponents([.year, .month, .day, .hour, .minute, .second], from: fim),

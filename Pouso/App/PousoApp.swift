@@ -6,7 +6,7 @@ struct PousoApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Abas()
         }
     }
 }
