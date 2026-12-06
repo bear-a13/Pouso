@@ -18,7 +18,7 @@ struct Chip: View {
         }
         .font(.subheadline.weight(.semibold))
         .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
         .foregroundStyle(selecionado ? Color.base : .texto)
         .background(selecionado ? Color.freaks : .card, in: .capsule)
         .accessibilityAddTraits(selecionado ? .isSelected : [])

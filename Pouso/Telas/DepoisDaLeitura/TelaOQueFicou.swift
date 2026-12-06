@@ -24,10 +24,10 @@ struct TelaOQueFicou: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
                 Chip(texto: "\(nomeLivro) \(registro.capitulo)", icone: "book.fill", corIcone: .acaoTexto)
 
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 12) {
                     Text("O que ficou pra você hoje?")
                         .font(.tituloOnboarding)
                     Text("Uma frase já vale.")
@@ -39,9 +39,11 @@ struct TelaOQueFicou: View {
                 areaDaFoto
 
                 HStack(spacing: 10) {
-                    Teo(pose: .tranquilo, tamanho: 40)
+                    Teo(pose: .tranquilo, tamanho: 38)
+                        .frame(width: 40, height: 40)
+                        .background(.card, in: .circle)
                     Text("Teo: “Sem pressão, escreve do seu jeito.”")
-                        .font(.footnote.weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.iaTexto)
                 }
             }
@@ -68,8 +70,9 @@ struct TelaOQueFicou: View {
             .focused($escrevendo)
             .font(.corpo)
             .scrollContentBackground(.hidden)
-            .tint(.freaks)
-            .padding(14)
+            .tint(.acaoTexto)
+            .padding(.horizontal, 13)
+            .padding(.vertical, 8)
             .frame(minHeight: 190, alignment: .topLeading)
             .background(.card, in: .rect(cornerRadius: 22))
             .overlay(alignment: .topLeading) {
@@ -77,8 +80,8 @@ struct TelaOQueFicou: View {
                     Text("Escreve aqui…")
                         .font(.corpo)
                         .foregroundStyle(.texto2)
-                        .padding(.horizontal, 19)
-                        .padding(.vertical, 22)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 16)
                         .allowsHitTesting(false)
                 }
             }
@@ -126,14 +129,14 @@ struct TelaOQueFicou: View {
     }
 
     private var rodape: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 12) {
             Button("Salvar e continuar") { salvar() }
                 .buttonStyle(.principal)
                 .disabled(!temAlgo)
             Button("Pular esse passo") { aoContinuar() }
-                .font(.subheadline.weight(.medium))
+                .font(.callout.weight(.semibold))
                 .foregroundStyle(.texto2)
-                .frame(minHeight: 44)
+                .frame(minHeight: 48)
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 8)

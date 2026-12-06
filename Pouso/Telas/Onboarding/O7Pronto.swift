@@ -8,46 +8,48 @@ struct O7Pronto: View {
     @State private var ajustes = Ajustes.shared
 
     var body: some View {
-        TelaOnboarding(passo: PassoOnboarding.pronto.rawValue) {
+        TelaOnboarding {
             Celebracao {
-                Teo(pose: .celebrando, tamanho: 220)
+                Teo(pose: .celebrando, tamanho: 250)
             }
-            .frame(height: 300)
+            .frame(width: 340, height: 326)
+            .frame(maxWidth: .infinity)
             .overlay(alignment: .topLeading) {
                 Text("bora!")
-                    .font(.teoManuscrito(32))
+                    .font(.teoManuscrito(34))
                     .foregroundStyle(.hojeTexto)
-                    .padding(.top, 40)
+                    .padding(.top, 32)
+                    .padding(.leading, 24)
             }
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text("Tudo pronto, \(ajustes.nome)!")
-                    .font(.tituloOnboarding)
+                    .font(.tituloGrande)
                     .foregroundStyle(.texto)
                 Text("\(quando) às \(ajustes.horarioTexto) eu te chamo pra João 1.")
                     .font(.corpo)
                     .foregroundStyle(.texto2)
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: 14) {
                 CardConquista(rotulo: "Horário", icone: "calendar", numero: ajustes.horarioTexto,
-                              unidade: ajustes.diasTexto, cor: .atos, miolo: .atosClaro)
+                              unidade: ajustes.diasTexto, cor: .atos, miolo: .atosClaro, tinta: .atos7)
                 CardConquista(rotulo: "Em pausa", icone: "lock.fill", numero: "\(totalDeApps)",
-                              unidade: totalDeApps == 1 ? "app" : "apps", cor: .hope, miolo: .hopeClaro)
+                              unidade: totalDeApps == 1 ? "app" : "apps", cor: .hope, miolo: .hopeClaro, tinta: .hope6)
                 CardConquista(rotulo: "João", icone: "book.fill", numero: "21",
-                              unidade: "capítulos", cor: .freaks, miolo: .freaksClaro)
+                              unidade: "capítulos", cor: .freaks, miolo: .freaksClaro, tinta: .freaks7)
             }
         } botoes: {
             Button(action: aoConcluir) {
                 Label("Ir pro Hoje", systemImage: "arrow.right")
                     .font(.botaoBricolage)
             }
-            .buttonStyle(.principal)
+            .buttonStyle(.principal(altura: 62, raio: 22))
             Button(action: aoRevisar) {
                 Label("Revisar escolhas", systemImage: "chevron.left")
                     .font(.botaoBricolage)
             }
-            .buttonStyle(.secundario)
+            .buttonStyle(.secundario(altura: 62, raio: 22))
         }
         .navigationBarBackButtonHidden()
     }

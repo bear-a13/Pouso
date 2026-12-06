@@ -15,19 +15,19 @@ struct DiaDaSemana: View {
     var body: some View {
         VStack(spacing: 2) {
             Text(letra)
-                .font(.legenda.weight(.semibold))
+                .font(.caption2.weight(.semibold))
             Text("\(numero)")
-                .font(.numeroCalendario)
+                .font(.custom(Fonte.bricolageExtraBold, size: 18, relativeTo: .body))
         }
         .foregroundStyle(corDoNumero)
-        .frame(maxWidth: .infinity, minHeight: 60)
+        .frame(maxWidth: .infinity, minHeight: 62)
         .background { fundo }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Dia \(numero), \(descricao)")
     }
 
     @ViewBuilder private var fundo: some View {
-        let forma = RoundedRectangle(cornerRadius: 22)
+        let forma = RoundedRectangle(cornerRadius: 23)
         switch estado {
         case .feito: forma.fill(.freaks)
         case .hoje: forma.strokeBorder(.atos, lineWidth: 2)

@@ -7,26 +7,21 @@ struct O1BoasVindas: View {
     @State private var flutuando = false
 
     var body: some View {
-        TelaOnboarding {
-            Teo(pose: .oi, tamanho: 220)
+        TelaOnboarding(espaco: 24) {
+            // Herói: o Teo flutuando, com o "oi!" escrito à mão no alto, à direita.
+            Teo(pose: .oi, tamanho: 290)
                 .offset(y: flutuando ? -8 : 8)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 60)
-                .overlay(alignment: .top) {
-                    HStack(alignment: .top) {
-                        Selo("Pouso", fundo: .atos, cor: .base)
-                        Spacer()
-                        Text("oi! eu sou o Teo")
-                            .font(.teoManuscrito(24))
-                            .foregroundStyle(.hojeTexto)
-                    }
-                    .padding(20)
+                .frame(maxWidth: .infinity, minHeight: 420, alignment: .bottom)
+                .overlay(alignment: .topTrailing) {
+                    Text("oi! eu sou o Teo")
+                        .font(.teoManuscrito(28))
+                        .foregroundStyle(.texto)
+                        .padding(.top, 96)
                 }
-                .background(.iaSuperficie, in: .rect(cornerRadius: 28))
 
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("Pare, \(Text("pouse").foregroundStyle(.acaoTexto)) e leia.")
-                    .font(.tituloOnboarding)
+                    .font(.tituloBoasVindas)
                     .foregroundStyle(.texto)
                 Text("Todo dia, no seu horário, eu pauso os apps que distraem até você ler um capítulo. Uns 5 minutos.")
                     .font(.corpo)

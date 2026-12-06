@@ -21,7 +21,7 @@ struct TelaRecompensa: View {
 
             Spacer(minLength: 16)
 
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
                 Text("Leitura feita!")
                     .font(.tituloCelebracao)
                     .foregroundStyle(.hojeTexto)
@@ -33,13 +33,13 @@ struct TelaRecompensa: View {
 
             HStack(spacing: 14) {
                 CardConquista(rotulo: "Sequência", icone: "bolt.fill", numero: "\(sequencia)",
-                              unidade: sequencia == 1 ? "dia" : "dias", cor: .atos, miolo: .atosClaro)
+                              unidade: sequencia == 1 ? "dia" : "dias", cor: .atos, miolo: .atosClaro, tinta: .atos7)
                 CardConquista(rotulo: "Capítulos", icone: "book.fill", numero: "\(Plano.lidos.count)",
-                              unidade: Plano.lidos.count == 1 ? "lido" : "lidos", cor: .freaks, miolo: .freaksClaro)
+                              unidade: Plano.lidos.count == 1 ? "lido" : "lidos", cor: .freaks, miolo: .freaksClaro, tinta: .freaks7)
                 CardConquista(rotulo: "Tempo", icone: "gauge.with.dots.needle.33percent",
-                              numero: tempo, unidade: "min", cor: .hope, miolo: .hopeClaro)
+                              numero: tempo, unidade: "min", cor: .hope, miolo: .hopeClaro, tinta: .hope6)
             }
-            .padding(.top, 24)
+            .padding(.top, 40)
 
             Spacer(minLength: 24)
 
@@ -48,12 +48,12 @@ struct TelaRecompensa: View {
                     Label("Voltar pro Hoje", systemImage: "arrow.right")
                         .font(.botaoBricolage)
                 }
-                .buttonStyle(.principal)
+                .buttonStyle(.principal(altura: 62, raio: 22))
                 Button(action: aoVoltar) {
                     Label("Ver no diário", systemImage: "calendar")
                         .font(.botaoBricolage)
                 }
-                .buttonStyle(.secundario)
+                .buttonStyle(.secundario(altura: 62, raio: 22))
             }
         }
         .padding(.horizontal, 16)

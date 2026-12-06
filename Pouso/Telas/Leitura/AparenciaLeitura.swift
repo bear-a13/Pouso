@@ -5,73 +5,79 @@ struct AparenciaLeitura: View {
     @State private var ajustes = Ajustes.shared
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 20) {
             CabecalhoSheet(titulo: "Aparência")
 
-            RotuloSecao("Tamanho do texto")
-            tamanho
-
-            RotuloSecao("Fonte").padding(.top, 8)
-            fonte
-
-            RotuloSecao("Fundo").padding(.top, 8)
-            fundos
+            VStack(alignment: .leading, spacing: 10) {
+                RotuloSecao("Tamanho do texto")
+                tamanho
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                RotuloSecao("Fonte")
+                fonte
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                RotuloSecao("Fundo")
+                fundos
+            }
 
             VStack(spacing: 0) {
                 Toggle("Números dos versículos", isOn: $ajustes.mostrarNumeros)
                     .padding(.vertical, 12)
-                Divider().overlay(.linha)
+                Rectangle().fill(.sobreposicao).frame(height: 1).padding(.horizontal, -16)
                 Toggle(isOn: $ajustes.teoNaLeitura) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Teo durante a leitura")
                         Text("mostra o “Ficou com dúvida?”")
-                            .font(.legenda)
+                            .font(.footnote)
                             .foregroundStyle(.texto2)
                     }
                 }
                 .padding(.vertical, 12)
             }
+            .font(.callout.weight(.medium))
             .tint(.freaks)
             .padding(.horizontal, 16)
-            .background(.fundo.opacity(0.5), in: .rect(cornerRadius: 18))
-            .padding(.top, 12)
+            .background(.fundo, in: .rect(cornerRadius: 20))
         }
         .foregroundStyle(.texto)
-        .padding(20)
-        .presentationDetents([.medium, .large])
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .presentationDetents([.height(567), .large])
         .presentationBackground(.card)
     }
 
     /// 5 passos, de "A" pequeno a "A" grande.
     private var tamanho: some View {
-        HStack {
-            Text("A").font(.footnote)
+        HStack(spacing: 16) {
+            Text("A").font(.subheadline.weight(.semibold)).foregroundStyle(.texto2)
             ForEach(0..<5) { passo in
                 Button {
                     ajustes.tamanhoTexto = passo
                 } label: {
                     Circle()
                         .fill(passo == ajustes.tamanhoTexto ? Color.freaks : Color.texto2)
-                        .frame(width: passo == ajustes.tamanhoTexto ? 22 : 7)
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .frame(width: passo == ajustes.tamanhoTexto ? 22 : 8)
+                        .frame(maxWidth: .infinity, minHeight: 52)
                         .contentShape(.rect)
                 }
                 .accessibilityLabel("Tamanho \(passo + 1) de 5")
             }
             Text("A").font(.title2.weight(.semibold))
         }
-        .padding(.horizontal, 20)
-        .background(.fundo.opacity(0.5), in: .capsule)
+        .padding(.horizontal, 18)
+        .background(.fundo, in: .capsule)
         .animation(.snappy, value: ajustes.tamanhoTexto)
     }
 
     private var fonte: some View {
         HStack(spacing: 4) {
-            opcaoFonte("Sem serifa", serifa: false, fonte: .botao)
-            opcaoFonte("Com serifa", serifa: true, fonte: .custom(Fonte.sourceSerif, size: 17, relativeTo: .body))
+            opcaoFonte("Sem serifa", serifa: false, fonte: .callout.weight(.semibold))
+            opcaoFonte("Com serifa", serifa: true, fonte: .custom(Fonte.sourceSerif, size: 16, relativeTo: .callout))
         }
         .padding(4)
-        .background(.fundo.opacity(0.5), in: .rect(cornerRadius: 16))
+        .background(.fundo, in: .rect(cornerRadius: 16))
     }
 
     private func opcaoFonte(_ titulo: String, serifa: Bool, fonte: Font) -> some View {
@@ -82,7 +88,7 @@ struct AparenciaLeitura: View {
             Text(titulo)
                 .font(fonte)
                 .foregroundStyle(ativo ? Color.base : Color.texto)
-                .frame(maxWidth: .infinity, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 42)
                 .background(ativo ? Color.freaks : .clear, in: .rect(cornerRadius: 12))
         }
     }
@@ -109,7 +115,7 @@ struct AparenciaLeitura: View {
                         if ativo { Circle().strokeBorder(.freaks, lineWidth: 3) }
                     }
                 Text(nome)
-                    .font(.footnote)
+                    .font(.footnote.weight(.medium))
                     .foregroundStyle(ativo ? Color.texto : Color.texto2)
             }
         }
@@ -119,20 +125,27 @@ struct AparenciaLeitura: View {
 /// Título da sheet + botão de fechar (usado na 5b e na 5c).
 struct CabecalhoSheet: View {
     let titulo: String
+    var subtitulo: String?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HStack {
-            Text(titulo).font(.saudacao)
-            Spacer()
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(titulo).font(.saudacao)
+                if let subtitulo {
+                    Text(subtitulo)
+                        .font(.subheadline)
+                        .foregroundStyle(.texto2)
+                }
+            }
+            Spacer(minLength: 0)
             Button("Fechar", systemImage: "xmark") { dismiss() }
                 .labelStyle(.iconOnly)
                 .font(.footnote.weight(.bold))
                 .foregroundStyle(.texto)
                 .frame(width: 32, height: 32)
-                .background(.fundo.opacity(0.5), in: .circle)
+                .background(.fundo, in: .circle)
         }
-        .padding(.bottom, 4)
     }
 }
 

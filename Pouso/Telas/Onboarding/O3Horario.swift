@@ -20,12 +20,13 @@ struct O3Horario: View {
                     .datePickerStyle(.wheel)
                     .labelsHidden()
                 Text("seus apps ficam em pausa até você ler")
-                    .font(.legenda)
+                    .font(.footnote)
                     .foregroundStyle(.texto2)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(.card, in: .rect(cornerRadius: 22))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(.card, in: .rect(cornerRadius: 24))
 
             secao("Sugestões") {
                 FluxoDeChips {
@@ -50,9 +51,9 @@ struct O3Horario: View {
                             if ativo { ajustes.dias.remove(dia) } else { ajustes.dias.insert(dia) }
                         } label: {
                             Text(letras[dia - 1])
-                                .font(.numeroCalendario)
+                                .font(.callout.bold())
                                 .foregroundStyle(ativo ? Color.base : .texto)
-                                .frame(width: 40, height: 40)
+                                .frame(width: 44, height: 44)
                                 .background(ativo ? Color.freaks : .card, in: .circle)
                         }
                         .buttonStyle(.plain)
@@ -85,9 +86,9 @@ struct O3Horario: View {
     }
 
     private func secao(_ titulo: String, @ViewBuilder conteudo: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 14) {
             Text(titulo)
-                .font(.subheadline)
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.texto2)
             conteudo()
         }

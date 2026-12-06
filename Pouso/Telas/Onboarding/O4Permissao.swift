@@ -14,25 +14,25 @@ struct O4Permissao: View {
 
     var body: some View {
         TelaOnboarding(passo: PassoOnboarding.permissao.rawValue) {
-            Teo(pose: .tranquilo, tamanho: 150)
-                .padding(24)
-                .frame(maxWidth: .infinity)
+            Teo(pose: .tranquilo, tamanho: 180)
+                .frame(maxWidth: .infinity, minHeight: 210, alignment: .bottom)
                 .background(.iaSuperficie, in: .rect(cornerRadius: 28))
 
-            TituloOnboarding(titulo: "Pra pausar seus apps, preciso de uma permissão")
+            Text("Pra pausar seus apps, preciso de uma permissão")
+                .font(.tituloOnboardingMenor)
+                .foregroundStyle(.texto)
+                .fixedSize(horizontal: false, vertical: true)
 
-            VStack(alignment: .leading, spacing: 14) {
-                ForEach(garantias, id: \.0) { icone, texto in
-                    HStack(spacing: 14) {
-                        Image(systemName: icone)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.base)
-                            .frame(width: 32, height: 32)
-                            .background(.freaks, in: .rect(cornerRadius: 8))
-                        Text(texto)
-                            .font(.corpo)
-                            .foregroundStyle(.texto)
-                    }
+            ForEach(garantias, id: \.0) { icone, texto in
+                HStack(spacing: 12) {
+                    Image(systemName: icone)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.base)
+                        .frame(width: 40, height: 40)
+                        .background(.freaks, in: .rect(cornerRadius: 12))
+                    Text(texto)
+                        .font(.callout)
+                        .foregroundStyle(.texto)
                 }
             }
 

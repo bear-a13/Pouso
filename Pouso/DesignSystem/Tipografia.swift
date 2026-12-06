@@ -19,8 +19,14 @@ extension Font {
     static let tituloCapitulo = Font.custom(Fonte.bricolageExtraBold, size: 40, relativeTo: .largeTitle)
     /// "Bíblia", "Diário", "Ajustes", "Pombos".
     static let tituloGrande = Font.custom(Fonte.bricolageExtraBold, size: 34, relativeTo: .largeTitle)
+    /// "Pare, pouse e leia." (O1).
+    static let tituloBoasVindas = Font.custom(Fonte.bricolageExtraBold, size: 38, relativeTo: .largeTitle)
     /// "Que horas você quer pousar?".
     static let tituloOnboarding = Font.custom(Fonte.bricolageExtraBold, size: 32, relativeTo: .largeTitle)
+    /// "Pra pausar seus apps, preciso de uma permissão" (O4).
+    /// 30: "Precisa de um tempo?" (1c).
+    static let tituloUmTempo = Font.custom(Fonte.bricolageExtraBold, size: 30, relativeTo: .title)
+    static let tituloOnboardingMenor = Font.custom(Fonte.bricolageExtraBold, size: 28, relativeTo: .title)
     /// "7:00", "21", "100%".
     static let numeroCard = Font.custom(Fonte.bricolageExtraBold, size: 28, relativeTo: .title)
     /// "Oi, Bernardo", "6 apps".

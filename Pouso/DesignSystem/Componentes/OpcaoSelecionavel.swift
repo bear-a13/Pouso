@@ -9,10 +9,10 @@ struct OpcaoSelecionavel: View {
 
     var body: some View {
         Button(action: acao) {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 14) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text(titulo).font(.opcao)
-                    Text(detalhe).font(.subheadline)
+                    Text(detalhe).font(.callout)
                         .foregroundStyle(selecionada ? Color.base : .texto2)
                 }
                 Spacer(minLength: 0)
@@ -24,14 +24,14 @@ struct OpcaoSelecionavel: View {
                         .background(.sobreCor, in: .circle)
                 } else {
                     Circle()
-                        .strokeBorder(.texto2, lineWidth: 1.5)
+                        .strokeBorder(.texto2, lineWidth: 2)
                         .frame(width: 28, height: 28)
                 }
             }
             .foregroundStyle(selecionada ? Color.base : .texto)
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(selecionada ? Color.freaks : .card, in: .rect(cornerRadius: 20))
+            .background(selecionada ? Color.freaks : .card, in: .rect(cornerRadius: 24))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selecionada ? .isSelected : [])

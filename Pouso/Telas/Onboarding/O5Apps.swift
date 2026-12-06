@@ -12,11 +12,11 @@ struct O5Apps: View {
             TituloOnboarding(titulo: "O que mais te puxa pro celular?", anotacao: "pode escolher quantos quiser")
 
             if total > 0 {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(total == 1 ? "1 app" : "\(total) apps")
-                        .font(.tituloCelebracao)
+                        .font(.tituloCard)
                     Text("ficam em pausa até a leitura")
-                        .font(.teoManuscrito(22))
+                        .font(.teoManuscrito(24))
                     FluxoDeChips {
                         ForEach(Array(selecao.applicationTokens), id: \.self) { token in
                             chip { Label(token) }
@@ -25,20 +25,26 @@ struct O5Apps: View {
                             chip { Label(token) }
                         }
                     }
+                    .padding(.top, 10)
                 }
-                .foregroundStyle(.base)
-                .padding(4)
-                .cartao(.limaCard)
+                .foregroundStyle(.freaks8)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.limaCard, in: .rect(cornerRadius: 28))
             }
 
             HStack(spacing: 12) {
                 Image(systemName: "bolt.fill")
                     .foregroundStyle(.hojeTexto)
                 Text("Dica: comece com 2 ou 3 apps. Dá pra ajustar depois em Ajustes.")
-                    .font(.subheadline)
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(.texto)
             }
-            .cartao()
+            .padding(.horizontal, 18)
+            .padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.card, in: .rect(cornerRadius: 24))
         } botoes: {
             Button("Mudar escolha") { mostrarPicker = true }
                 .buttonStyle(.secundario)
@@ -61,10 +67,10 @@ struct O5Apps: View {
     private func chip(@ViewBuilder _ conteudo: () -> some View) -> some View {
         conteudo()
             .labelStyle(.titleAndIcon)
-            .font(.subheadline.weight(.semibold))
+            .font(.footnote.weight(.semibold))
             .foregroundStyle(.acaoTexto)
             .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .padding(.vertical, 8)
             .background(.sobreCor, in: .capsule)
     }
 }

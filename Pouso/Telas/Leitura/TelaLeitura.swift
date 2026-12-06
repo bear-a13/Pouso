@@ -155,7 +155,7 @@ struct TelaLeitura: View {
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button { mostrarAparencia = true } label: {
-                Text("Aa").font(.title3.weight(.medium))
+                Image(systemName: "textformat.alt")
             }
             .accessibilityLabel("Aparência")
         }
@@ -178,16 +178,18 @@ struct TelaLeitura: View {
     }
 
     private var rodape: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 18) {
             if ajustes.teoNaLeitura {
                 PerguntaProTeo()
             }
             if !leituraFeita {
-                Button("Terminei a leitura") {
+                Button {
                     Plano.concluirHoje()
                     registroFeito = Registros.concluirLeitura(
                         livro: livro, capitulo: atual,
                         duracao: Date.now.timeIntervalSince(abertaEm), em: contexto)
+                } label: {
+                    Text("Terminei a leitura")
                 }
                 .buttonStyle(.principal)
             }
@@ -321,16 +323,19 @@ private struct PerguntaProTeo: View {
         HStack(spacing: 10) {
             Teo(pose: .icone, tamanho: 30)
                 .clipShape(.circle)
+                .frame(width: 32, height: 32)
+                .background(.card, in: .circle)
             Text("Ficou com dúvida? Pergunta pro Teo")
-                .font(.subheadline)
+                .font(.subheadline.weight(.medium))
                 .foregroundStyle(.iaTexto)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14)
-        .frame(maxWidth: .infinity, minHeight: 56)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity)
         .overlay {
             RoundedRectangle(cornerRadius: 18)
-                .strokeBorder(.iaTexto.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
+                .strokeBorder(.hope, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
         }
     }
 }

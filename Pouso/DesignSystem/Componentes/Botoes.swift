@@ -6,15 +6,22 @@ import SwiftUI
 
 /// Lima, largura total, 56 pt. A ação principal da tela.
 struct BotaoPrincipal: ButtonStyle {
+    /// Sem raio é cápsula; com raio vira retângulo arredondado (ex.: O7, 62 pt e raio 22).
+    var altura: CGFloat = 56
+    var raio: CGFloat?
+
     func makeBody(configuration: Configuration) -> some View {
-        BotaoCapsula(configuration: configuration, fundo: .freaks, texto: .base)
+        BotaoCapsula(configuration: configuration, fundo: .freaks, texto: .base, altura: altura, raio: raio)
     }
 }
 
 /// Mesmo tamanho do principal, em cima do card.
 struct BotaoSecundario: ButtonStyle {
+    var altura: CGFloat = 56
+    var raio: CGFloat?
+
     func makeBody(configuration: Configuration) -> some View {
-        BotaoCapsula(configuration: configuration, fundo: .card, texto: .texto)
+        BotaoCapsula(configuration: configuration, fundo: .card, texto: .texto, altura: altura, raio: raio)
     }
 }
 
@@ -22,24 +29,28 @@ private struct BotaoCapsula: View {
     let configuration: ButtonStyleConfiguration
     let fundo: Color
     let texto: Color
+    let altura: CGFloat
+    let raio: CGFloat?
     @Environment(\.isEnabled) private var habilitado
 
     var body: some View {
         configuration.label
             .font(.botao)
             .foregroundStyle(texto)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .background(fundo, in: .capsule)
+            .frame(maxWidth: .infinity, minHeight: altura)
+            .background(fundo, in: raio.map { AnyShape(.rect(cornerRadius: $0)) } ?? AnyShape(.capsule))
             .opacity(habilitado ? (configuration.isPressed ? 0.8 : 1) : 0.4)
     }
 }
 
 extension ButtonStyle where Self == BotaoPrincipal {
     static var principal: BotaoPrincipal { .init() }
+    static func principal(altura: CGFloat, raio: CGFloat) -> BotaoPrincipal { .init(altura: altura, raio: raio) }
 }
 
 extension ButtonStyle where Self == BotaoSecundario {
     static var secundario: BotaoSecundario { .init() }
+    static func secundario(altura: CGFloat, raio: CGFloat) -> BotaoSecundario { .init(altura: altura, raio: raio) }
 }
 
 #Preview {

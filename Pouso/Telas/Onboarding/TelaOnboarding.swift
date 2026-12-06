@@ -4,13 +4,15 @@ import SwiftUI
 struct TelaOnboarding<Conteudo: View, Botoes: View>: View {
     /// Passo atual (1 a 7). nil = sem barra (O1).
     var passo: Int?
+    /// Espaço entre os blocos do conteúdo (14 no Figma; 24 na O1).
+    var espaco: CGFloat = 14
     @ViewBuilder var conteudo: Conteudo
     @ViewBuilder var botoes: Botoes
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: espaco) {
                     conteudo
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -31,27 +33,27 @@ struct TelaOnboarding<Conteudo: View, Botoes: View>: View {
         .toolbar {
             if let passo {
                 ToolbarItem(placement: .principal) {
-                    BarraProgresso(passo: passo, total: PassoOnboarding.allCases.count)
+                    BarraProgresso(passo: passo, total: PassoOnboarding.lembrete.rawValue)
                 }
             }
         }
     }
 }
 
-/// Segmentos: preenchidos em lima, vazios em card.
+/// Segmentos: preenchidos em lima, vazios em card. Vai do Nome ao O6 (a O7 não tem barra).
 struct BarraProgresso: View {
     let passo: Int
     let total: Int
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 6) {
             ForEach(1...total, id: \.self) { indice in
                 Capsule()
                     .fill(indice <= passo ? Color.freaks : .card)
                     .frame(height: 6)
             }
         }
-        .frame(width: 290)
+        .frame(width: 300)
         .accessibilityElement()
         .accessibilityLabel("Passo \(passo) de \(total)")
     }

@@ -8,15 +8,18 @@ struct CardConquista: View {
     let unidade: String
     let cor: Color
     let miolo: Color
+    /// Cor do ícone, número e unidade no miolo (tom escuro da mesma cor: atos7, hope6, freaks7).
+    var tinta: Color = .base
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 0) {
             Text(rotulo)
                 .font(.rotuloCard)
-                .tracking(0.5)
+                .tracking(0.48)
                 .textCase(.uppercase)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                .frame(minHeight: 34)
 
             HStack(spacing: 6) {
                 Image(systemName: icone)
@@ -27,20 +30,20 @@ struct CardConquista: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                     Text(unidade)
-                        .font(.rotuloCard)
+                        .font(.custom(Fonte.bricolageExtraBold, size: 10, relativeTo: .caption2))
+                        .tracking(0.4)
                         .textCase(.uppercase)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
             }
+            .foregroundStyle(tinta)
             .padding(.horizontal, 8)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity)
-            .background(miolo, in: .rect(cornerRadius: 16))
+            .frame(maxWidth: .infinity, minHeight: 76)
+            .background(miolo, in: .rect(cornerRadius: 18))
         }
         .foregroundStyle(.base)
-        .padding(.top, 10)
-        .padding([.horizontal, .bottom], 6)
+        .padding([.horizontal, .bottom], 5)
         .background(cor, in: .rect(cornerRadius: 22))
         .accessibilityElement(children: .combine)
     }

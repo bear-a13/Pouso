@@ -7,11 +7,11 @@ struct TeoFala: View {
     var aoAbrir: (() -> Void)?
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 4) {
-            Teo(pose: pose, tamanho: 84)
+        HStack(alignment: .bottom, spacing: 10) {
+            Teo(pose: pose, tamanho: 88)
 
             HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text("Teo")
                         .font(.teoNome)
                         .foregroundStyle(.hope8)
@@ -33,8 +33,18 @@ struct TeoFala: View {
                     .accessibilityLabel("Conversar com o Teo")
                 }
             }
-            .padding(16)
-            .background(.hope, in: .rect(cornerRadius: 22))
+            .padding(.top, 12)
+            .padding(.bottom, 14)
+            .padding(.leading, 16)
+            .padding(.trailing, 10)
+            .background(.hope, in: UnevenRoundedRectangle(
+                            topLeadingRadius: 16,
+                            bottomLeadingRadius: 0,
+                            bottomTrailingRadius: 16,
+                            topTrailingRadius: 16,
+                            style: .continuous
+                        ))
+            
             .background(alignment: .bottomLeading) {
                 Bico()
                     .fill(.hope)

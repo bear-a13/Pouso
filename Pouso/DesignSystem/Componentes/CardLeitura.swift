@@ -58,7 +58,7 @@ struct CardLeitura: View {
         .foregroundStyle(.base)
         .padding(.horizontal, 22)
         .padding(.top, 22)
-        .padding(.bottom, 18)
+        .padding(.bottom, estadoFeito ? 18 : 8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(alignment: .topTrailing) {
             // O número gigante decorativo ao fundo.
@@ -72,18 +72,24 @@ struct CardLeitura: View {
         .clipShape(.rect(cornerRadius: 30))
     }
 
+    private var estadoFeito: Bool {
+        if case .feita = estado { return true }
+        return false
+    }
+
     @ViewBuilder private var selo: some View {
         switch estado {
-        case .hoje: Selo("Leitura de hoje")
-        case .feita: Selo("Leitura feita", icone: "checkmark", cor: .acaoTexto)
-        case .umTempo(let texto): Selo(texto)
+        case .hoje: Selo("Leitura de hoje", fundo: .sobreCor, cor: .hojeTexto)
+        case .feita: Selo("Leitura feita", icone: "checkmark", fundo: .sobreCor, cor: .acaoTexto)
+        case .umTempo(let texto): Selo(texto, fundo: .sobreCor, cor: .hojeTexto)
         }
     }
 
     private var botoes: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 2) {
             Button(action: aoLer) {
-                Text("\(Text("Ler agora").font(.botao).foregroundStyle(.acaoTexto)) \(Text("· \(minutos) min").font(.subheadline).foregroundStyle(.texto))")
+                Text("\(Text("Ler agora").font(.custom(Fonte.bricolageExtraBold, size: 19, relativeTo: .headline))) \(Text("· \(minutos) min").font(.callout.weight(.semibold)))")
+                    .foregroundStyle(.acaoTexto)
                     .frame(maxWidth: .infinity, minHeight: 56)
                     .background(.sobreCor, in: .capsule)
             }
@@ -91,7 +97,7 @@ struct CardLeitura: View {
                 Label("Vou ler na Bíblia física", systemImage: "book")
                     .font(.subheadline.weight(.semibold))
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 36)
         }
     }
 
