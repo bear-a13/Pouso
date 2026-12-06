@@ -4,6 +4,7 @@ import SwiftUI
 struct Abas: View {
     enum Aba { case hoje, biblia, diario, pombos }
     @State private var aba = Aba.hoje
+    @State private var navegacao = Navegacao.shared
 
     var body: some View {
         TabView(selection: $aba) {
@@ -14,11 +15,14 @@ struct Abas: View {
                 EmConstrucao(nome: "Bíblia", icone: "book.fill")
             }
             Tab("Diário", systemImage: "calendar", value: .diario) {
-                EmConstrucao(nome: "Diário", icone: "calendar")
+                TelaDiario()
             }
             Tab("Pombos", systemImage: "quote.bubble.fill", value: .pombos) {
                 EmConstrucao(nome: "Pombos", icone: "quote.bubble.fill")
             }
+        }
+        .onChange(of: navegacao.destino) {
+            if navegacao.destino == "diario" { aba = .diario }
         }
     }
 }

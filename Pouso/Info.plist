@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Pra fotografar a página da sua Bíblia ou suas anotações, se você quiser.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Pra salvar a imagem que você criou nas suas fotos.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>BricolageGrotesque-ExtraBold.ttf</string>

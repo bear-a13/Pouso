@@ -4,7 +4,7 @@ import SwiftData
 /// Onde os registros do dia vivem (no App Group, pro widget ler depois) e os atalhos pra mexer neles.
 enum Registros {
     static let container: ModelContainer = {
-        let esquema = Schema([RegistroDoDia.self])
+        let esquema = Schema([RegistroDoDia.self, VersiculoMarcado.self])
         let grupo = ModelConfiguration(schema: esquema, groupContainer: .identifier(AppGroup.id))
         if let container = try? ModelContainer(for: esquema, configurations: grupo) {
             return container
@@ -46,6 +46,35 @@ enum Registros {
             dia = anterior
         }
         return total
+    }
+
+    // MARK: Versículos marcados
+
+    /// Os versículos marcados de um capítulo, em ordem.
+    static func marcados(_ livro: String, _ capitulo: Int, em contexto: ModelContext) -> [VersiculoMarcado] {
+        let busca = FetchDescriptor<VersiculoMarcado>(
+            predicate: #Predicate { $0.livro == livro && $0.capitulo == capitulo },
+            sortBy: [SortDescriptor(\.versiculo)])
+        return (try? contexto.fetch(busca)) ?? []
+    }
+
+    /// Pinta os versículos com a cor (ou tira a cor, se `nil`).
+    static func marcar(_ versiculos: Set<Int>, cor: VersiculoMarcado.Cor?, livro: String, capitulo: Int,
+                       em contexto: ModelContext) {
+        let existentes = Dictionary(marcados(livro, capitulo, em: contexto).map { ($0.versiculo, $0) },
+                                    uniquingKeysWith: { a, _ in a })
+        for numero in versiculos {
+            if let cor {
+                if let marca = existentes[numero] {
+                    marca.cor = cor
+                } else {
+                    contexto.insert(VersiculoMarcado(livro: livro, capitulo: capitulo, versiculo: numero, cor: cor))
+                }
+            } else if let marca = existentes[numero] {
+                contexto.delete(marca)
+            }
+        }
+        try? contexto.save()
     }
 
     /// "Terminei a leitura": marca o dia como feito com o capítulo e o tempo de leitura.

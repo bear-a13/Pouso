@@ -5,8 +5,9 @@ import SwiftUI
 // O Teo pulando e o confete animado ficam pro polimento (por enquanto parados).
 struct TelaRecompensa: View {
     let registro: RegistroDoDia
-    /// "Voltar pro Hoje" e, por enquanto, "Ver no diário" (até a 9b existir).
     var aoVoltar: () -> Void = {}
+    /// Abre o registro de hoje no Diário (9b).
+    var aoVerDiario: () -> Void = {}
 
     @Environment(\.modelContext) private var contexto
     @State private var sequencia = 0
@@ -49,7 +50,7 @@ struct TelaRecompensa: View {
                         .font(.botaoBricolage)
                 }
                 .buttonStyle(.principal(altura: 62, raio: 22))
-                Button(action: aoVoltar) {
+                Button(action: aoVerDiario) {
                     Label("Ver no diário", systemImage: "calendar")
                         .font(.botaoBricolage)
                 }

@@ -21,6 +21,7 @@ struct Guia: Decodable {
     let destaque: Destaque   // versículo em serifa no card
     let teo: String          // fala do Teo no Hoje
     let teoAmanha: String?   // fala do Teo no Hoje da véspera (2b): "Mandou bem! Amanhã…"
+    let notaTeo: String?     // nota do Teo no Registro do dia (9b)
 
     struct Destaque: Decodable {
         let versiculo: Int
@@ -55,6 +56,22 @@ enum Biblia {
     /// O guia do capítulo (título, destaque, fala do Teo), se existir.
     static func guia(_ codigo: String, _ capitulo: Int) -> Guia? {
         livro(codigo)?.guia?.first { $0.capitulo == capitulo }
+    }
+
+    /// "João 4.14–15, 18": versículos seguidos viram intervalo.
+    static func referencia(_ codigo: String, _ capitulo: Int, versiculos: some Collection<Int>) -> String {
+        let nome = livro(codigo)?.nome ?? ""
+        let numeros = versiculos.sorted()
+        guard !numeros.isEmpty else { return "\(nome) \(capitulo)" }
+        var partes: [String] = []
+        var inicio = numeros[0], fim = numeros[0]
+        for n in numeros.dropFirst() {
+            if n == fim + 1 { fim = n; continue }
+            partes.append(inicio == fim ? "\(inicio)" : "\(inicio)–\(fim)")
+            inicio = n; fim = n
+        }
+        partes.append(inicio == fim ? "\(inicio)" : "\(inicio)–\(fim)")
+        return "\(nome) \(capitulo).\(partes.joined(separator: ", "))"
     }
 
     /// Trecho de um capítulo, com o número de cada versículo. Usado pelo Teo pra citar certo.

@@ -13,6 +13,8 @@ struct TelaOQueFicou: View {
     @Environment(\.modelContext) private var contexto
     @State private var frase = ""
     @State private var foto: UIImage?
+    /// Versículos marcados na leitura deste capítulo.
+    @State private var marcados: [VersiculoMarcado] = []
     @State private var escolherOrigem = false
     @State private var abrirCamera = false
     @State private var abrirGaleria = false
@@ -37,6 +39,10 @@ struct TelaOQueFicou: View {
 
                 campoDeTexto
                 areaDaFoto
+                ForEach(BlocoVersiculo.blocos(marcados), id: \.id) { bloco in
+                    BlocoVersiculo(texto: bloco.texto, referencia: bloco.referencia, cor: bloco.cor)
+                }
+                .padding(.vertical, 4)
 
                 HStack(spacing: 10) {
                     Teo(pose: .tranquilo, tamanho: 38)
@@ -62,6 +68,7 @@ struct TelaOQueFicou: View {
         .onAppear {
             frase = registro.oQueFicou ?? ""
             foto = registro.foto.flatMap(UIImage.init(data:))
+            marcados = Registros.marcados(registro.livro, registro.capitulo, em: contexto)
         }
     }
 

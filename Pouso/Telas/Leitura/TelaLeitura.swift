@@ -30,6 +30,10 @@ struct TelaLeitura: View {
     @State private var indoPraFrente = true
     /// Se o dedo está na tela (só troca sozinho enquanto a pessoa puxa, não num deslize rápido).
     @State private var arrastando = false
+    /// Versículos tocados (sublinhados), à espera de cor ou compartilhar na folha.
+    @State private var selecionados: Set<Int> = []
+    /// Cores dos versículos marcados do capítulo na tela.
+    @State private var marcas: [Int: VersiculoMarcado.Cor] = [:]
 
     /// A partir daqui o iPhone começa a vibrar (forte, várias vezes seguidas enquanto puxa).
     private let inicioDaVibracao: CGFloat = 5
@@ -65,7 +69,11 @@ struct TelaLeitura: View {
                     if let titulo = Biblia.guia(livro, atual)?.titulo {
                         Text(titulo).font(.subtituloCapitulo)
                     }
-                    TextoDoCapitulo(versiculos: Biblia.capitulo(livro, atual))
+                    TextoDoCapitulo(versiculos: Biblia.capitulo(livro, atual), marcas: marcas,
+                                    selecionados: selecionados) { numero in
+                        if selecionados.contains(numero) { selecionados.remove(numero) }
+                        else { selecionados.insert(numero) }
+                    }
                     if leituraFeita {
                         marcarLido(atual)
                             .padding(.top, 8)
@@ -121,17 +129,45 @@ struct TelaLeitura: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $mostrarAparencia) { AparenciaLeitura() }
             .sheet(isPresented: $mostrarVersao) { VersaoBiblia() }
+            .sheet(isPresented: folhaAberta) {
+                FolhaVersiculos(livro: livro, capitulo: atual, selecionados: selecionados,
+                                marcadas: Set(selecionados.compactMap { marcas[$0] == nil ? nil : $0 })) { cor in
+                    Registros.marcar(selecionados, cor: cor, livro: livro, capitulo: atual, em: contexto)
+                    carregarMarcas()
+                    selecionados = []
+                } aoFechar: {
+                    selecionados = []
+                }
+            }
+            .onAppear(perform: carregarMarcas)
+            .onChange(of: atual) {
+                selecionados = []
+                carregarMarcas()
+            }
             .navigationDestination(item: $registroFeito) { registro in
                 TelaOQueFicou(registro: registro) { mostrarRecompensa = true }
                     .navigationDestination(isPresented: $mostrarRecompensa) {
                         TelaRecompensa(registro: registro) {
                             aoTerminar()
                             dismiss()
+                        } aoVerDiario: {
+                            aoTerminar()
+                            // Trocar o destino fecha a leitura; as Abas vão pro Diário.
+                            Navegacao.shared.destino = "diario"
                         }
                     }
             }
         }
         .preferredColorScheme(esquema)
+    }
+
+    private var folhaAberta: Binding<Bool> {
+        Binding(get: { !selecionados.isEmpty }, set: { if !$0 { selecionados = [] } })
+    }
+
+    private func carregarMarcas() {
+        marcas = Dictionary(Registros.marcados(livro, atual, em: contexto).map { ($0.versiculo, $0.cor) },
+                            uniquingKeysWith: { a, _ in a })
     }
 
     private func trocar(para numero: Int) {
@@ -279,8 +315,12 @@ private struct BarraDeLeitura: View {
 }
 
 /// Os versículos num texto corrido, com o número em `acaoTexto`.
+/// Cada versículo é tocável: sublinha (selecionado) e pode ter fundo de cor (marcado).
 private struct TextoDoCapitulo: View {
     let versiculos: [String]
+    var marcas: [Int: VersiculoMarcado.Cor] = [:]
+    var selecionados: Set<Int> = []
+    var aoTocar: (Int) -> Void = { _ in }
     @State private var ajustes = Ajustes.shared
     /// Tamanho do Figma (20), que cresce com o Dynamic Type.
     @ScaledMetric(relativeTo: .title3) private var base: CGFloat = 20
@@ -295,6 +335,14 @@ private struct TextoDoCapitulo: View {
             // 20/32 no Figma: entrelinha = 60% do tamanho.
             .lineSpacing(tamanho * 0.6)
             .frame(maxWidth: .infinity, alignment: .leading)
+            // Os versículos são links "pouso-versiculo:N": o toque chega aqui.
+            .tint(.texto)
+            .environment(\.openURL, OpenURLAction { url in
+                if url.scheme == "pouso-versiculo", let numero = Int(url.absoluteString.dropFirst("pouso-versiculo:".count)) {
+                    aoTocar(numero)
+                }
+                return .handled
+            })
     }
 
     private var texto: AttributedString {
@@ -309,9 +357,17 @@ private struct TextoDoCapitulo: View {
                 numero.foregroundColor = .acaoTexto
                 resultado += numero
             }
-            var corpo = AttributedString(versiculo + " ")
+            var corpo = AttributedString(versiculo)
             corpo.font = fonte
+            corpo.link = URL(string: "pouso-versiculo:\(i + 1)")
+            if let cor = marcas[i + 1] { corpo.backgroundColor = cor.marca }
+            if selecionados.contains(i + 1) {
+                corpo.underlineStyle = Text.LineStyle(pattern: .solid, color: .texto)
+            }
             resultado += corpo
+            var espaco = AttributedString(" ")
+            espaco.font = fonte
+            resultado += espaco
         }
         return resultado
     }
