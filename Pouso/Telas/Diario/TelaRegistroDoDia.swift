@@ -9,6 +9,7 @@ struct TelaRegistroDoDia: View {
     @Query(sort: \RegistroDoDia.data) private var registros: [RegistroDoDia]
     @State private var marcados: [VersiculoMarcado] = []
     @State private var compartilhando = false
+    @State private var conversarComTeo = false
 
     private var guia: Guia? { Biblia.guia(registro.livro, registro.capitulo) }
     private var frase: String? { registro.oQueFicou.flatMap { $0.isEmpty ? nil : $0 } }
@@ -72,8 +73,7 @@ struct TelaRegistroDoDia: View {
                 }
 
                 if let nota = guia?.notaTeo {
-                    // A seta vai abrir a conversa (tela 6) quando ela existir.
-                    TeoFala(texto: nota) {}
+                    TeoFala(texto: nota) { conversarComTeo = true }
                 }
             }
             .padding(.horizontal, 16)
@@ -89,6 +89,9 @@ struct TelaRegistroDoDia: View {
         }
         .sheet(isPresented: $compartilhando) {
             TelaCompartilhar(conteudo: Diario.conteudoDaFrase(registro, registros: registros))
+        }
+        .navigationDestination(isPresented: $conversarComTeo) {
+            TelaConversa(livro: registro.livro, capitulo: registro.capitulo)
         }
         .onAppear { marcados = Registros.marcados(registro.livro, registro.capitulo, em: contexto) }
     }

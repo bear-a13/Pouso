@@ -9,7 +9,7 @@ struct Abas: View {
     var body: some View {
         TabView(selection: $aba) {
             Tab("Hoje", systemImage: "sun.max.fill", value: .hoje) {
-                TelaHoje { aba = .diario }
+                NavigationStack { TelaHoje { aba = .diario } }
             }
             Tab("Bíblia", systemImage: "book.fill", value: .biblia) {
                 EmConstrucao(nome: "Bíblia", icone: "book.fill")
@@ -18,11 +18,12 @@ struct Abas: View {
                 TelaDiario()
             }
             Tab("Pombos", systemImage: "quote.bubble.fill", value: .pombos) {
-                EmConstrucao(nome: "Pombos", icone: "quote.bubble.fill")
+                TelaPombos()
             }
         }
         .onChange(of: navegacao.destino) {
             if navegacao.destino == "diario" { aba = .diario }
+            if navegacao.destino == "leitura" { aba = .hoje }
         }
     }
 }

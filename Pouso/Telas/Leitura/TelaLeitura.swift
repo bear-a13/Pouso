@@ -34,6 +34,7 @@ struct TelaLeitura: View {
     @State private var selecionados: Set<Int> = []
     /// Cores dos versículos marcados do capítulo na tela.
     @State private var marcas: [Int: VersiculoMarcado.Cor] = [:]
+    @State private var conversarComTeo = false
 
     /// A partir daqui o iPhone começa a vibrar (forte, várias vezes seguidas enquanto puxa).
     private let inicioDaVibracao: CGFloat = 5
@@ -144,6 +145,9 @@ struct TelaLeitura: View {
                 selecionados = []
                 carregarMarcas()
             }
+            .navigationDestination(isPresented: $conversarComTeo) {
+                TelaConversa(livro: livro, capitulo: atual, dentroDaLeitura: true)
+            }
             .navigationDestination(item: $registroFeito) { registro in
                 TelaOQueFicou(registro: registro) { mostrarRecompensa = true }
                     .navigationDestination(isPresented: $mostrarRecompensa) {
@@ -216,7 +220,8 @@ struct TelaLeitura: View {
     private var rodape: some View {
         VStack(spacing: 18) {
             if ajustes.teoNaLeitura {
-                PerguntaProTeo()
+                Button { conversarComTeo = true } label: { PerguntaProTeo() }
+                    .buttonStyle(.plain)
             }
             if !leituraFeita {
                 Button {
@@ -373,7 +378,7 @@ private struct TextoDoCapitulo: View {
     }
 }
 
-/// Pill tracejada lilás "Ficou com dúvida? Pergunta pro Teo" (a conversa, tela 6, ainda não existe).
+/// Pill tracejada lilás "Ficou com dúvida? Pergunta pro Teo" → conversa (6).
 private struct PerguntaProTeo: View {
     var body: some View {
         HStack(spacing: 10) {

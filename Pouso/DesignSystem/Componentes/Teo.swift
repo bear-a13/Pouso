@@ -7,6 +7,9 @@ struct Teo: View {
         case oi, lendo, curioso, explicando, celebrando, tranquilo
         /// O rosto quadrado (ícone do app, prévia de notificação).
         case icone
+        /// Só o rosto (avatar da conversa, Pombos e E4).
+        case rostoCurioso = "rosto-curioso"
+        case rostoPensativo = "rosto-pensativo"
     }
 
     var pose: Pose = .oi

@@ -22,6 +22,13 @@ struct Guia: Decodable {
     let teo: String          // fala do Teo no Hoje
     let teoAmanha: String?   // fala do Teo no Hoje da véspera (2b): "Mandou bem! Amanhã…"
     let notaTeo: String?     // nota do Teo no Registro do dia (9b)
+    let perguntas: [String]? // 3 perguntas sugeridas pro Teo (6 e 10)
+    let contexto: Contexto?  // contexto pronto, pra quando não tem Apple Intelligence (E4)
+
+    struct Contexto: Decodable {
+        let topicos: [String]
+        let referencia: String   // "João 4.6–9"
+    }
 
     struct Destaque: Decodable {
         let versiculo: Int

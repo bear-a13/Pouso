@@ -13,6 +13,7 @@ struct TelaHoje: View {
     @State private var navegacao = Navegacao.shared
     @State private var atualizacao = 0
     @State private var mostrarTeste = false
+    @State private var conversarComTeo = false
 
     private enum Estado {
         case normal, feita, umTempo(fim: Date), recomeco
@@ -30,6 +31,7 @@ struct TelaHoje: View {
         // Provisório: as ferramentas de teste do bloqueio, até os Ajustes (E3) chegarem.
         .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
+        .navigationDestination(isPresented: $conversarComTeo) { TelaConversa() }
     }
 
     private func conteudo(agora: Date) -> some View {
@@ -55,13 +57,13 @@ struct TelaHoje: View {
                 case .feita:
                     card(dia, estado: estado)
                     semana(dia, estado: estado)
-                    TeoFala(texto: dia.proximoGuia?.teoAmanha ?? "Mandou bem!", pose: .celebrando) {}
+                    TeoFala(texto: dia.proximoGuia?.teoAmanha ?? "Mandou bem!", pose: .celebrando) { conversarComTeo = true }
                     metricas(dia, estado: estado)
                 case .normal:
                     card(dia, estado: estado)
                     semana(dia, estado: estado)
                     if let teo = dia.guia?.teo {
-                        TeoFala(texto: teo) {}
+                        TeoFala(texto: teo) { conversarComTeo = true }
                     }
                     metricas(dia, estado: estado)
                 }
