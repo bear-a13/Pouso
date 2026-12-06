@@ -28,6 +28,7 @@ struct TelaHoje: View {
         .background(.fundo)
         .sheet(isPresented: abrir("tempo"), onDismiss: atualizar) { TelaUmTempo() }
         .fullScreenCover(isPresented: abrir("leitura"), onDismiss: atualizar) { TelaLeitura() }
+        .fullScreenCover(isPresented: abrir("bibliaFisica"), onDismiss: atualizar) { TelaBibliaFisica() }
         // Provisório: as ferramentas de teste do bloqueio, até os Ajustes (E3) chegarem.
         .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
@@ -147,7 +148,7 @@ struct TelaHoje: View {
                            versiculo: dia.guia.map { "“\($0.destaque.texto)”" } ?? "",
                            minutos: dia.minutosDeLeitura,
                            aoLer: { navegacao.destino = "leitura" },
-                           aoLerNaBiblia: {}) // E2 entra nos extras
+                           aoLerNaBiblia: { navegacao.destino = "bibliaFisica" })
     }
 
     private func semana(_ dia: Dia, estado: Estado) -> some View {

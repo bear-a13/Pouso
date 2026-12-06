@@ -188,7 +188,7 @@ private struct BalaoTeo: View {
                 .background(.card, in: .circle)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(mensagem.geral ? "IA" : "IA · \(mensagem.referencia ?? leitura)")
+                Text(mensagem.referencia.map { "IA · \($0)" } ?? "IA")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.iaTexto)
                 if mensagem.texto.isEmpty {

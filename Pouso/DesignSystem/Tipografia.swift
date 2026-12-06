@@ -11,6 +11,10 @@ extension Font {
 
     /// O número gigante decorativo ao fundo do card da leitura. Não cresce com Dynamic Type.
     static let numeroDecorativo = Font.custom(Fonte.bricolageExtraBold, fixedSize: 340)
+    /// "João 4" na Bíblia física (E2).
+    static let tituloBibliaFisica = Font.custom(Fonte.bricolageExtraBold, size: 64, relativeTo: .largeTitle)
+    /// "04:32", o cronômetro da Bíblia física (E2).
+    static let cronometro = Font.custom(Fonte.bricolageExtraBold, size: 52, relativeTo: .largeTitle)
     /// "João 4" no card da leitura.
     static let tituloCard = Font.custom(Fonte.bricolageExtraBold, size: 56, relativeTo: .largeTitle)
     /// "Leitura feita!", "João completo!".

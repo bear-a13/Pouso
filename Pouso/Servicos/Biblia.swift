@@ -90,6 +90,95 @@ enum Biblia {
         return (de...ate).map { ($0, versiculos[$0 - 1]) }
     }
 
+    // MARK: Busca na Bíblia inteira (usada pelo Teo)
+
+    /// Um versículo achado na busca.
+    struct Achado {
+        let codigo: String
+        let nome: String
+        let capitulo: Int
+        let versiculo: Int
+        let texto: String
+    }
+
+    /// Texto sem acento e em minúsculas, pra "sarca" achar "sarça".
+    nonisolated static func dobrar(_ texto: String) -> String {
+        texto.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt_BR"))
+    }
+
+    /// Chave pra comparar com a grafia antiga: sem acento, sem "h", "y" vira "i" e sem letra dobrada.
+    /// "Abraão" e "Abrahão" viram "abrao"; "falou" e "fallou" viram "falou".
+    nonisolated static func chave(_ texto: String) -> String {
+        dobrar(texto)
+            .replacingOccurrences(of: "h", with: "")
+            .replacingOccurrences(of: "y", with: "i")
+            .replacing(/(.)\1/) { String($0.1) }
+    }
+
+    /// Palavras que não ajudam a achar versículo ("por que", "quem", "oi teo").
+    nonisolated static let palavrasComuns: Set<String> = Set("""
+        que por com uma uns umas dos das nos nas pra para era sou ser foi tem ter vai oi teo tudo bem ate \
+        passa passar mais menos ainda entao gente quem porque qual quais como onde quando sobre isso esse \
+        essa este esta aqui tanto muito eles elas voce significa sera foram falou disse dizer explica \
+        explicar quer queria acontece aconteceu sabe nao sim mas ele ela eles seu sua meu tua teu lhe \
+        lhes
+        """.split(whereSeparator: \.isWhitespace).map { chave(String($0)) })
+
+    /// Versículos do capítulo que têm palavras da pergunta, do mais pro menos parecido.
+    /// Palavra rara no capítulo ("Abraão") pesa mais que palavra comum ("Jesus").
+    static func versiculos(_ codigo: String, _ capitulo: Int, sobre pergunta: String, limite: Int = 5) -> [Int] {
+        let versiculos = Self.capitulo(codigo, capitulo).map(chave)
+        let palavras = Set(chave(pergunta).split { !$0.isLetter }.map(String.init)
+            .filter { $0.count >= 3 && !palavrasComuns.contains($0) }
+            .map { String($0.prefix(6)) })
+        var pontos = Array(repeating: 0.0, count: versiculos.count)
+        for palavra in palavras {
+            let comElas = versiculos.indices.filter { versiculos[$0].contains(palavra) }
+            guard !comElas.isEmpty, comElas.count <= versiculos.count / 2 else { continue }
+            for i in comElas { pontos[i] += 1 / Double(comElas.count) }
+        }
+        return pontos.indices.filter { pontos[$0] > 0 }
+            .sorted { pontos[$0] > pontos[$1] }
+            .prefix(limite)
+            .map { $0 + 1 }
+    }
+
+    /// Todos os versículos já na forma de chave, montado na primeira busca.
+    private static let indice: [(livro: Int, capitulo: Int, versiculo: Int, texto: String)] = {
+        var linhas: [(Int, Int, Int, String)] = []
+        for (l, livro) in livros.enumerated() {
+            for (c, capitulo) in livro.capitulos.enumerated() {
+                for (v, texto) in capitulo.enumerated() {
+                    linhas.append((l, c + 1, v + 1, chave(texto)))
+                }
+            }
+        }
+        return linhas
+    }()
+
+    /// Livro pelo nome ou abreviação, sem ligar pra acento ("isaias", "Is").
+    static func livro(nome: String) -> Livro? {
+        let procurado = dobrar(nome.trimmingCharacters(in: .whitespaces))
+        return livros.first { dobrar($0.nome) == procurado || dobrar($0.abreviacao) == procurado }
+    }
+
+    /// Versículos que têm o termo (sem acento, sem maiúscula), na ordem da Bíblia, no máximo um por livro
+    /// (pra "eis-me aqui" trazer Abraão, Moisés e Samuel, e não três vezes Gênesis 22).
+    /// A Almeida 1911 tem grafia antiga: a chave resolve "Abrahão", mas "Goliath" ainda não acha "Golias".
+    static func buscar(_ termo: String, limite: Int = 3) -> [Achado] {
+        let procurado = chave(termo.trimmingCharacters(in: .whitespacesAndNewlines))
+        guard procurado.count >= 3 else { return [] }
+        var achados: [Achado] = []
+        for linha in indice where linha.texto.contains(procurado) && achados.last?.codigo != livros[linha.livro].codigo {
+            let livro = livros[linha.livro]
+            achados.append(Achado(codigo: livro.codigo, nome: livro.nome, capitulo: linha.capitulo,
+                                  versiculo: linha.versiculo,
+                                  texto: livro.capitulos[linha.capitulo - 1][linha.versiculo - 1]))
+            if achados.count == limite { break }
+        }
+        return achados
+    }
+
     private struct Arquivo: Decodable {
         let livros: [Livro]
     }
