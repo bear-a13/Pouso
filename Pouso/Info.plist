@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Pra fotografar a página da sua Bíblia ou suas anotações, se você quiser.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Pra salvar a imagem que você criou nas suas fotos.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>BricolageGrotesque-ExtraBold.ttf</string>
+		<string>BricolageGrotesque-Bold.ttf</string>
+		<string>SourceSerif4-Regular.ttf</string>
+		<string>Caveat-Bold.ttf</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,10 @@
+Bíblia Livre (porbr2018)
+Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles
+http://sites.google.com/site/biblialivre/
+
+Licença Creative Commons Atribuição 3.0 Brasil
+http://creativecommons.org/licenses/by/3.0/br/
+Reprodução permitida desde que devidamente mencionados fonte e autores.
+
+Fonte do arquivo: https://ebible.org/Scriptures/porbr2018_vpl.zip
+O texto não foi alterado: só convertido do XML do eBible.org pro JSON do app (biblialivre.json).
