@@ -27,9 +27,9 @@ struct CardMetrica: View {
 
             if let progresso {
                 GeometryReader { geo in
-                    Capsule().fill(.fundo)
+                    Capsule().fill(.trilho)
                         .overlay(alignment: .leading) {
-                            Capsule().fill(.freaks).frame(width: geo.size.width * min(max(progresso, 0), 1))
+                            Capsule().fill(.progresso).frame(width: geo.size.width * min(max(progresso, 0), 1))
                         }
                 }
                 .frame(height: 6)
