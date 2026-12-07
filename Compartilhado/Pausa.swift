@@ -56,6 +56,12 @@ enum Pausa {
         store.shield.applicationCategories = selecao.categoryTokens.isEmpty ? nil : .specific(selecao.categoryTokens)
     }
 
+    /// Trocou os apps com a pausa valendo: aplica a nova escolha na hora.
+    static func atualizarSeAtiva() {
+        guard store.shield.applications != nil || store.shield.applicationCategories != nil else { return }
+        ligar()
+    }
+
     static func desligar() {
         store.clearAllSettings()
     }

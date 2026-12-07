@@ -38,9 +38,7 @@ struct Onboarding: View {
     /// Agenda a pausa (e o lembrete, se ligado) e entra no app.
     private func concluir() {
         try? Horario.agendar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
-        if ajustes.lembreteAtivo {
-            Notificacoes.agendarLembrete(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
-        }
+        Notificacoes.reagendar()
         ajustes.onboardingConcluido = true
     }
 }

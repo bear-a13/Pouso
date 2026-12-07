@@ -1,27 +1,44 @@
 import SwiftUI
 
-// Tela 5c: versão da Bíblia (sheet). Por enquanto só a Almeida; KJV e NVI ficam "em breve".
+// Tela 5c: versão da Bíblia (sheet). Almeida ou Bíblia Livre; KJV e NVI ficam "em breve".
 struct VersaoBiblia: View {
+    @State private var ajustes = Ajustes.shared
+
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             CabecalhoSheet(titulo: "Versão da Bíblia",
-                           subtitulo: "Por enquanto, a Almeida. As outras chegam quando a licença sair.")
+                           subtitulo: "Almeida ou Bíblia Livre. As outras chegam quando a licença sair.")
 
             VStack(spacing: 0) {
-                Linha(nome: "Almeida", detalhe: "português · domínio público", estado: .escolhida)
+                versao(.almeida, detalhe: "português · domínio público")
+                divisoria
+                versao(.livre, detalhe: "português atual · uso livre com crédito")
                 divisoria
                 Linha(nome: "KJV", detalhe: "inglês · domínio público", estado: .emBreve)
                 divisoria
                 Linha(nome: "NVI", detalhe: "português · licença em andamento", estado: .emBreve)
             }
             .background(.fundo, in: .rect(cornerRadius: 20))
+
+            // Crédito pedido pela licença da Bíblia Livre.
+            Text("Bíblia Livre © Diego Santos, Mario Sérgio e Marco Teles · Creative Commons Atribuição 3.0 Brasil")
+                .font(.caption)
+                .foregroundStyle(.texto2)
         }
         .foregroundStyle(.texto)
         .padding(.horizontal, 20)
         .padding(.top, 20)
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(370)])
+        .presentationDetents([.height(450)])
         .presentationBackground(.card)
+    }
+
+    private func versao(_ versao: Biblia.Versao, detalhe: String) -> some View {
+        Button { ajustes.versaoBiblia = versao.rawValue } label: {
+            Linha(nome: versao.nome, detalhe: detalhe,
+                  estado: ajustes.versaoBiblia == versao.rawValue ? .escolhida : .disponivel)
+        }
+        .buttonStyle(.plain)
     }
 
     private var divisoria: some View {
@@ -30,7 +47,7 @@ struct VersaoBiblia: View {
 }
 
 private struct Linha: View {
-    enum Estado { case escolhida, emBreve }
+    enum Estado { case escolhida, disponivel, emBreve }
 
     let nome: String
     let detalhe: String
@@ -50,6 +67,10 @@ private struct Linha: View {
                     .font(.title2)
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(.base, .freaks)
+            case .disponivel:
+                Image(systemName: "circle")
+                    .font(.title2)
+                    .foregroundStyle(.texto2)
             case .emBreve:
                 Text("em breve")
                     .font(.caption.weight(.semibold))
@@ -61,7 +82,9 @@ private struct Linha: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(estado == .escolhida ? .isSelected : [])
     }
 }
 

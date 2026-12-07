@@ -14,6 +14,8 @@ final class RegistroDoDia {
     var modo: Modo
     var livro: String
     var capitulo: Int
+    /// Todos os capítulos lidos no dia, quando foram mais de um ("Capítulos por dia", E3).
+    var capitulos: [Int]?
     var duracaoSegundos: Int
     /// A frase do "O que ficou?" (opcional).
     var oQueFicou: String?
@@ -30,5 +32,11 @@ final class RegistroDoDia {
         self.capitulo = capitulo
         self.duracaoSegundos = duracaoSegundos
         self.pausaComecou = pausaComecou
+    }
+
+    /// "João 4" ou "João 4–5".
+    var leitura: String {
+        guard let capitulos, capitulos.count > 1 else { return "\(Biblia.livro(livro)?.nome ?? "") \(capitulo)" }
+        return Plano.leitura(capitulos)
     }
 }

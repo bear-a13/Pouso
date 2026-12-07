@@ -13,6 +13,7 @@ struct TelaHoje: View {
     @State private var navegacao = Navegacao.shared
     @State private var atualizacao = 0
     @State private var mostrarTeste = false
+    @State private var abrirAjustes = false
     @State private var conversarComTeo = false
 
     private enum Estado {
@@ -29,8 +30,9 @@ struct TelaHoje: View {
         .sheet(isPresented: abrir("tempo"), onDismiss: atualizar) { TelaUmTempo() }
         .fullScreenCover(isPresented: abrir("leitura"), onDismiss: atualizar) { TelaLeitura() }
         .fullScreenCover(isPresented: abrir("bibliaFisica"), onDismiss: atualizar) { TelaBibliaFisica() }
-        // Provisório: as ferramentas de teste do bloqueio, até os Ajustes (E3) chegarem.
+        // Ferramentas de teste do bloqueio: toque longo no avatar, só em build de desenvolvimento.
         .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
+        .navigationDestination(isPresented: $abrirAjustes) { TelaAjustes() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
         .navigationDestination(isPresented: $conversarComTeo) { TelaConversa() }
     }
@@ -45,7 +47,7 @@ struct TelaHoje: View {
 
                 switch estado {
                 case .umTempo:
-                    TeoFala(texto: "Tudo bem tirar um tempo. Daqui a \(duracaoDoTempo) eu te chamo, \(dia.nomeLivro) \(dia.capitulo) continua aqui.",
+                    TeoFala(texto: "Tudo bem tirar um tempo. Daqui a \(duracaoDoTempo) eu te chamo, \(dia.leitura) continua aqui.",
                             pose: .tranquilo)
                     card(dia, estado: estado)
                     semana(dia, estado: estado)
@@ -93,7 +95,10 @@ struct TelaHoje: View {
 
     private func cabecalho(_ dia: Dia, estado: Estado) -> some View {
         HStack(spacing: 12) {
-            Button { mostrarTeste = true } label: {
+            Button {
+                // Soltar depois do toque longo também dispara o toque: aí só a tela de teste abre.
+                if !mostrarTeste { abrirAjustes = true }
+            } label: {
                 Text(ajustes.nome.prefix(1).uppercased())
                     .font(.botaoBricolage)
                     .foregroundStyle(.base)
@@ -101,6 +106,9 @@ struct TelaHoje: View {
                     .background(.start, in: .circle)
             }
             .accessibilityLabel("Ajustes")
+            #if DEBUG
+            .simultaneousGesture(LongPressGesture().onEnded { _ in mostrarTeste = true })
+            #endif
 
             VStack(alignment: .leading, spacing: 0) {
                 Text(dia.dataTexto)
@@ -144,6 +152,7 @@ struct TelaHoje: View {
         return CardLeitura(estado: cardEstado,
                            livro: dia.nomeLivro,
                            capitulo: dia.capitulo,
+                           ate: dia.capitulos.count > 1 ? dia.capitulos.last : nil,
                            titulo: dia.guia?.tituloCurto ?? "",
                            versiculo: dia.guia.map { "“\($0.destaque.texto)”" } ?? "",
                            minutos: dia.minutosDeLeitura,
@@ -233,6 +242,10 @@ private struct Dia {
     let faltouOntem: Bool
     let sequencia: Int
     let capitulo: Int
+    /// Os capítulos de hoje (mais de um com "Capítulos por dia" acima de 1).
+    let capitulos: [Int]
+    /// "João 4" ou "João 4–5".
+    let leitura: String
     let lidos: Int
     let nomeLivro: String
     let guia: Guia?
@@ -268,14 +281,17 @@ private struct Dia {
         sequencia = Registros.sequencia(de: registros, ate: agora)
 
         let plano = Plano.livro
-        capitulo = Plano.capituloDeHoje
+        capitulos = Plano.capitulosDeHoje
+        capitulo = capitulos[0]
+        leitura = Plano.leitura(capitulos)
         let lidos = Plano.lidos
         self.lidos = lidos.count
         nomeLivro = Biblia.livro(plano)?.nome ?? ""
         guia = Biblia.guia(plano, capitulo)
 
         // Próximo capítulo do plano e o próximo dia ativo depois de hoje.
-        let proximo = (capitulo + 1...max(capitulo + 1, Plano.totalCapitulos)).first { !lidos.contains($0) && $0 <= Plano.totalCapitulos }
+        let proximos = Plano.depois(de: capitulos)
+        let proximo = proximos.first
         proximoGuia = proximo.flatMap { Biblia.guia(plano, $0) }
         let diaSeguinte = (1...7).map { somar($0, hoje) }.first(where: ativo) ?? somar(1, hoje)
         let quando = diaSeguinte == somar(1, hoje)
@@ -285,7 +301,9 @@ private struct Dia {
         let nomeLivro = nomeLivro
         amanha = proximo.map {
             CardLeitura.Amanha(quando: quando,
-                               leitura: "\(nomeLivro) \($0) · \(Biblia.guia(plano, $0)?.tituloCurto ?? "")",
+                               leitura: proximos.count > 1
+                                   ? Plano.leitura(proximos)
+                                   : "\(nomeLivro) \($0) · \(Biblia.guia(plano, $0)?.tituloCurto ?? "")",
                                hora: ajustes.horarioTexto)
         }
 
@@ -307,7 +325,7 @@ private struct Dia {
         dataTexto = "\(Self.diasDaSemana[calendario.component(.weekday, from: hoje) - 1]), \(calendario.component(.day, from: hoje)) de \(mes)"
 
         // Estimativa: ~200 palavras por minuto.
-        let palavras = Biblia.capitulo(plano, capitulo).reduce(0) { $0 + $1.split(separator: " ").count }
+        let palavras = capitulos.flatMap { Biblia.capitulo(plano, $0) }.reduce(0) { $0 + $1.split(separator: " ").count }
         minutosDeLeitura = max(1, Int((Double(palavras) / 200).rounded(.up)))
     }
 }

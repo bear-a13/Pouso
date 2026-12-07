@@ -19,6 +19,8 @@ struct CardLeitura: View {
     var estado: Estado = .hoje
     let livro: String
     let capitulo: Int
+    /// Último capítulo, quando hoje são mais de um ("João 4–5").
+    var ate: Int? = nil
     let titulo: String
     let versiculo: String
     var minutos: Int = 5
@@ -29,7 +31,10 @@ struct CardLeitura: View {
         VStack(alignment: .leading, spacing: 0) {
             selo
                 .padding(.bottom, 14)
-            Text("\(livro) \(capitulo)").font(.tituloCard)
+            Text(ate.map { "\(livro) \(capitulo)–\($0)" } ?? "\(livro) \(capitulo)")
+                .font(.tituloCard)
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
             Text(titulo)
                 .font(.callout.weight(.medium))
                 .padding(.bottom, 14)

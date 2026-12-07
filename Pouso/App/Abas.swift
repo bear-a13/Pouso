@@ -12,7 +12,7 @@ struct Abas: View {
                 NavigationStack { TelaHoje { aba = .diario } }
             }
             Tab("Bíblia", systemImage: "book.fill", value: .biblia) {
-                EmConstrucao(nome: "Bíblia", icone: "book.fill")
+                TelaBiblia()
             }
             Tab("Diário", systemImage: "calendar", value: .diario) {
                 TelaDiario()
@@ -25,18 +25,6 @@ struct Abas: View {
             if navegacao.destino == "diario" { aba = .diario }
             if navegacao.destino == "leitura" { aba = .hoje }
         }
-    }
-}
-
-/// Placeholder das abas que ainda não existem.
-private struct EmConstrucao: View {
-    let nome: String
-    let icone: String
-
-    var body: some View {
-        ContentUnavailableView(nome, systemImage: icone, description: Text("Em construção"))
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(.fundo)
     }
 }
 

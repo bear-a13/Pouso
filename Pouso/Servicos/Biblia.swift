@@ -36,19 +36,45 @@ struct Guia: Decodable {
     }
 }
 
-/// O texto bíblico embarcado: Almeida 1911 (domínio público).
-/// Fonte: github.com/damarals/biblias (data/canonical/ALM1911, licença MIT).
+/// O texto bíblico embarcado, em duas versões (a escolhida fica nos Ajustes, tela 5c):
+/// - Almeida 1911 (domínio público). Fonte: github.com/damarals/biblias (data/canonical/ALM1911, licença MIT).
+/// - Bíblia Livre (© Diego Santos, Mario Sérgio e Marco Teles, Creative Commons Atribuição 3.0 Brasil).
+///   Fonte: ebible.org (porbr2018). O texto não foi alterado, só convertido pro formato do app.
 enum Biblia {
-    static let versao = "Almeida"
+    enum Versao: String, CaseIterable, Identifiable {
+        case almeida, livre
 
-    /// Os 66 livros, carregados uma vez só (o arquivo tem 4 MB).
-    static let livros: [Livro] = {
-        guard let url = Bundle.main.url(forResource: "almeida1911", withExtension: "json"),
+        var id: String { rawValue }
+        var nome: String {
+            switch self {
+            case .almeida: "Almeida"
+            case .livre: "Bíblia Livre"
+            }
+        }
+        fileprivate var arquivo: String {
+            switch self {
+            case .almeida: "almeida1911"
+            case .livre: "biblialivre"
+            }
+        }
+    }
+
+    static var versaoAtual: Versao { Versao(rawValue: Ajustes.shared.versaoBiblia) ?? .almeida }
+    static var versao: String { versaoAtual.nome }
+
+    /// Os 66 livros da versão escolhida. Cada arquivo tem 4 MB e só é carregado quando usado.
+    static var livros: [Livro] { versaoAtual == .livre ? livre : almeida }
+
+    private static let almeida = carregar(.almeida)
+    private static let livre = carregar(.livre)
+
+    private static func carregar(_ versao: Versao) -> [Livro] {
+        guard let url = Bundle.main.url(forResource: versao.arquivo, withExtension: "json"),
               let dados = try? Data(contentsOf: url),
               let arquivo = try? JSONDecoder().decode(Arquivo.self, from: dados)
         else { return [] }
         return arquivo.livros
-    }()
+    }
 
     static func livro(_ codigo: String) -> Livro? {
         livros.first { $0.codigo == codigo }
@@ -61,8 +87,9 @@ enum Biblia {
     }
 
     /// O guia do capítulo (título, destaque, fala do Teo), se existir.
+    /// Os guias estão só no arquivo da Almeida e valem pras duas versões.
     static func guia(_ codigo: String, _ capitulo: Int) -> Guia? {
-        livro(codigo)?.guia?.first { $0.capitulo == capitulo }
+        almeida.first { $0.codigo == codigo }?.guia?.first { $0.capitulo == capitulo }
     }
 
     /// "João 4.14–15, 18": versículos seguidos viram intervalo.
@@ -143,9 +170,14 @@ enum Biblia {
             .map { $0 + 1 }
     }
 
-    /// Todos os versículos já na forma de chave, montado na primeira busca.
-    private static let indice: [(livro: Int, capitulo: Int, versiculo: Int, texto: String)] = {
-        var linhas: [(Int, Int, Int, String)] = []
+    /// Todos os versículos já na forma de chave, montado na primeira busca de cada versão.
+    private static var indice: [Linha] { versaoAtual == .livre ? indiceLivre : indiceAlmeida }
+    private static let indiceAlmeida = indexar(almeida)
+    private static let indiceLivre = indexar(livre)
+    private typealias Linha = (livro: Int, capitulo: Int, versiculo: Int, texto: String)
+
+    private static func indexar(_ livros: [Livro]) -> [Linha] {
+        var linhas: [Linha] = []
         for (l, livro) in livros.enumerated() {
             for (c, capitulo) in livro.capitulos.enumerated() {
                 for (v, texto) in capitulo.enumerated() {
@@ -154,7 +186,7 @@ enum Biblia {
             }
         }
         return linhas
-    }()
+    }
 
     /// Livro pelo nome ou abreviação, sem ligar pra acento ("isaias", "Is").
     static func livro(nome: String) -> Livro? {
@@ -162,14 +194,16 @@ enum Biblia {
         return livros.first { dobrar($0.nome) == procurado || dobrar($0.abreviacao) == procurado }
     }
 
-    /// Versículos que têm o termo (sem acento, sem maiúscula), na ordem da Bíblia, no máximo um por livro
-    /// (pra "eis-me aqui" trazer Abraão, Moisés e Samuel, e não três vezes Gênesis 22).
+    /// Versículos que têm o termo (sem acento, sem maiúscula), na ordem da Bíblia. Pro Teo, no máximo um por livro
+    /// (pra "eis-me aqui" trazer Abraão, Moisés e Samuel, e não três vezes Gênesis 22); a busca da aba Bíblia traz todos.
     /// A Almeida 1911 tem grafia antiga: a chave resolve "Abrahão", mas "Goliath" ainda não acha "Golias".
-    static func buscar(_ termo: String, limite: Int = 3) -> [Achado] {
+    static func buscar(_ termo: String, limite: Int = 3, umPorLivro: Bool = true) -> [Achado] {
         let procurado = chave(termo.trimmingCharacters(in: .whitespacesAndNewlines))
         guard procurado.count >= 3 else { return [] }
+        let livros = livros
         var achados: [Achado] = []
-        for linha in indice where linha.texto.contains(procurado) && achados.last?.codigo != livros[linha.livro].codigo {
+        for linha in indice where linha.texto.contains(procurado)
+            && !(umPorLivro && achados.last?.codigo == livros[linha.livro].codigo) {
             let livro = livros[linha.livro]
             achados.append(Achado(codigo: livro.codigo, nome: livro.nome, capitulo: linha.capitulo,
                                   versiculo: linha.versiculo,

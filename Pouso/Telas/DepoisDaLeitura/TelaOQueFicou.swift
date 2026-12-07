@@ -27,7 +27,7 @@ struct TelaOQueFicou: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Chip(texto: "\(nomeLivro) \(registro.capitulo)", icone: "book.fill", corIcone: .acaoTexto)
+                Chip(texto: registro.leitura, icone: "book.fill", corIcone: .acaoTexto)
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("O que ficou pra você hoje?")

@@ -77,10 +77,11 @@ enum Registros {
         try? contexto.save()
     }
 
-    /// "Terminei a leitura": marca o dia como feito com o capítulo e o tempo de leitura.
+    /// "Terminei a leitura": marca o dia como feito com os capítulos e o tempo de leitura.
     @discardableResult
-    static func concluirLeitura(livro: String, capitulo: Int, duracao: TimeInterval,
+    static func concluirLeitura(livro: String, capitulos: [Int], duracao: TimeInterval,
                                 modo: RegistroDoDia.Modo = .app, em contexto: ModelContext) -> RegistroDoDia {
+        let capitulo = capitulos.first ?? 1
         let hoje = Date.now
         let registro = registro(de: hoje, em: contexto) ?? {
             let novo = RegistroDoDia(data: hoje, livro: livro, capitulo: capitulo)
@@ -91,6 +92,7 @@ enum Registros {
         registro.modo = modo
         registro.livro = livro
         registro.capitulo = capitulo
+        registro.capitulos = capitulos.count > 1 ? capitulos : nil
         registro.duracaoSegundos = Int(duracao)
         try? contexto.save()
         return registro

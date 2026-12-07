@@ -8,7 +8,7 @@ struct TelaUmTempo: View {
     private let opcoes: [(minutos: Int, titulo: String)] = [(15, "15 minutos"), (30, "30 minutos"), (60, "1 hora")]
 
     private var leituraDeHoje: String {
-        "\(Biblia.livro(Plano.livro)?.nome ?? "") \(Plano.capituloDeHoje)"
+        Plano.leituraDeHoje
     }
 
     var body: some View {

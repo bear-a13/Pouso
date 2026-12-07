@@ -25,7 +25,7 @@ struct TelaRegistroDoDia: View {
                     Text(Diario.diaCompleto(registro.data))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.texto2)
-                    Text("\(Biblia.livro(registro.livro)?.nome ?? "") \(registro.capitulo)")
+                    Text(registro.leitura)
                         .font(.tituloCapitulo)
                         .foregroundStyle(.texto)
                     if let titulo = guia?.tituloCurto {

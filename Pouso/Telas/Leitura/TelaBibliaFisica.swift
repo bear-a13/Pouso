@@ -5,7 +5,7 @@ import SwiftUI
 // "Terminei a leitura" conclui o dia igual à leitura no app (modo "Bíblia física") e segue pra 7.
 struct TelaBibliaFisica: View {
     var livro = Plano.livro
-    var capitulo = Plano.capituloDeHoje
+    var capitulos = Plano.capitulosDeHoje
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var contexto
@@ -14,6 +14,7 @@ struct TelaBibliaFisica: View {
     @State private var mostrarRecompensa = false
 
     private var nomeLivro: String { Biblia.livro(livro)?.nome ?? "" }
+    private var capitulo: Int { capitulos[0] }
     private var totalVersiculos: Int { Biblia.capitulo(livro, capitulo).count }
 
     var body: some View {
@@ -66,12 +67,12 @@ struct TelaBibliaFisica: View {
             Text("abra sua Bíblia em")
                 .font(.teoManuscrito(26))
                 .foregroundStyle(.atos4)
-            Text("\(nomeLivro) \(capitulo)")
+            Text(capitulos.count > 1 ? "\(nomeLivro) \(capitulo)–\(capitulos.last ?? capitulo)" : "\(nomeLivro) \(capitulo)")
                 .font(.tituloBibliaFisica)
                 .foregroundStyle(.texto)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
-            Text("versículos 1 a \(totalVersiculos)")
+            Text(capitulos.count > 1 ? "capítulos \(capitulo) a \(capitulos.last ?? capitulo)" : "versículos 1 a \(totalVersiculos)")
                 .font(.callout.weight(.medium))
                 .foregroundStyle(.texto)
         }
@@ -128,7 +129,7 @@ struct TelaBibliaFisica: View {
     private func terminar() {
         Plano.concluirHoje()
         registroFeito = Registros.concluirLeitura(
-            livro: livro, capitulo: capitulo,
+            livro: livro, capitulos: capitulos,
             duracao: cronometro.decorrido(em: .now),
             modo: .bibliaFisica, em: contexto)
     }

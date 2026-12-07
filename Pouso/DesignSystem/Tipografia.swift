@@ -31,6 +31,10 @@ extension Font {
     /// 30: "Precisa de um tempo?" (1c).
     static let tituloUmTempo = Font.custom(Fonte.bricolageExtraBold, size: 30, relativeTo: .title)
     static let tituloOnboardingMenor = Font.custom(Fonte.bricolageExtraBold, size: 28, relativeTo: .title)
+    /// "07:00 · todo dia", "6 apps" (cards dos Ajustes, E3).
+    static let valorAjuste = Font.custom(Fonte.bricolageExtraBold, size: 26, relativeTo: .title2)
+    /// O número do "Capítulos por dia" (E3).
+    static let numeroAjuste = Font.custom(Fonte.bricolageExtraBold, size: 18, relativeTo: .body)
     /// "7:00", "21", "100%".
     static let numeroCard = Font.custom(Fonte.bricolageExtraBold, size: 28, relativeTo: .title)
     /// "Oi, Bernardo", "6 apps".

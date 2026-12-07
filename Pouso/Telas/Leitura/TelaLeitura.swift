@@ -5,9 +5,15 @@ import SwiftUI
 // Depois que a leitura do dia foi feita, o botão "Terminei a leitura" some e a leitura fica livre:
 // cada capítulo é uma página. Puxando além do fim (ou do topo) e soltando, passa pro próximo
 // (ou volta pro anterior), como no TikTok. Não mexe no plano.
+// Com mais de um capítulo por dia, o mesmo puxão passa pro próximo capítulo do dia,
+// e o "Terminei a leitura" só aparece no último.
 struct TelaLeitura: View {
     var livro = Plano.livro
-    var capitulo = Plano.capituloDeHoje
+    /// Os capítulos de hoje. O primeiro abre a tela.
+    var capitulosDoDia = Plano.capitulosDeHoje
+    private var capitulo: Int { capitulosDoDia[0] }
+    /// Aberta pela aba Bíblia fora do plano do dia: lê qualquer capítulo, sem "Terminei a leitura".
+    var livre = false
     /// Chamado no fim do fluxo (provisório: depois da tela 7 volta pro Hoje até a tela 8 chegar).
     var aoTerminar: () -> Void = {}
 
@@ -48,8 +54,19 @@ struct TelaLeitura: View {
     private var atual: Int { exibido ?? capitulo }
     private var nomeLivro: String { Biblia.livro(livro)?.nome ?? "" }
     private var totalCapitulos: Int { Biblia.livro(livro)?.capitulos.count ?? capitulo }
-    private var temProximo: Bool { leituraFeita && atual < totalCapitulos }
-    private var temAnterior: Bool { leituraFeita && atual > 1 }
+    /// Pra onde o puxão leva: qualquer capítulo depois da leitura feita; antes, só os capítulos do dia.
+    private var proximo: Int? {
+        if leituraFeita || livre { return atual < totalCapitulos ? atual + 1 : nil }
+        return capitulosDoDia.first { $0 > atual }
+    }
+    private var anterior: Int? {
+        if leituraFeita || livre { return atual > 1 ? atual - 1 : nil }
+        return capitulosDoDia.last { $0 < atual }
+    }
+    private var temProximo: Bool { proximo != nil }
+    private var temAnterior: Bool { anterior != nil }
+    /// O "Terminei a leitura" fica no último capítulo do dia.
+    private var noUltimoDoDia: Bool { atual == capitulosDoDia.last }
     /// Quanto puxou além do fim ou do topo (só onde tem capítulo pra ir).
     private var puxao: CGFloat {
         max(temProximo ? rolagem.baixo : 0, temAnterior ? rolagem.cima : 0)
@@ -75,7 +92,8 @@ struct TelaLeitura: View {
                         if selecionados.contains(numero) { selecionados.remove(numero) }
                         else { selecionados.insert(numero) }
                     }
-                    if leituraFeita {
+                    // "Marcar como lido" só vale pro livro do plano.
+                    if leituraFeita, livro == Plano.livro {
                         marcarLido(atual)
                             .padding(.top, 8)
                     }
@@ -87,14 +105,14 @@ struct TelaLeitura: View {
                 // Os avisos ficam colados no topo e no fim do texto: aparecem quando a pessoa puxa além.
                 .overlay(alignment: .top) {
                     if temAnterior {
-                        AvisoDePuxar(texto: rolagem.cima >= limiar ? "Solte pra voltar pro \(nomeLivro) \(atual - 1)" : "Puxe pra voltar pro \(nomeLivro) \(atual - 1)",
+                        AvisoDePuxar(texto: rolagem.cima >= limiar ? "Solte pra voltar pro \(nomeLivro) \(anterior ?? 0)" : "Puxe pra voltar pro \(nomeLivro) \(anterior ?? 0)",
                                      seta: "arrow.down", visivel: rolagem.cima >= inicioDoAviso)
                             .offset(y: -36)
                     }
                 }
                 .overlay(alignment: .bottom) {
                     if temProximo {
-                        AvisoDePuxar(texto: rolagem.baixo >= limiar ? "Solte pra ir pro \(nomeLivro) \(atual + 1)" : "Puxe pra ir pro \(nomeLivro) \(atual + 1)",
+                        AvisoDePuxar(texto: rolagem.baixo >= limiar ? "Solte pra ir pro \(nomeLivro) \(proximo ?? 0)" : "Puxe pra ir pro \(nomeLivro) \(proximo ?? 0)",
                                      seta: "arrow.up", visivel: rolagem.baixo >= inicioDoAviso)
                             .offset(y: 20)
                     }
@@ -105,8 +123,8 @@ struct TelaLeitura: View {
             .onScrollGeometryChange(for: Rolagem.self) { Rolagem($0) } action: { _, nova in
                 rolagem = nova
                 guard arrastando else { return }
-                if temProximo, nova.baixo >= trocaAutomatica { trocar(para: atual + 1) }
-                else if temAnterior, nova.cima >= trocaAutomatica { trocar(para: atual - 1) }
+                if let proximo, nova.baixo >= trocaAutomatica { trocar(para: proximo) }
+                else if let anterior, nova.cima >= trocaAutomatica { trocar(para: anterior) }
             }
             // Vibra forte a cada 2 pontos de puxão; a partir do 60 (pode soltar), no máximo.
             .sensoryFeedback(trigger: degrau) { antes, agora in
@@ -119,8 +137,8 @@ struct TelaLeitura: View {
                 arrastando = agora == .interacting
                 // Soltou o dedo: se puxou o bastante, troca de capítulo.
                 guard antes == .interacting else { return }
-                if temProximo, rolagem.baixo >= limiar { trocar(para: atual + 1) }
-                else if temAnterior, rolagem.cima >= limiar { trocar(para: atual - 1) }
+                if let proximo, rolagem.baixo >= limiar { trocar(para: proximo) }
+                else if let anterior, rolagem.cima >= limiar { trocar(para: anterior) }
             }
             .overlay(alignment: .bottom) { degrade }
             .safeAreaInset(edge: .top, spacing: 0) { BarraDeLeitura(progresso: rolagem.progresso) }
@@ -223,11 +241,11 @@ struct TelaLeitura: View {
                 Button { conversarComTeo = true } label: { PerguntaProTeo() }
                     .buttonStyle(.plain)
             }
-            if !leituraFeita {
+            if !leituraFeita, !livre, noUltimoDoDia {
                 Button {
                     Plano.concluirHoje()
                     registroFeito = Registros.concluirLeitura(
-                        livro: livro, capitulo: atual,
+                        livro: livro, capitulos: capitulosDoDia,
                         duracao: Date.now.timeIntervalSince(abertaEm), em: contexto)
                 } label: {
                     Text("Terminei a leitura")
@@ -355,7 +373,8 @@ private struct TextoDoCapitulo: View {
             ? .custom(Fonte.sourceSerif, fixedSize: tamanho)
             : .system(size: tamanho, weight: .medium)
         var resultado = AttributedString()
-        for (i, versiculo) in versiculos.enumerated() {
+        // Versículo vazio (a Bíblia Livre não tem Marcos 5.19 nem Atos 28.29 separados): fica de fora.
+        for (i, versiculo) in versiculos.enumerated() where !versiculo.isEmpty {
             if ajustes.mostrarNumeros {
                 var numero = AttributedString("\(i + 1) ")
                 numero.font = .system(size: tamanho * 0.75, weight: .semibold)
@@ -402,5 +421,5 @@ private struct PerguntaProTeo: View {
 }
 
 #Preview {
-    TelaLeitura(capitulo: 4)
+    TelaLeitura(capitulosDoDia: [4])
 }

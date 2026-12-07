@@ -2,7 +2,7 @@ import FamilyControls
 import SwiftUI
 import UserNotifications
 
-// Tela de teste, sem design. Abre pelo avatar da Hoje até os Ajustes (E3) chegarem.
+// Tela de teste, sem design. Abre com toque longo no avatar da Hoje (só em build de desenvolvimento).
 struct ContentView: View {
     @State private var autorizado = AuthorizationCenter.shared.authorizationStatus == .approved
     @State private var mostrarPicker = false

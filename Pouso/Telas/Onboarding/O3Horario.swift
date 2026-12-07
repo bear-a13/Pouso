@@ -5,6 +5,22 @@ struct O3Horario: View {
     let avancar: () -> Void
     @State private var ajustes = Ajustes.shared
 
+    var body: some View {
+        TelaOnboarding(passo: PassoOnboarding.horario.rawValue) {
+            TituloOnboarding(titulo: "Que horas você quer pousar?")
+            EditorDeHorario()
+        } botoes: {
+            Button("Continuar", action: avancar)
+                .buttonStyle(.principal)
+                .disabled(ajustes.dias.isEmpty)
+        }
+    }
+}
+
+/// Horário, sugestões e dias. Usado no O3 e no card de horário dos Ajustes (E3).
+struct EditorDeHorario: View {
+    @State private var ajustes = Ajustes.shared
+
     private let sugestoes: [(String, Int, Int)] = [
         ("Acordando", 7, 0), ("Almoço", 12, 30), ("Antes de dormir", 22, 0),
     ]
@@ -12,9 +28,7 @@ struct O3Horario: View {
     private let nomesDosDias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"]
 
     var body: some View {
-        TelaOnboarding(passo: PassoOnboarding.horario.rawValue) {
-            TituloOnboarding(titulo: "Que horas você quer pousar?")
-
+        VStack(alignment: .leading, spacing: 14) {
             VStack(spacing: 4) {
                 DatePicker("Horário", selection: horario, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.wheel)
@@ -66,10 +80,6 @@ struct O3Horario: View {
                     .font(.teoManuscrito(22))
                     .foregroundStyle(.texto2)
             }
-        } botoes: {
-            Button("Continuar", action: avancar)
-                .buttonStyle(.principal)
-                .disabled(ajustes.dias.isEmpty)
         }
     }
 

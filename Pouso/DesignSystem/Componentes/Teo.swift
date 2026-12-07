@@ -10,6 +10,7 @@ struct Teo: View {
         /// Só o rosto (avatar da conversa, Pombos e E4).
         case rostoCurioso = "rosto-curioso"
         case rostoPensativo = "rosto-pensativo"
+        case rostoNeutro = "rosto-neutro"
     }
 
     var pose: Pose = .oi

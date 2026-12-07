@@ -167,7 +167,7 @@ private struct LinhaDoDiario: View {
                 .frame(width: 40, height: 40)
                 .background(registro.modo == .bibliaFisica ? Color.hope : .iaSuperficie, in: .rect(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(Biblia.livro(registro.livro)?.nome ?? "") \(registro.capitulo)")
+                Text(registro.leitura)
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(.texto)
                 Text("“\(registro.oQueFicou ?? "")”")
@@ -297,7 +297,7 @@ enum Diario {
 
     /// O card do 9c pra frase de um dia: "DIA 3 · JOÃO 3" e "Bernardo, depois de ler João 3".
     static func conteudoDaFrase(_ registro: RegistroDoDia, registros: [RegistroDoDia]) -> TelaCompartilhar.Conteudo {
-        let leitura = "\(Biblia.livro(registro.livro)?.nome ?? "") \(registro.capitulo)"
+        let leitura = registro.leitura
         let dia = Registros.sequencia(de: registros.filter { $0.data <= registro.data }, ate: registro.data)
         return .frase(texto: registro.oQueFicou ?? "", selo: "Dia \(max(dia, 1)) · \(leitura)",
                       assinatura: "\(Ajustes.shared.nome), depois de ler \(leitura)")
