@@ -9,13 +9,15 @@ struct CardConquista: View {
     let cor: Color
     let miolo: Color
     /// Cor do ícone, número e unidade no miolo (tom escuro da mesma cor: atos7, hope6, freaks7).
-    var tinta: Color = .base
+    var tinta: Color
 
     var body: some View {
         VStack(spacing: 0) {
             Text(rotulo)
                 .font(.rotuloCard)
                 .tracking(0.48)
+                .foregroundStyle(tinta)
+
                 .textCase(.uppercase)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)

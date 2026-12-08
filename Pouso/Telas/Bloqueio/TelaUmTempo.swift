@@ -17,7 +17,7 @@ struct TelaUmTempo: View {
                 Button("Fechar", systemImage: "xmark") { Navegacao.shared.destino = nil }
                     .labelStyle(.iconOnly)
                     .font(.title3)
-                    .foregroundStyle(.texto)
+                    .foregroundStyle(.texto2)
                 Spacer()
             }
             .padding(.top, 8)
@@ -58,11 +58,11 @@ struct TelaUmTempo: View {
                     .font(.headline)
                     .buttonStyle(.principal(altura: 54, raio: 27))
                 Button("Ler agora") { Navegacao.shared.destino = "leitura" }
-                    .font(.headline)
+                    .font(.botao)
                     .foregroundStyle(.texto)
                     .frame(maxWidth: .infinity, minHeight: 54)
             }
-            .padding(.bottom, 8)
+            .padding(.bottom, 30)
         }
         .padding(.horizontal, 24)
         .background(.fundo)

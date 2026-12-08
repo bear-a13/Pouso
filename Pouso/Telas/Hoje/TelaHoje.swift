@@ -27,13 +27,16 @@ struct TelaHoje: View {
             conteudo(agora: contexto.date)
         }
         .background(.fundo)
-        .sheet(isPresented: abrir("tempo"), onDismiss: atualizar) { TelaUmTempo() }
+        .fullScreenCover(isPresented: abrir("tempo"), onDismiss: atualizar) { TelaUmTempo() }
         .fullScreenCover(isPresented: abrir("leitura"), onDismiss: atualizar) { TelaLeitura() }
         .fullScreenCover(isPresented: abrir("bibliaFisica"), onDismiss: atualizar) { TelaBibliaFisica() }
         // Ferramentas de teste do bloqueio: toque longo no avatar, só em build de desenvolvimento.
         .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
         .navigationDestination(isPresented: $abrirAjustes) { TelaAjustes() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
+        // O widget (E7) acompanha a Hoje.
+        .onChange(of: atualizacao, initial: true) { ResumoWidget.atualizar(registros: registros) }
+        .onChange(of: registros.map(\.status)) { ResumoWidget.atualizar(registros: registros) }
         .navigationDestination(isPresented: $conversarComTeo) { TelaConversa() }
     }
 
@@ -324,9 +327,7 @@ private struct Dia {
         let mes = agora.formatted(.dateTime.month(.wide).locale(Locale(identifier: "pt_BR")))
         dataTexto = "\(Self.diasDaSemana[calendario.component(.weekday, from: hoje) - 1]), \(calendario.component(.day, from: hoje)) de \(mes)"
 
-        // Estimativa: ~200 palavras por minuto.
-        let palavras = capitulos.flatMap { Biblia.capitulo(plano, $0) }.reduce(0) { $0 + $1.split(separator: " ").count }
-        minutosDeLeitura = max(1, Int((Double(palavras) / 200).rounded(.up)))
+        minutosDeLeitura = Plano.minutos(capitulos)
     }
 }
 

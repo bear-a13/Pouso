@@ -46,6 +46,8 @@ struct TelaAjustes: View {
         }
         .onChange(of: permitirUmTempo) { Pausa.permitirUmTempo = permitirUmTempo }
         .onChange(of: ajustes.lembreteAntes) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.capitulosPorDia) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.versiculoDoDia) { Notificacoes.reagendar() }
     }
 
     // MARK: - Partes
@@ -100,6 +102,10 @@ struct TelaAjustes: View {
             divisoria
             linha("Lembrete 10 min antes") {
                 Toggle("Lembrete 10 min antes", isOn: $ajustes.lembreteAntes).labelsHidden()
+            }
+            divisoria
+            linha("Versículo do dia") {
+                Toggle("Versículo do dia", isOn: $ajustes.versiculoDoDia).labelsHidden()
             }
         }
         .tint(.freaks)

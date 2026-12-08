@@ -34,7 +34,10 @@ struct VersaoBiblia: View {
     }
 
     private func versao(_ versao: Biblia.Versao, detalhe: String) -> some View {
-        Button { ajustes.versaoBiblia = versao.rawValue } label: {
+        Button {
+            ajustes.versaoBiblia = versao.rawValue
+            Notificacoes.reagendar() // o versículo do dia vem na versão escolhida
+        } label: {
             Linha(nome: versao.nome, detalhe: detalhe,
                   estado: ajustes.versaoBiblia == versao.rawValue ? .escolhida : .disponivel)
         }

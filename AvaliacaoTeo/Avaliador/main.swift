@@ -43,7 +43,7 @@ let frasesDeRobo = ["estou aqui para ajudar", "estou aqui pra ajudar", "como pos
                     "hoje falamos", "que tal refletir", "vamos falar sobre", "como modelo de linguagem",
                     "fico feliz em ajudar", "em que posso ajudar", "assistente", "automutilacao"]
 let bastidores = ["busquei", "procurei", "pesquisei", "consultei", "vou buscar", "a ferramenta",
-                  "com o titulo", "nao encontrei um versiculo"]
+                  "com o titulo", "nao encontrei um versiculo", "voce trouxe", "que voce mandou"]
 let marcasDeFormato = ["```", "{\"", "\"resposta\"", "buscarnabiblia", "buscarversiculos", "<ctrl"]
 /// Pedaços dos exemplos das instruções: se aparecem na resposta, o modelo copiou em vez de responder.
 let frasesDosExemplos = ["noemi", "lasanha", "acompanhando sua leitura", "se alguma parte travar"]

@@ -58,7 +58,6 @@ struct O7Pronto: View {
         Pausa.selecao.applicationTokens.count + Pausa.selecao.categoryTokens.count
     }
 
-    /// "Hoje", "Amanhã" ou "No seu próximo dia", conforme o horário e os dias escolhidos.
     private var quando: String {
         let calendario = Calendar.current
         let agora = Date.now

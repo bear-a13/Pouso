@@ -13,6 +13,15 @@ struct TelaRecompensa: View {
     @State private var sequencia = 0
 
     var body: some View {
+        // A leitura que fecha o plano mostra a E5 no lugar da Recompensa.
+        if Plano.concluido {
+            TelaPlanoConcluido(aoVoltar: aoVoltar, aoVerDiario: aoVerDiario)
+        } else {
+            recompensa
+        }
+    }
+
+    private var recompensa: some View {
         VStack(spacing: 0) {
             Celebracao {
                 Teo(pose: .celebrando, tamanho: 250)

@@ -71,6 +71,11 @@ enum Pausa {
         return Calendar.current.isDateInToday(data)
     }
 
+    /// Quando o "Terminei a leitura" foi tocado pela última vez.
+    static var ultimaLeitura: Date? {
+        AppGroup.defaults.object(forKey: chaveLeitura) as? Date
+    }
+
     static func terminarLeitura() {
         AppGroup.defaults.set(Date(), forKey: chaveLeitura)
         AppGroup.defaults.removeObject(forKey: chaveUmTempoAte)

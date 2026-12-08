@@ -10,6 +10,7 @@ struct TelaBiblia: View {
     @State private var termo = ""
     @State private var mostrarVersao = false
     @State private var abrir: AberturaDaLeitura?
+    @State private var navegacao = Navegacao.shared
 
     private var livros: [Livro] { Biblia.livros.filter { $0.testamento == testamento.rawValue } }
     private var buscando: Bool { termo.trimmingCharacters(in: .whitespaces).count >= 3 }
@@ -43,6 +44,16 @@ struct TelaBiblia: View {
                 abertura.tela
             }
         }
+        .onChange(of: navegacao.destino, initial: true, abrirVersiculoDoDia)
+    }
+
+    /// Tocou no versículo do dia ("versiculo:ISA.41"): abre o capítulo dele.
+    private func abrirVersiculoDoDia() {
+        guard let destino = navegacao.destino, destino.hasPrefix("versiculo:") else { return }
+        navegacao.destino = nil
+        let partes = destino.dropFirst("versiculo:".count).split(separator: ".")
+        guard partes.count == 2, let capitulo = Int(partes[1]) else { return }
+        abrir = .init(livro: String(partes[0]), capitulo: capitulo)
     }
 
     /// "Bíblia" + pill "Almeida ⌄".

@@ -27,6 +27,7 @@
       ],
     },
     { "kind": "folder", "path": "Compartilhado", "target-membership": [ "Pouso", "PousoMonitor", "PousoShieldAction", "PousoShieldConfiguration", "PousoWidget" ] },
+    { "kind": "folder", "path": "CenasDoWidget", "target-membership": [ "Pouso", "PousoWidget" ] },
     {
       "kind": "folder",
       "path": "PousoMonitor",

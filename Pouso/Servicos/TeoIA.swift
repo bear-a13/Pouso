@@ -168,6 +168,10 @@ final class TeoIA {
                 numeros = Array((ultimo + 1)...(ultimo + 4)).filter { $0 <= total } + numeros
             } else if continuacao, numeros.isEmpty {
                 numeros = anterior?.versiculos ?? []
+            } else if !continuacao, numeros.count <= 2, let achado = numeros.first {
+                // Achou só um ou dois ("o que aconteceu no Pentecostes?" → Atos 2.1): vão junto os seguintes,
+                // que contam o que aconteceu ali.
+                numeros += Array((achado + 1)...(achado + 3)).filter { $0 <= total }
             }
             var vistos = continuacao ? enviados : []
             return numeros.filter { vistos.insert($0).inserted }.prefix(6).compactMap(trechoDaLeitura)

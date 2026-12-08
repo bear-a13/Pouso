@@ -9,6 +9,7 @@ struct ContentView: View {
     @State private var selecao = Pausa.selecao
     @State private var horario = Date.now
     @State private var aviso = ""
+    @State private var mostrarGaleria = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -44,11 +45,19 @@ struct ContentView: View {
                 }
                 .buttonStyle(.bordered)
             }
+
+            #if DEBUG
+            Button("Galeria do widget") { mostrarGaleria = true }
+                .buttonStyle(.bordered)
+            #endif
         }
         .padding()
         .buttonStyle(.borderedProminent)
         .familyActivityPicker(isPresented: $mostrarPicker, selection: $selecao)
         .onChange(of: selecao) { Pausa.selecao = selecao }
+        #if DEBUG
+        .sheet(isPresented: $mostrarGaleria) { GaleriaDoWidget() }
+        #endif
     }
 
     private func pedirNotificacoes() {

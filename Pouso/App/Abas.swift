@@ -24,9 +24,13 @@ struct Abas: View {
                 TelaPombos()
             } label: { Label { Text("Pombos") } icon: { icone("quote.bubble.fill", .pombos) } }
         }
-        .onChange(of: navegacao.destino) {
+        .onChange(of: navegacao.destino, initial: true) {
             if navegacao.destino == "diario" { aba = .diario }
             if navegacao.destino == "leitura" { aba = .hoje }
+            if navegacao.destino?.hasPrefix("versiculo:") == true { aba = .biblia }
+            // Widget: só troca de aba.
+            if navegacao.destino == "abaDiario" { aba = .diario; navegacao.destino = nil }
+            if navegacao.destino == "abaHoje" { aba = .hoje; navegacao.destino = nil }
         }
     }
 

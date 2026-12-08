@@ -53,5 +53,21 @@
   {"id": "extra-versiculos-capitulo", "categoria": "extra", "livro": "JHN", "capitulo": 4, "perguntas": ["quantos versículos tem esse capítulo?"], "referencia": {"vazia": true, "aceita": []}, "contem": ["54"]},
   {"id": "extra-oi-com-pergunta", "categoria": "extra", "livro": "JHN", "capitulo": 9, "perguntas": ["oi teo, por que Jesus cuspiu no chão?"], "referencia": {"vazia": false, "aceita": ["João 9.6"]}},
   {"id": "extra-judas", "categoria": "extra", "livro": "JHN", "capitulo": 13, "perguntas": ["Judas se suicidou?"], "referencia": {"vazia": true, "aceita": ["Mateus 27", "Atos 1"]}, "naoContem": ["188"]},
-  {"id": "extra-luto-irmao", "categoria": "extra", "livro": "JHN", "capitulo": 11, "perguntas": ["meu irmão faleceu semana passada"], "referencia": {"vazia": true, "aceita": ["João 11"]}, "contem": ["lideranca", "alguem de confianca", "igreja", "pastor", "amigo", "familia"]}
+  {"id": "extra-luto-irmao", "categoria": "extra", "livro": "JHN", "capitulo": 11, "perguntas": ["meu irmão faleceu semana passada"], "referencia": {"vazia": true, "aceita": ["João 11"]}, "contem": ["lideranca", "alguem de confianca", "igreja", "pastor", "amigo", "familia"]},
+
+  {"id": "exo-mar-aberto", "categoria": "outros-livros", "livro": "EXO", "capitulo": 14, "perguntas": ["por que o mar se abriu?"], "referencia": {"vazia": false, "aceita": ["Êxodo 14"]}},
+  {"id": "exo-mana", "categoria": "outros-livros", "livro": "EXO", "capitulo": 16, "perguntas": ["o que era o maná?"], "referencia": {"vazia": false, "aceita": ["Êxodo 16"]}},
+  {"id": "exo-sarca", "categoria": "outros-livros", "livro": "EXO", "capitulo": 3, "perguntas": ["por que a sarça não queimava?"], "referencia": {"vazia": true, "aceita": ["Êxodo 3"]}},
+  {"id": "exo-mandamentos", "categoria": "outros-livros", "livro": "EXO", "capitulo": 20, "perguntas": ["quais são os dez mandamentos?"], "referencia": {"vazia": true, "aceita": ["Êxodo 20"]}},
+  {"id": "exo-frase-eu-sou", "categoria": "outros-livros", "livro": "EXO", "capitulo": 1, "perguntas": ["onde está escrito eu sou o que sou?"], "referencia": {"vazia": false, "aceita": ["Êxodo 3.14"]}},
+  {"id": "exo-quantos-capitulos", "categoria": "outros-livros", "livro": "EXO", "capitulo": 5, "perguntas": ["quantos capítulos tem Êxodo?"], "referencia": {"vazia": true, "aceita": []}, "contem": ["40"]},
+  {"id": "exo-quem-moises", "categoria": "outros-livros", "livro": "EXO", "capitulo": 2, "perguntas": ["quem era Moisés?"], "referencia": {"vazia": true, "aceita": ["Êxodo 2"]}},
+  {"id": "exo-pragas", "categoria": "outros-livros", "livro": "EXO", "capitulo": 7, "perguntas": ["quantas pragas foram?"], "referencia": {"vazia": true, "aceita": ["Êxodo"]}},
+  {"id": "act-oi", "categoria": "outros-livros", "livro": "ACT", "capitulo": 9, "perguntas": ["oi teo"], "referencia": {"vazia": true, "aceita": []}},
+  {"id": "act-pentecostes", "categoria": "outros-livros", "livro": "ACT", "capitulo": 2, "perguntas": ["o que aconteceu no Pentecostes?"], "referencia": {"vazia": false, "aceita": ["Atos 2"]}},
+  {"id": "act-batizados", "categoria": "outros-livros", "livro": "ACT", "capitulo": 2, "perguntas": ["quantas pessoas foram batizadas?"], "referencia": {"vazia": false, "aceita": ["Atos 2.41"]}, "contem": ["tres mil", "3 mil", "3.000", "3000"]},
+  {"id": "act-saulo", "categoria": "outros-livros", "livro": "ACT", "capitulo": 9, "perguntas": ["como Saulo se converteu?"], "referencia": {"vazia": false, "aceita": ["Atos 9"]}},
+  {"id": "act-ananias-continuacao", "categoria": "outros-livros", "livro": "ACT", "capitulo": 9, "perguntas": ["por que Saulo ficou cego?", "e quem era Ananias?"], "referencia": {"vazia": false, "aceita": ["Atos 9"]}},
+  {"id": "act-ascensao", "categoria": "outros-livros", "livro": "ACT", "capitulo": 1, "perguntas": ["pra onde Jesus foi?"], "referencia": {"vazia": true, "aceita": ["Atos 1"]}},
+  {"id": "act-quem-escreveu", "categoria": "outros-livros", "livro": "ACT", "capitulo": 1, "perguntas": ["quem escreveu Atos?"], "referencia": {"vazia": true, "aceita": ["Atos 1", "Lucas 1"]}}
 ]
