@@ -94,7 +94,7 @@ struct CardLeitura: View {
         VStack(spacing: 2) {
             Button(action: aoLer) {
                 Text("\(Text("Ler agora").font(.custom(Fonte.bricolageExtraBold, size: 19, relativeTo: .headline))) \(Text("· \(minutos) min").font(.callout.weight(.semibold)))")
-                    .foregroundStyle(.acaoTexto)
+                    .foregroundStyle(.lerAgoraTexto)
                     .frame(maxWidth: .infinity, minHeight: 56)
                     .background(.sobreCor, in: .capsule)
             }

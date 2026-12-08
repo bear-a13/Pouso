@@ -148,20 +148,61 @@ enum Biblia {
         passa passar mais menos ainda entao gente quem porque qual quais como onde quando sobre isso esse \
         essa este esta aqui tanto muito eles elas voce significa sera foram falou disse dizer explica \
         explicar quer queria acontece aconteceu sabe nao sim mas ele ela eles seu sua meu tua teu lhe \
-        lhes
+        lhes dois tres quatro cinco numero numeros escreve escrever manda mande biblia versiculo \
+        versiculos capitulo capitulos texto leitura hoje depois melhor
         """.split(whereSeparator: \.isWhitespace).map { chave(String($0)) })
+
+    /// Raiz da palavra (já em chave), pra "ardente" achar "ardia" e "tirou" achar "tira".
+    nonisolated static func radical(_ palavra: String) -> String {
+        for fim in sufixos where palavra.hasSuffix(fim) && palavra.count - fim.count >= 3 {
+            return String(palavra.dropLast(fim.count))
+        }
+        return palavra
+    }
+
+    private nonisolated static let sufixos = [
+        "amente", "mente", "acoes", "icoes", "acao", "icao", "aram", "eram", "iram", "avam", "ando", "endo", "indo",
+        "ados", "idos", "adas", "idas", "entes", "ente", "ancia", "encia", "iam", "ias", "ava", "ado", "ido", "ada",
+        "ida", "eus", "ia", "ou", "eu", "ei", "ar", "er", "ir", "as", "es", "is", "os", "us", "a", "e", "o", "u", "s",
+    ]
+
+    /// Palavras de hoje que a Almeida 1911 escreve de outro jeito ("sandálias" lá são "sapatos").
+    private nonisolated static let sinonimos: [String: [String]] = {
+        let pares = ["lama": ["lodo"], "chao": ["terra"], "sandalia": ["sapato", "calcado", "alparca"],
+                     "tumulo": ["sepulcro"], "crianca": ["menino"], "medo": ["temer", "temor"]]
+        return Dictionary(uniqueKeysWithValues: pares.map { (radical(chave($0.key)), $0.value.map { radical(chave($0)) }) })
+    }()
+
+    /// As raízes das palavras que importam num texto. Com sinônimos, pra pergunta achar a grafia antiga.
+    nonisolated static func radicais(_ texto: String, comSinonimos: Bool = false) -> Set<String> {
+        var raizes: Set<String> = []
+        for palavra in chave(texto).split(whereSeparator: { !$0.isLetter }).map(String.init)
+        where palavra.count >= 3 && !palavrasComuns.contains(palavra) {
+            let raiz = radical(palavra)
+            raizes.insert(raiz)
+            if comSinonimos { raizes.formUnion(sinonimos[raiz] ?? []) }
+        }
+        return raizes
+    }
+
+    /// As raízes de cada versículo do capítulo, juntando as duas versões: a Bíblia Livre traz a palavra de hoje
+    /// ("pais", "Salmo de Davi") onde a Almeida tem a antiga.
+    static func radicaisDoCapitulo(_ codigo: String, _ capitulo: Int) -> [Set<String>] {
+        let antigo = almeida.first { $0.codigo == codigo }.flatMap { $0.capitulos.indices.contains(capitulo - 1) ? $0.capitulos[capitulo - 1] : nil } ?? []
+        let atual = livre.first { $0.codigo == codigo }.flatMap { $0.capitulos.indices.contains(capitulo - 1) ? $0.capitulos[capitulo - 1] : nil } ?? []
+        return antigo.indices.map { i in
+            radicais(antigo[i]).union(atual.indices.contains(i) ? radicais(atual[i]) : [])
+        }
+    }
 
     /// Versículos do capítulo que têm palavras da pergunta, do mais pro menos parecido.
     /// Palavra rara no capítulo ("Abraão") pesa mais que palavra comum ("Jesus").
     static func versiculos(_ codigo: String, _ capitulo: Int, sobre pergunta: String, limite: Int = 5) -> [Int] {
-        let versiculos = Self.capitulo(codigo, capitulo).map(chave)
-        let palavras = Set(chave(pergunta).split { !$0.isLetter }.map(String.init)
-            .filter { $0.count >= 3 && !palavrasComuns.contains($0) }
-            .map { String($0.prefix(6)) })
+        let versiculos = radicaisDoCapitulo(codigo, capitulo)
         var pontos = Array(repeating: 0.0, count: versiculos.count)
-        for palavra in palavras {
-            let comElas = versiculos.indices.filter { versiculos[$0].contains(palavra) }
-            guard !comElas.isEmpty, comElas.count <= versiculos.count / 2 else { continue }
+        for raiz in radicais(pergunta, comSinonimos: true) {
+            let comElas = versiculos.indices.filter { versiculos[$0].contains(raiz) }
+            guard !comElas.isEmpty, versiculos.count < 8 || comElas.count <= versiculos.count / 2 else { continue }
             for i in comElas { pontos[i] += 1 / Double(comElas.count) }
         }
         return pontos.indices.filter { pontos[$0] > 0 }
@@ -171,7 +212,6 @@ enum Biblia {
     }
 
     /// Todos os versículos já na forma de chave, montado na primeira busca de cada versão.
-    private static var indice: [Linha] { versaoAtual == .livre ? indiceLivre : indiceAlmeida }
     private static let indiceAlmeida = indexar(almeida)
     private static let indiceLivre = indexar(livre)
     private typealias Linha = (livro: Int, capitulo: Int, versiculo: Int, texto: String)
@@ -181,11 +221,16 @@ enum Biblia {
         for (l, livro) in livros.enumerated() {
             for (c, capitulo) in livro.capitulos.enumerated() {
                 for (v, texto) in capitulo.enumerated() {
-                    linhas.append((l, c + 1, v + 1, chave(texto)))
+                    linhas.append((l, c + 1, v + 1, " " + normalizar(texto) + " "))
                 }
             }
         }
         return linhas
+    }
+
+    /// Chave com a pontuação trocada por um espaço só: "disse: Eis-me aqui." vira "disse eis me aqui".
+    private nonisolated static func normalizar(_ texto: String) -> String {
+        chave(texto).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
     /// Livro pelo nome ou abreviação, sem ligar pra acento ("isaias", "Is").
@@ -198,16 +243,39 @@ enum Biblia {
     /// (pra "eis-me aqui" trazer Abraão, Moisés e Samuel, e não três vezes Gênesis 22); a busca da aba Bíblia traz todos.
     /// A Almeida 1911 tem grafia antiga: a chave resolve "Abrahão", mas "Goliath" ainda não acha "Golias".
     static func buscar(_ termo: String, limite: Int = 3, umPorLivro: Bool = true) -> [Achado] {
-        let procurado = chave(termo.trimmingCharacters(in: .whitespacesAndNewlines))
+        let procurado = normalizar(termo)
         guard procurado.count >= 3 else { return [] }
-        let livros = livros
+        return achados(em: versaoAtual, limite: limite, umPorLivro: umPorLivro) { $0.contains(procurado) }
+    }
+
+    /// Pro Teo: a frase exata na versão escolhida, senão na outra (a pessoa cita "o Senhor é o meu pastor"
+    /// da Almeida mesmo lendo a Bíblia Livre). Se não aparecer exata, os versículos com todas as palavras,
+    /// em qualquer ordem e com qualquer final ("sarça ardente" acha "a sarça ardia no fogo").
+    static func buscarFrase(_ termo: String, limite: Int) -> [Achado] {
+        let procurado = normalizar(termo)
+        let raizes = radicais(termo).map { " " + $0 }
+        guard procurado.count >= 3 else { return [] }
+        let outra: Versao = versaoAtual == .almeida ? .livre : .almeida
+        let exata: (String) -> Bool = { $0.contains(procurado) }
+        let palavras: (String) -> Bool = { texto in !raizes.isEmpty && raizes.allSatisfy { texto.contains($0) } }
+        for (versao, bate) in [(versaoAtual, exata), (outra, exata), (versaoAtual, palavras), (outra, palavras)] {
+            let achados = achados(em: versao, limite: limite, umPorLivro: false, onde: bate)
+            if !achados.isEmpty { return achados }
+        }
+        return []
+    }
+
+    /// O texto vem sempre da versão escolhida, mesmo quando a frase foi achada na outra.
+    private static func achados(em versao: Versao, limite: Int, umPorLivro: Bool, onde bate: (String) -> Bool) -> [Achado] {
+        let fonte = versao == .livre ? livre : almeida
+        let indice = versao == .livre ? indiceLivre : indiceAlmeida
         var achados: [Achado] = []
-        for linha in indice where linha.texto.contains(procurado)
-            && !(umPorLivro && achados.last?.codigo == livros[linha.livro].codigo) {
-            let livro = livros[linha.livro]
+        for linha in indice where bate(linha.texto)
+            && !(umPorLivro && achados.last?.codigo == fonte[linha.livro].codigo) {
+            guard let livro = livro(fonte[linha.livro].codigo),
+                  let texto = livro.capitulos[safe: linha.capitulo - 1]?[safe: linha.versiculo - 1] else { continue }
             achados.append(Achado(codigo: livro.codigo, nome: livro.nome, capitulo: linha.capitulo,
-                                  versiculo: linha.versiculo,
-                                  texto: livro.capitulos[linha.capitulo - 1][linha.versiculo - 1]))
+                                  versiculo: linha.versiculo, texto: texto))
             if achados.count == limite { break }
         }
         return achados
@@ -216,4 +284,8 @@ enum Biblia {
     private struct Arquivo: Decodable {
         let livros: [Livro]
     }
+}
+
+extension Array {
+    subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil }
 }

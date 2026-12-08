@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// As 4 abas do Pouso (tab bar nativa do iOS 26). A aba ativa usa o AccentColor (acaoTexto).
 struct Abas: View {
@@ -6,25 +7,35 @@ struct Abas: View {
     @State private var aba = Aba.hoje
     @State private var navegacao = Navegacao.shared
 
+    @Environment(\.colorScheme) private var esquema
+
     var body: some View {
         TabView(selection: $aba) {
-            Tab("Hoje", systemImage: "sun.max.fill", value: .hoje) {
+            Tab(value: .hoje) {
                 NavigationStack { TelaHoje { aba = .diario } }
-            }
-            Tab("Bíblia", systemImage: "book.fill", value: .biblia) {
+            } label: { Label { Text("Hoje") } icon: { icone("sun.max.fill", .hoje) } }
+            Tab(value: .biblia) {
                 TelaBiblia()
-            }
-            Tab("Diário", systemImage: "calendar", value: .diario) {
+            } label: { Label { Text("Bíblia") } icon: { icone("book.fill", .biblia) } }
+            Tab(value: .diario) {
                 TelaDiario()
-            }
-            Tab("Pombos", systemImage: "quote.bubble.fill", value: .pombos) {
+            } label: { Label { Text("Diário") } icon: { icone("calendar", .diario) } }
+            Tab(value: .pombos) {
                 TelaPombos()
-            }
+            } label: { Label { Text("Pombos") } icon: { icone("quote.bubble.fill", .pombos) } }
         }
         .onChange(of: navegacao.destino) {
             if navegacao.destino == "diario" { aba = .diario }
             if navegacao.destino == "leitura" { aba = .hoje }
         }
+    }
+
+    /// No claro, só o símbolo da aba ativa ganha cor: freaks-4 (iconeLima). As outras ficam no padrão do sistema.
+    /// No escuro fica tudo como o sistema desenha: lima na aba ativa, padrão nas outras.
+    private func icone(_ nome: String, _ dela: Aba) -> Image {
+        guard esquema == .light, aba == dela, let simbolo = UIImage(systemName: nome) else { return Image(systemName: nome) }
+        let lima = UIColor(resource: .iconeLima).resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+        return Image(uiImage: simbolo.withTintColor(lima, renderingMode: .alwaysOriginal))
     }
 }
 

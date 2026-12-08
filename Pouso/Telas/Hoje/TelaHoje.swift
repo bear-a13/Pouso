@@ -103,7 +103,7 @@ struct TelaHoje: View {
                     .font(.botaoBricolage)
                     .foregroundStyle(.base)
                     .frame(width: 44, height: 44)
-                    .background(.start, in: .circle)
+                    .background(.avatar, in: .circle)
             }
             .accessibilityLabel("Ajustes")
             #if DEBUG
@@ -127,7 +127,7 @@ struct TelaHoje: View {
                     if case .recomeco = estado {
                         Text("recomeço")
                     } else {
-                        Image(systemName: "bolt.fill").foregroundStyle(.hojeTexto)
+                        Image(systemName: "bolt.fill").foregroundStyle(.hojeTraco)
                         Text(dia.sequencia == 1 ? "1 dia" : "\(dia.sequencia) dias")
                     }
                 }
@@ -192,14 +192,14 @@ struct TelaHoje: View {
         let quantos = total == 1 ? "1 app" : "\(total) apps"
         switch estado {
         case .feita:
-            CardMetrica(icone: "checkmark.circle.fill", corIcone: .acaoTexto, rotulo: "Apps", valor: "Liberados",
+            CardMetrica(icone: "checkmark.circle.fill", corIcone: .iconeLima, rotulo: "Apps", valor: "Liberados",
                         legenda: "até \(dia.proximoDiaAtivo.lowercased()), \(ajustes.horarioTexto)")
         case .umTempo(let fim):
-            CardMetrica(icone: "lock.open.fill", corIcone: .acaoTexto, rotulo: "Apps", valor: "Liberados",
+            CardMetrica(icone: "lock.open.fill", corIcone: .iconeLima, rotulo: "Apps", valor: "Liberados",
                         legenda: "pausam de novo às \(fim.formatted(date: .omitted, time: .shortened))")
         case .normal, .recomeco:
             if !dia.ativoHoje {
-                CardMetrica(icone: "checkmark.circle.fill", corIcone: .acaoTexto, rotulo: "Apps", valor: "Liberados",
+                CardMetrica(icone: "checkmark.circle.fill", corIcone: .iconeLima, rotulo: "Apps", valor: "Liberados",
                             legenda: "hoje é dia livre")
             } else if dia.antesDaPausa {
                 CardMetrica(icone: "lock.open.fill", corIcone: .acaoTexto, rotulo: "Apps", valor: quantos,

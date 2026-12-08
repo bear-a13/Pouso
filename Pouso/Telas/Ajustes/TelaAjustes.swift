@@ -1,9 +1,7 @@
 import FamilyControls
 import SwiftUI
 
-// Tela E3 · Ajustes. Abre pelo avatar da Hoje.
-// Horário → editor do O3; apps → seletor da Apple; capítulos por dia, um tempo e lembrete;
-// "sobre o Teo" → explicação curta.
+
 struct TelaAjustes: View {
     @State private var ajustes = Ajustes.shared
     @State private var editarHorario = false
@@ -77,7 +75,6 @@ struct TelaAjustes: View {
         .buttonStyle(.plain)
     }
 
-    /// Capítulos por dia, permitir um tempo e lembrete 10 min antes.
     private var opcoes: some View {
         VStack(spacing: 0) {
             linha("Capítulos por dia") {
@@ -140,13 +137,16 @@ struct TelaAjustes: View {
         .accessibilityLabel(rotulo)
     }
 
-    /// Card lilás "sobre o Teo".
     private var sobre: some View {
         Button { sobreOTeo = true } label: {
             HStack(spacing: 12) {
-                Teo(pose: .rostoNeutro, tamanho: 42)
-                    .frame(width: 44, height: 44)
-                    .background(.fundo, in: .circle)
+                ZStack(alignment: .bottom) {
+                    Teo(pose: .rostoCurioso, tamanho: 48)
+                        .offset(y: 3)
+                }
+                .frame(width: 48, height: 48)
+                .background(.fundo)
+                .clipShape(Circle())
                 VStack(alignment: .leading, spacing: 0) {
                     Text("sobre o Teo")
                         .font(.teoManuscrito(22))
@@ -176,7 +176,6 @@ struct TelaAjustes: View {
             .accessibilityHidden(true)
     }
 
-    /// Horário ou dias mudaram: refaz a pausa agendada e o lembrete.
     private func reagendar() {
         try? Horario.agendar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
         Notificacoes.reagendar()

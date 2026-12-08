@@ -29,11 +29,12 @@ struct DiaDaSemana: View {
     @ViewBuilder private var fundo: some View {
         let forma = RoundedRectangle(cornerRadius: 23)
         switch estado {
-        case .feito: forma.fill(.freaks)
-        case .hoje: forma.strokeBorder(.atos, lineWidth: 2)
-        case .futuro: forma.fill(.card)
+        // As bordas e a superfície de hoje só aparecem no claro; no escuro têm a cor do próprio fundo.
+        case .feito: forma.fill(.freaks).strokeBorder(.diaFeitoBorda, lineWidth: 1.5)
+        case .hoje: forma.fill(.hojeSuperficie).strokeBorder(.hojeTraco, lineWidth: 2)
+        case .futuro: forma.fill(.card).strokeBorder(.linha, lineWidth: 1)
         case .semLeitura: forma.strokeBorder(.texto2, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-        case .hojeLivre: forma.strokeBorder(.atos, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+        case .hojeLivre: forma.fill(.hojeSuperficie).strokeBorder(.hojeTraco, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
         }
     }
 
