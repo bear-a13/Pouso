@@ -21,7 +21,6 @@ final class Ajustes {
     var lembreteAntes: Bool { didSet { defaults.set(lembreteAntes, forKey: "lembreteAntes") } }
     var onboardingConcluido: Bool { didSet { defaults.set(onboardingConcluido, forKey: "onboardingConcluido") } }
 
-    // MARK: Plano
 
     /// Capítulo de João que o usuário lê hoje (1…21).
     var capituloAtual: Int { didSet { defaults.set(capituloAtual, forKey: "capituloAtual") } }
@@ -65,17 +64,17 @@ final class Ajustes {
         versaoBiblia = d.string(forKey: "versaoBiblia") ?? "almeida"
     }
 
-    /// "7:00"
+    // "7:00"
     var horarioTexto: String {
         String(format: "%d:%02d", hora, minuto)
     }
 
-    /// "07:00" (card de horário dos Ajustes).
+    // "07:00" (card de horário dos Ajustes).
     var horarioComZero: String {
         String(format: "%02d:%02d", hora, minuto)
     }
 
-    /// "todo dia", "dias úteis", "3 dias por semana"
+    // "todo dia", "dias úteis", "3 dias por semana"
     var diasTexto: String {
         switch dias {
         case Set(1...7): "todo dia"

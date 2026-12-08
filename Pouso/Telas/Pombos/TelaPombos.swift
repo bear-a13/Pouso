@@ -64,9 +64,13 @@ struct TelaPombos: View {
 
     private var linhaDoTeo: some View {
         HStack(alignment: .top, spacing: 14) {
-            Teo(pose: .rostoCurioso, tamanho: 52)
-                .frame(width: 56, height: 56)
-                .background(.hopeClaro, in: .circle)
+            ZStack(alignment: .bottom) {
+            Teo(pose: .rostoCurioso, tamanho: 48)
+                .offset(y: 3)
+        }
+        .frame(width: 48, height: 48)
+        .background(.hopeClaro)
+        .clipShape(Circle())
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
                     Text("Teo")
@@ -114,7 +118,6 @@ struct TelaPombos: View {
     }
 }
 
-/// Selo "✨ IA no seu iPhone": aviso de IA sempre perto do que o Teo fala.
 struct SeloIA: View {
     var body: some View {
         Label("IA no seu iPhone", systemImage: "sparkles")
