@@ -181,7 +181,7 @@ struct TelaHoje: View {
                            capitulo: dia.capitulo,
                            ate: dia.capitulos.count > 1 ? dia.capitulos.last : nil,
                            titulo: dia.guia?.tituloCurto ?? "",
-                           versiculo: dia.guia.map { "“\($0.destaque.texto)”" } ?? "",
+                           versiculo: dia.guia.map { "“\($0.destaque.texto(Biblia.versaoAtual))”" } ?? "",
                            minutos: dia.minutosDeLeitura,
                            aoLer: { navegacao.destino = "leitura" },
                            aoLerNaBiblia: { navegacao.destino = "bibliaFisica" })

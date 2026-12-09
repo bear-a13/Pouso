@@ -64,7 +64,7 @@ final class Ajustes {
         fundoLeitura = d.string(forKey: "fundoLeitura").flatMap(FundoLeitura.init) ?? .sistema
         mostrarNumeros = d.object(forKey: "mostrarNumeros") as? Bool ?? true
         teoNaLeitura = d.object(forKey: "teoNaLeitura") as? Bool ?? true
-        versaoBiblia = d.string(forKey: "versaoBiblia") ?? "almeida"
+        versaoBiblia = d.string(forKey: "versaoBiblia") ?? "livre"
     }
 
     // "7:00"

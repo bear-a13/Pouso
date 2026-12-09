@@ -7,8 +7,8 @@ struct Livro: Decodable, Identifiable {
     let abreviacao: String  // "Jo"
     let testamento: String  // "antigo" ou "novo"
     let capitulos: [[String]]
-    /// Título, versículo em destaque e fala do Teo de cada capítulo. Por enquanto só João tem.
-    let guia: [Guia]?
+    // Os guias por capítulo (título, destaque, falas do Teo) ficam em
+    // Recursos/Conteudo/guias.json, separados do texto das versões.
 
     var id: String { codigo }
 }
@@ -32,7 +32,16 @@ struct Guia: Decodable {
 
     struct Destaque: Decodable {
         let versiculo: Int
-        let texto: String
+        let almeida: String   // trecho na Almeida (ortografia atualizada)
+        let livre: String     // trecho na Bíblia Livre
+
+        /// O trecho na versão que a pessoa está lendo.
+        func texto(_ versao: Biblia.Versao) -> String {
+            switch versao {
+            case .almeida: almeida
+            case .livre: livre
+            }
+        }
     }
 }
 
@@ -64,6 +73,17 @@ enum Biblia {
     private static let almeida = carregar(.almeida)
     private static let livre = carregar(.livre)
 
+    /// Guias por capítulo (código do livro -> capítulos), do arquivo editorial próprio.
+    private static let guias: [String: [Guia]] = carregarGuias()
+
+    private static func carregarGuias() -> [String: [Guia]] {
+        guard let url = Bundle.main.url(forResource: "guias", withExtension: "json"),
+              let dados = try? Data(contentsOf: url),
+              let arquivo = try? JSONDecoder().decode(ArquivoGuias.self, from: dados)
+        else { return [:] }
+        return Dictionary(uniqueKeysWithValues: arquivo.livros.map { ($0.codigo, $0.capitulos) })
+    }
+
     private static func carregar(_ versao: Versao) -> [Livro] {
         guard let url = Bundle.main.url(forResource: versao.arquivo, withExtension: "json"),
               let dados = try? Data(contentsOf: url),
@@ -83,7 +103,7 @@ enum Biblia {
 
    
     static func guia(_ codigo: String, _ capitulo: Int) -> Guia? {
-        almeida.first { $0.codigo == codigo }?.guia?.first { $0.capitulo == capitulo }
+        guias[codigo]?.first { $0.capitulo == capitulo }
     }
 
     static func referencia(_ codigo: String, _ capitulo: Int, versiculos: some Collection<Int>) -> String {
@@ -326,6 +346,15 @@ enum Biblia {
 
     private struct Arquivo: Decodable {
         let livros: [Livro]
+    }
+
+    private struct ArquivoGuias: Decodable {
+        struct LivroGuias: Decodable {
+            let codigo: String
+            let capitulos: [Guia]
+        }
+
+        let livros: [LivroGuias]
     }
 }
 

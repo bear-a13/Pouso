@@ -7,4 +7,6 @@ http://creativecommons.org/licenses/by/3.0/br/
 Reprodução permitida desde que devidamente mencionados fonte e autores.
 
 Fonte do arquivo: https://ebible.org/Scriptures/porbr2018_vpl.zip
-O texto não foi alterado: só convertido do XML do eBible.org pro JSON do app (biblialivre.json).
+Alterações feitas pelo Pouso: o texto foi convertido pro JSON do app (biblialivre.json), com correção do
+espaçamento da pontuação, retirada de marcas de conversão, notas embutidas e epílogos editoriais, e ajuste da
+divisão de versículos em Marcos 5, Atos 28 e 2 Coríntios 13. A tradução não foi alterada.

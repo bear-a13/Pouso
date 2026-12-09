@@ -10,7 +10,7 @@ struct VersaoBiblia: View {
                            subtitulo: "Almeida ou Bíblia Livre. As outras chegam quando a licença sair.")
 
             VStack(spacing: 0) {
-                versao(.almeida, detalhe: "português · domínio público")
+                versao(.almeida, detalhe: "português · domínio público · ortografia atualizada")
                 divisoria
                 versao(.livre, detalhe: "português atual · uso livre com crédito")
                 divisoria
