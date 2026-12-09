@@ -26,7 +26,7 @@ struct Abas: View {
         }
         .onChange(of: navegacao.destino, initial: true) {
             if navegacao.destino == "diario" { aba = .diario }
-            if navegacao.destino == "leitura" { aba = .hoje }
+            if navegacao.destino == "leitura" || navegacao.destino == "tempo" { aba = .hoje }
             if navegacao.destino?.hasPrefix("versiculo:") == true { aba = .biblia }
             // Widget: só troca de aba.
             if navegacao.destino == "abaDiario" { aba = .diario; navegacao.destino = nil }

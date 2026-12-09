@@ -171,7 +171,7 @@ struct TelaAjustes: View {
     }
 
     private func reagendar() {
-        try? Horario.agendar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
+        try? Horario.trocar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
         Notificacoes.reagendar()
     }
 
