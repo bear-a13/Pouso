@@ -38,6 +38,7 @@ struct TelaProximoPlano: View {
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 8)
+        .rolaSeNaoCouber()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.fundo)
         .navigationBarBackButtonHidden()

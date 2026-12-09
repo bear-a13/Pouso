@@ -84,9 +84,9 @@ struct CardLeitura: View {
 
     @ViewBuilder private var selo: some View {
         switch estado {
-        case .hoje: Selo("Leitura de hoje", fundo: .sobreCor, cor: .hojeTexto)
-        case .feita: Selo("Leitura feita", icone: "checkmark", fundo: .sobreCor, cor: .acaoTexto)
-        case .umTempo(let texto): Selo(texto, fundo: .sobreCor, cor: .hojeTexto)
+        case .hoje: Selo("Leitura de hoje", fundo: .sobreCor, cor: .hojeTextoPequeno)
+        case .feita: Selo("Leitura feita", icone: "checkmark", fundo: .sobreCor, cor: .acaoTextoPequeno)
+        case .umTempo(let texto): Selo(texto, fundo: .sobreCor, cor: .hojeTextoPequeno)
         }
     }
 
@@ -116,7 +116,7 @@ struct CardLeitura: View {
             Spacer(minLength: 0)
             Text(amanha.hora)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.hojeTexto)
+                .foregroundStyle(.hojeTextoPequeno)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
                 .background(.sobreCor, in: .capsule)

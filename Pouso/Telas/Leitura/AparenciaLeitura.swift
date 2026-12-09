@@ -43,8 +43,9 @@ struct AparenciaLeitura: View {
         .foregroundStyle(.texto)
         .padding(.horizontal, 20)
         .padding(.top, 20)
+        .rolaSeNaoCouber()
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(567), .large])
+        .detentes([.height(567), .large])
         .presentationBackground(.card)
     }
 

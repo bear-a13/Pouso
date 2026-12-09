@@ -33,9 +33,7 @@ struct TeoIndisponivel: View {
     private var aviso: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
-                Teo(pose: .rostoPensativo, tamanho: 50)
-                    .frame(width: 52, height: 52)
-                    .background(.fundo, in: .circle)
+                MiniaturaTeo(pose: .rostoPensativo, tamanho: 52, fundo: .fundo)
                 Text("ops…")
                     .font(.teoManuscrito(30))
                     .foregroundStyle(.iaCardTexto)

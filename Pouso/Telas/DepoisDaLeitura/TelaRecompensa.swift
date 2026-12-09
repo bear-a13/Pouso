@@ -42,7 +42,7 @@ struct TelaRecompensa: View {
             }
             .multilineTextAlignment(.center)
 
-            HStack(spacing: 14) {
+            LinhaAdaptavel(espaco: 14) {
                 CardConquista(rotulo: "Sequência", icone: "bolt.fill", numero: "\(sequencia)",
                               unidade: sequencia == 1 ? "dia" : "dias", cor: .atos, miolo: .atosClaro, tinta: .atos7)
                 CardConquista(rotulo: "Capítulos", icone: "book.fill", numero: "\(Plano.lidos.count)",
@@ -69,6 +69,7 @@ struct TelaRecompensa: View {
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
+        .rolaSeNaoCouber()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.fundo)
         .navigationBarBackButtonHidden()

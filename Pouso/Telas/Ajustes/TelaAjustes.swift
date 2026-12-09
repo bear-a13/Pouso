@@ -38,7 +38,7 @@ struct TelaAjustes: View {
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbarVisibility(.hidden, for: .tabBar)
         .sheet(isPresented: $editarHorario, onDismiss: reagendar) { FolhaHorario() }
-        .sheet(isPresented: $sobreOTeo) { FolhaSobreOTeo() }
+        .sheet(isPresented: $sobreOTeo, onDismiss: atualizarAjustesDaTela) { FolhaSobreOTeo() }
         .familyActivityPicker(isPresented: $escolherApps, selection: $selecao)
         .onChange(of: selecao) {
             Pausa.selecao = selecao
@@ -122,6 +122,8 @@ struct TelaAjustes: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             controle()
         }
+        // Respiro em cima e embaixo pra o texto grande (2 linhas) não encostar na divisória.
+        .padding(.vertical, 8)
         .frame(minHeight: 60)
     }
 
@@ -138,13 +140,7 @@ struct TelaAjustes: View {
     private var sobre: some View {
         Button { sobreOTeo = true } label: {
             HStack(spacing: 12) {
-                ZStack(alignment: .bottom) {
-                    Teo(pose: .rostoCurioso, tamanho: 48)
-                        .offset(y: 3)
-                }
-                .frame(width: 48, height: 48)
-                .background(.fundo)
-                .clipShape(Circle())
+                MiniaturaTeo(pose: .rostoCurioso, tamanho: 48, fundo: .fundo)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("sobre o Teo")
                         .font(.teoManuscrito(22))
@@ -178,6 +174,12 @@ struct TelaAjustes: View {
         try? Horario.agendar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
         Notificacoes.reagendar()
     }
+
+    /// A tela de teste de desenvolvimento pode mudar os apps e o "um tempo".
+    private func atualizarAjustesDaTela() {
+        selecao = Pausa.selecao
+        permitirUmTempo = Pausa.permitirUmTempo
+    }
 }
 
 /// O editor do O3 numa folha.
@@ -210,12 +212,16 @@ private struct FolhaHorario: View {
 /// "Sobre o Teo": explicação curta do que ele é e do que não é.
 private struct FolhaSobreOTeo: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var mostrarTeste = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Teo(pose: .rostoNeutro, tamanho: 64)
+                    MiniaturaTeo(pose: .rostoNeutro, tamanho: 64, fundo: .iaSuperficie)
+                        #if DEBUG
+                        .simultaneousGesture(LongPressGesture(minimumDuration: 10).onEnded { _ in mostrarTeste = true })
+                        #endif
                     Text("O Teo é uma IA que roda no seu iPhone, com o Apple Intelligence. O que você pergunta não sai do aparelho, e a conversa não fica guardada.")
                     Text("Ele te ajuda a entender a leitura e mostra a referência quando usa um versículo.")
                     Text("Ele pode errar. Não fala por Deus nem substitui sua igreja: pra dúvida maior, conversa com a sua liderança.")
@@ -236,6 +242,7 @@ private struct FolhaSobreOTeo: View {
             }
         }
         .presentationDetents([.medium])
+        .sheet(isPresented: $mostrarTeste) { ContentView() }
     }
 }
 

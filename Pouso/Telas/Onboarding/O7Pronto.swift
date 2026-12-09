@@ -31,7 +31,7 @@ struct O7Pronto: View {
                     .foregroundStyle(.texto2)
             }
 
-            HStack(spacing: 14) {
+            LinhaAdaptavel(espaco: 14) {
                 CardConquista(rotulo: "Horário", icone: "calendar", numero: ajustes.horarioTexto,
                               unidade: ajustes.diasTexto, cor: .atos, miolo: .atosClaro, tinta: .atos7)
                 CardConquista(rotulo: "Em pausa", icone: "lock.fill", numero: "\(totalDeApps)",

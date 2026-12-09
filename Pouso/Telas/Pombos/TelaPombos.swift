@@ -15,16 +15,27 @@ struct TelaPombos: View {
     private var guia: Guia? { Biblia.guia(livro, capitulo) }
     private var leitura: String { "\(Biblia.livro(livro)?.nome ?? "") \(capitulo)" }
 
+    private var tituloPombos: some View {
+        Text("Pombos")
+            .font(.tituloGrande)
+            .foregroundStyle(.texto)
+    }
+
     var body: some View {
         NavigationStack(path: $caminho) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    HStack {
-                        Text("Pombos")
-                            .font(.tituloGrande)
-                            .foregroundStyle(.texto)
-                        Spacer()
-                        SeloIA()
+                    // Com texto grande, o selo desce pra baixo do título em vez de quebrar "Pombos".
+                    ViewThatFits(in: .horizontal) {
+                        HStack {
+                            tituloPombos
+                            Spacer()
+                            SeloIA()
+                        }
+                        VStack(alignment: .leading, spacing: 10) {
+                            tituloPombos
+                            SeloIA()
+                        }
                     }
 
                     VStack(spacing: 16) {
@@ -64,13 +75,7 @@ struct TelaPombos: View {
 
     private var linhaDoTeo: some View {
         HStack(alignment: .top, spacing: 14) {
-            ZStack(alignment: .bottom) {
-            Teo(pose: .rostoCurioso, tamanho: 48)
-                .offset(y: 3)
-        }
-        .frame(width: 48, height: 48)
-        .background(.hopeClaro)
-        .clipShape(Circle())
+            MiniaturaTeo(pose: .rostoCurioso, tamanho: 48, fundo: .hopeClaro)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
                     Text("Teo")
@@ -123,7 +128,7 @@ struct SeloIA: View {
         Label("IA no seu iPhone", systemImage: "sparkles")
             .labelStyle(SeloLabel())
             .font(.caption.weight(.semibold))
-            .foregroundStyle(.iaTexto)
+            .foregroundStyle(.iaTextoPequeno)
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .background(Color.hope.opacity(0.18), in: .capsule)

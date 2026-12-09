@@ -58,25 +58,34 @@ struct TelaBiblia: View {
 
     /// "Bíblia" + pill "Almeida ⌄".
     private var cabecalho: some View {
-        HStack(spacing: 12) {
-            Text("Bíblia")
-                .font(.tituloGrande)
-                .foregroundStyle(.texto)
-            Button { mostrarVersao = true } label: {
-                HStack(spacing: 6) {
-                    Text(Biblia.versao)
-                        .font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.down")
-                        .font(.caption.weight(.bold))
-                }
-                .foregroundStyle(.texto)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(.card, in: .capsule)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Versão: \(Biblia.versao)")
+        // Com texto grande, a pill desce pra baixo do título.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { tituloBiblia; versao }
+            VStack(alignment: .leading, spacing: 10) { tituloBiblia; versao }
         }
+    }
+
+    private var tituloBiblia: some View {
+        Text("Bíblia")
+            .font(.tituloGrande)
+            .foregroundStyle(.texto)
+    }
+
+    private var versao: some View {
+        Button { mostrarVersao = true } label: {
+            HStack(spacing: 6) {
+                Text(Biblia.versao)
+                    .font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.down")
+                    .font(.caption.weight(.bold))
+            }
+            .foregroundStyle(.texto)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(.card, in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Versão: \(Biblia.versao)")
     }
 
     /// "Pesquisar na Bíblia" + botão de salvos.
@@ -167,7 +176,7 @@ private struct CardLivro: View {
             if planoAtual {
                 Text("plano atual")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.acaoTexto)
+                    .foregroundStyle(.acaoTextoPequeno)
             }
         }
         .padding(.horizontal, 18)

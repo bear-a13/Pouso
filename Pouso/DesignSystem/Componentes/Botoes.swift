@@ -37,6 +37,9 @@ private struct BotaoCapsula: View {
         configuration.label
             .font(.botao)
             .foregroundStyle(texto)
+            // Respiro pro texto grande em 2 linhas; no tamanho normal a altura continua a do Figma.
+            .padding(.vertical, 10)
+            .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: altura)
             .background(fundo, in: raio.map { AnyShape(.rect(cornerRadius: $0)) } ?? AnyShape(.capsule))
             .opacity(habilitado ? (configuration.isPressed ? 0.8 : 1) : 0.4)

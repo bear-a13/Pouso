@@ -83,7 +83,7 @@ struct TelaDiario: View {
 
     private var numeros: some View {
         let sequencia = Registros.sequencia(de: registros)
-        return HStack(spacing: 10) {
+        return LinhaAdaptavel(espaco: 10) {
             CardNumero(valor: "\(sequencia)", legenda: sequencia == 1 ? "dia seguido" : "dias seguidos", cor: .hojeTexto)
             CardNumero(valor: "\(Plano.lidos.count)", legenda: Plano.lidos.count == 1 ? "capítulo lido" : "capítulos lidos",
                        cor: .iaTexto)

@@ -68,7 +68,7 @@ struct O5Apps: View {
         conteudo()
             .labelStyle(.titleAndIcon)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.acaoTexto)
+            .foregroundStyle(.acaoTextoPequeno)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(.sobreCor, in: .capsule)

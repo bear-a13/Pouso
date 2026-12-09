@@ -12,9 +12,9 @@ struct TelaHoje: View {
     @State private var ajustes = Ajustes.shared
     @State private var navegacao = Navegacao.shared
     @State private var atualizacao = 0
-    @State private var mostrarTeste = false
     @State private var abrirAjustes = false
     @State private var conversarComTeo = false
+    @Environment(\.dynamicTypeSize) private var tamanhoDoTexto
 
     private enum Estado {
         case normal, feita, umTempo(fim: Date), recomeco
@@ -30,8 +30,6 @@ struct TelaHoje: View {
         .fullScreenCover(isPresented: abrir("tempo"), onDismiss: atualizar) { TelaUmTempo() }
         .fullScreenCover(isPresented: abrir("leitura"), onDismiss: atualizar) { TelaLeitura() }
         .fullScreenCover(isPresented: abrir("bibliaFisica"), onDismiss: atualizar) { TelaBibliaFisica() }
-        // Ferramentas de teste do bloqueio: toque longo no avatar, só em build de desenvolvimento.
-        .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
         .navigationDestination(isPresented: $abrirAjustes) { TelaAjustes() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
         // O widget (E7) acompanha a Hoje.
@@ -96,51 +94,77 @@ struct TelaHoje: View {
 
     // MARK: - Partes
 
+    /// No texto grande de acessibilidade, a saudação desce pra baixo do avatar e da sequência e não corta.
+    @ViewBuilder
     private func cabecalho(_ dia: Dia, estado: Estado) -> some View {
-        HStack(spacing: 12) {
-            Button {
-                // Soltar depois do toque longo também dispara o toque: aí só a tela de teste abre.
-                if !mostrarTeste { abrirAjustes = true }
-            } label: {
-                Text(ajustes.nome.prefix(1).uppercased())
-                    .font(.botaoBricolage)
-                    .foregroundStyle(.base)
-                    .frame(width: 44, height: 44)
-                    .background(.avatar, in: .circle)
-            }
-            .accessibilityLabel("Ajustes")
-            #if DEBUG
-            .simultaneousGesture(LongPressGesture().onEnded { _ in mostrarTeste = true })
-            #endif
-
-            VStack(alignment: .leading, spacing: 0) {
-                Text(dia.dataTexto)
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(.texto2)
-                Text("Oi, \(ajustes.nome)")
-                    .font(.saudacao)
-                    .foregroundStyle(.texto)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            Spacer(minLength: 0)
-
-            Button(action: aoVerDiario) {
-                HStack(spacing: 6) {
-                    if case .recomeco = estado {
-                        Text("recomeço")
-                    } else {
-                        Image(systemName: "bolt.fill").foregroundStyle(.hojeTraco)
-                        Text(dia.sequencia == 1 ? "1 dia" : "\(dia.sequencia) dias")
-                    }
+        if tamanhoDoTexto.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 12) {
+                    avatar
+                    Spacer(minLength: 0)
+                    sequencia(dia, estado: estado)
                 }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.texto)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(.card, in: .capsule)
+                saudacao(dia, quebra: true)
+            }
+        } else {
+            HStack(spacing: 12) {
+                avatar
+                saudacao(dia, quebra: false)
+                Spacer(minLength: 0)
+                sequencia(dia, estado: estado)
             }
         }
+    }
+
+    private var avatar: some View {
+        Button {
+            abrirAjustes = true
+        } label: {
+            Text(ajustes.nome.prefix(1).uppercased())
+                .font(.botaoBricolage)
+                .foregroundStyle(.base)
+                .frame(width: 44, height: 44)
+                .background(.avatar, in: .circle)
+        }
+        .accessibilityLabel("Ajustes")
+    }
+
+    private func saudacao(_ dia: Dia, quebra: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(dia.dataTexto)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.texto2)
+            Text("Oi, \(ajustes.nome)")
+                .font(.saudacao)
+                .foregroundStyle(.texto)
+                .lineLimit(quebra ? nil : 1)
+                .minimumScaleFactor(quebra ? 1 : 0.8)
+        }
+    }
+
+    private func sequencia(_ dia: Dia, estado: Estado) -> some View {
+        Button(action: aoVerDiario) {
+            HStack(spacing: 6) {
+                if case .recomeco = estado {
+                    Text("recomeço")
+                } else {
+                    Image(systemName: "bolt.fill").foregroundStyle(.hojeTraco)
+                    Text(dia.sequencia == 1 ? "1 dia" : "\(dia.sequencia) dias")
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.texto)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(.card, in: .capsule)
+        }
+        .accessibilityLabel(sequenciaFalada(dia, estado: estado))
+        .accessibilityHint("Abre o diário")
+    }
+
+    private func sequenciaFalada(_ dia: Dia, estado: Estado) -> String {
+        if case .recomeco = estado { return "Recomeço" }
+        return dia.sequencia == 1 ? "Sequência de 1 dia" : "Sequência de \(dia.sequencia) dias"
     }
 
     private func card(_ dia: Dia, estado: Estado) -> some View {
@@ -181,7 +205,7 @@ struct TelaHoje: View {
     }
 
     private func metricas(_ dia: Dia, estado: Estado) -> some View {
-        HStack(spacing: 12) {
+        LinhaAdaptavel(espaco: 12) {
             apps(dia, estado: estado)
             CardMetrica(icone: "book.fill", rotulo: "Plano · \(dia.nomeLivro)",
                         valor: "\(dia.lidos) de \(Plano.totalCapitulos)",

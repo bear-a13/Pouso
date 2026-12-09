@@ -55,8 +55,9 @@ struct FolhaVersiculos: View {
         .foregroundStyle(.texto)
         .padding(.horizontal, 20)
         .padding(.top, 20)
+        .rolaSeNaoCouber()
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(250)])
+        .detentes([.height(250)], noTextoGrande: [.medium, .large])
         .presentationBackgroundInteraction(.enabled)
         .presentationBackground(.card)
         .sheet(isPresented: $compartilhando) {

@@ -183,9 +183,7 @@ private struct BalaoTeo: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            Teo(pose: .rostoCurioso, tamanho: 34)
-                .frame(width: 36, height: 36)
-                .background(.card, in: .circle)
+            MiniaturaTeo(pose: .rostoCurioso, tamanho: 36, fundo: .card)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(mensagem.referencia.map { "IA · \($0)" } ?? "IA")
