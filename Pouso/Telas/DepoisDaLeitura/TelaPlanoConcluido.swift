@@ -21,6 +21,7 @@ struct TelaPlanoConcluido: View {
         VStack(spacing: 0) {
             Celebracao {
                 Teo(pose: .celebrando, tamanho: 250)
+                    .movimento(.pulando, largura: 250)
             }
             .frame(width: 340, height: 328)
             .padding(.top, 8)

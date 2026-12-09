@@ -78,10 +78,10 @@ struct TelaPombos: View {
                         .foregroundStyle(.texto)
                     Text("seu pombo")
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(.hope)
+                        .foregroundStyle(.iaCardTexto)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
-                        .background(.iaSuperficie, in: .capsule)
+                        .background(.iaCard, in: .capsule)
                 }
                 if let fala = guia?.teo {
                     Text(fala)

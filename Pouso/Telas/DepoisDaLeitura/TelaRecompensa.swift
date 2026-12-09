@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 // Tela 8: Recompensa. Os apps já voltaram ao terminar a leitura; aqui só comemora.
-// O Teo pulando e o confete animado ficam pro polimento (por enquanto parados).
+// O Teo pula em loop (Teo / Pulando do Figma).
 struct TelaRecompensa: View {
     let registro: RegistroDoDia
     var aoVoltar: () -> Void = {}
@@ -25,6 +25,7 @@ struct TelaRecompensa: View {
         VStack(spacing: 0) {
             Celebracao {
                 Teo(pose: .celebrando, tamanho: 250)
+                    .movimento(.pulando, largura: 250)
             }
             .frame(width: 340, height: 328)
             .padding(.top, 8)

@@ -24,7 +24,7 @@ struct TelaUmTempo: View {
 
             ScrollView {
                 VStack(spacing: 0) {
-                    Teo(pose: .tranquilo, tamanho: 170)
+                    Teo(pose: .tranquilo, tamanho: 177)  // Figma: 170 × 177
                         .padding(.top, 26)
 
                     Text("Precisa de um tempo?")

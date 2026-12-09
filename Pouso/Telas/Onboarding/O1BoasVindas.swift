@@ -10,6 +10,7 @@ struct O1BoasVindas: View {
         TelaOnboarding(espaco: 24) {
             // Herói: o Teo flutuando, com o "oi!" escrito à mão no alto, à direita.
             Teo(pose: .oi, tamanho: 290)
+                .movimento(.flutuando, largura: 290)
                 .offset(y: flutuando ? -8 : 8)
                 .frame(maxWidth: .infinity, minHeight: 420, alignment: .bottom)
                 .overlay(alignment: .topTrailing) {

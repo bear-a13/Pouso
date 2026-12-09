@@ -163,9 +163,9 @@ private struct LinhaDoDiario: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "book.fill")
-                .foregroundStyle(registro.modo == .bibliaFisica ? Color.base : .iaTexto)
+                .foregroundStyle(registro.modo == .bibliaFisica ? Color.base : .iaCardTexto)
                 .frame(width: 40, height: 40)
-                .background(registro.modo == .bibliaFisica ? Color.hope : .iaSuperficie, in: .rect(cornerRadius: 12))
+                .background(registro.modo == .bibliaFisica ? Color.hope : .iaCard, in: .rect(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 2) {
                 Text(registro.leitura)
                     .font(.callout.weight(.semibold))

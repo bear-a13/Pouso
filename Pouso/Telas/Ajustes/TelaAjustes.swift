@@ -130,17 +130,9 @@ struct TelaAjustes: View {
     }
 
     private func botaoPasso(_ simbolo: String, rotulo: String, ativo: Bool, acao: @escaping () -> Void) -> some View {
-        Button(action: acao) {
-            Image(systemName: simbolo)
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.texto)
-                .frame(width: 32, height: 32)
-                .background(.fundo, in: .circle)
-        }
-        .buttonStyle(.plain)
-        .disabled(!ativo)
-        .opacity(ativo ? 1 : 0.4)
-        .accessibilityLabel(rotulo)
+        BotaoRedondo(simbolo: simbolo, rotulo: rotulo, acao: acao)
+            .disabled(!ativo)
+            .opacity(ativo ? 1 : 0.4)
     }
 
     private var sobre: some View {
@@ -156,7 +148,7 @@ struct TelaAjustes: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("sobre o Teo")
                         .font(.teoManuscrito(22))
-                        .foregroundStyle(.iaTexto)
+                        .foregroundStyle(.iaCardTexto)
                     Text("IA no seu iPhone. Cita a referência e não substitui sua liderança.")
                         .font(.subheadline.weight(.medium))
                         .lineSpacing(2)
@@ -168,7 +160,7 @@ struct TelaAjustes: View {
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 16)
-            .background(.iaSuperficie, in: .rect(cornerRadius: 26))
+            .background(.iaCard, in: .rect(cornerRadius: 26))
         }
         .buttonStyle(.plain)
     }

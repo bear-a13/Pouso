@@ -139,12 +139,7 @@ struct CabecalhoSheet: View {
                 }
             }
             Spacer(minLength: 0)
-            Button("Fechar", systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly)
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.texto)
-                .frame(width: 32, height: 32)
-                .background(.fundo, in: .circle)
+            BotaoRedondo(simbolo: "xmark", rotulo: "Fechar") { dismiss() }
         }
     }
 }

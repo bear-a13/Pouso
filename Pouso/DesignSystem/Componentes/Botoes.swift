@@ -53,6 +53,28 @@ extension ButtonStyle where Self == BotaoSecundario {
     static func secundario(altura: CGFloat, raio: CGFloat) -> BotaoSecundario { .init(altura: altura, raio: raio) }
 }
 
+/// Botão redondo de 32 (fechar, + e −). O toque vale 44 × 44, o mínimo do iOS; o visual e o layout continuam em 32.
+struct BotaoRedondo: View {
+    let simbolo: String
+    let rotulo: String
+    let acao: () -> Void
+
+    var body: some View {
+        Button(action: acao) {
+            Image(systemName: simbolo)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.texto)
+                .frame(width: 32, height: 32)
+                .background(.fundo, in: .circle)
+                .padding(6)
+                .contentShape(.rect)
+                .padding(-6)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(rotulo)
+    }
+}
+
 #Preview {
     VStack(spacing: 12) {
         Button("Bora começar") {}.buttonStyle(.principal)

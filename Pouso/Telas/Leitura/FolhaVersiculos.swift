@@ -24,12 +24,7 @@ struct FolhaVersiculos: View {
                         .foregroundStyle(.texto2)
                 }
                 Spacer(minLength: 0)
-                Button("Fechar", systemImage: "xmark", action: aoFechar)
-                    .labelStyle(.iconOnly)
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.texto)
-                    .frame(width: 32, height: 32)
-                    .background(.fundo, in: .circle)
+                BotaoRedondo(simbolo: "xmark", rotulo: "Fechar", acao: aoFechar)
             }
 
             HStack(spacing: 0) {

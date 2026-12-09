@@ -38,7 +38,7 @@ struct TeoIndisponivel: View {
                     .background(.fundo, in: .circle)
                 Text("ops…")
                     .font(.teoManuscrito(30))
-                    .foregroundStyle(.iaTexto)
+                    .foregroundStyle(.iaCardTexto)
             }
             Text("Eu preciso do Apple Intelligence pra conversar")
                 .font(.custom(Fonte.bricolageExtraBold, size: 22, relativeTo: .title2))
@@ -50,7 +50,7 @@ struct TeoIndisponivel: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.iaSuperficie, in: .rect(cornerRadius: 28))
+        .background(.iaCard, in: .rect(cornerRadius: 28))
     }
 
     private func contextoPronto(_ contexto: Guia.Contexto) -> some View {

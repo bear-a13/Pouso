@@ -190,10 +190,10 @@ private struct BalaoTeo: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(mensagem.referencia.map { "IA · \($0)" } ?? "IA")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.iaTexto)
+                    .foregroundStyle(.iaCardTexto)
                 if mensagem.texto.isEmpty {
                     ProgressView()
-                        .tint(.iaTexto)
+                        .tint(.iaCardTexto)
                         .accessibilityLabel("Teo está pensando")
                 } else {
                     Text(mensagem.texto)
@@ -206,7 +206,7 @@ private struct BalaoTeo: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
             .frame(maxWidth: 310, alignment: .leading)
-            .background(.iaSuperficie, in: UnevenRoundedRectangle(topLeadingRadius: 22, bottomLeadingRadius: 6,
+            .background(.iaCard, in: UnevenRoundedRectangle(topLeadingRadius: 22, bottomLeadingRadius: 6,
                                                                   bottomTrailingRadius: 22, topTrailingRadius: 22))
             Spacer(minLength: 0)
         }
