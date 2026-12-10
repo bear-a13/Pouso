@@ -2,7 +2,7 @@ import SwiftUI
 
 // Tela 3 · Bíblia — livros. Aba Bíblia: os 66 livros da Almeida, separados em Antigo e Novo Testamento.
 // "Almeida ⌄" abre a versão (5c). A busca procura na Bíblia inteira; tocar num resultado abre a leitura.
-// O marcador (salvos) ainda não tem função no MVP.
+// O marcador abre os versículos salvos (marcados com cor na leitura).
 struct TelaBiblia: View {
     enum Testamento: String { case antigo, novo }
 
@@ -38,6 +38,9 @@ struct TelaBiblia: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { codigo in
                 TelaCapitulos(codigo: codigo) { abrir = $0 }
+            }
+            .navigationDestination(for: TelaSalvos.Destino.self) { _ in
+                TelaSalvos { abrir = $0 }
             }
             .sheet(isPresented: $mostrarVersao) { VersaoBiblia() }
             .fullScreenCover(item: $abrir) { abertura in
@@ -109,13 +112,15 @@ struct TelaBiblia: View {
             .frame(height: 52)
             .background(.card, in: .rect(cornerRadius: 16))
 
-            // Salvos: ainda sem função no MVP.
-            Image(systemName: "bookmark")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.texto)
-                .frame(width: 52, height: 52)
-                .background(.card, in: .rect(cornerRadius: 16))
-                .accessibilityLabel("Salvos")
+            NavigationLink(value: TelaSalvos.Destino()) {
+                Image(systemName: "bookmark")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.texto)
+                    .frame(width: 52, height: 52)
+                    .background(.card, in: .rect(cornerRadius: 16))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Salvos")
         }
     }
 

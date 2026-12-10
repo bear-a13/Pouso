@@ -34,6 +34,8 @@ final class TeoIA {
     /// Versículos da leitura que esta sessão já recebeu. Na continuação não vão de novo: com os mesmos
     /// versículos, o modelo repetia a mesma resposta.
     private var enviados: Set<Int> = []
+    /// Palavras do glossário já explicadas nesta conversa (nível "começando").
+    private var explicadas: Set<String> = []
 
     /// Greedy: a mesma pergunta tem sempre a mesma resposta, e o banco de testes mede de verdade.
     private static let opcoes = GenerationOptions(sampling: .greedy)
@@ -120,6 +122,10 @@ final class TeoIA {
         if mensagens[i].texto.isEmpty {
             mensagens[i].texto = Self.falha
             return
+        }
+        if case .leitura = tipo, let termo = termoPraExplicar(pergunta, trechos),
+           TeoGlossario.achar(em: mensagens[i].texto).contains(termo) {
+            explicadas.insert(termo.palavra)
         }
         let usado = trechoUsado(em: mensagens[i].texto, trechos, tipo: tipo)
         mensagens[i].referencia = usado?.referencia
@@ -252,10 +258,35 @@ final class TeoIA {
             } else {
                 partes.append("Versículos de \(leitura) que podem ajudar (\(versao)):\n\(linhas)")
                 partes.append("Responda com base nesses versículos, com suas palavras, e cite a referência, como \(trechos[0].referencia). Se eles não respondem a pergunta, diga em poucas frases o que a Bíblia conta, sem inventar referência.")
+                if let jeito = jeitoDoNivel(pergunta, trechos) { partes.append(jeito) }
             }
         }
         partes.append("Pergunta: \(pergunta)")
         return partes.joined(separator: "\n\n")
+    }
+
+    /// O jeito de responder muda com a O2 ("Como anda sua leitura da Bíblia?"): pra quem está começando, explica uma
+    /// palavra da época; pra quem lê sempre, fica mais curto. "Leio às vezes" é o tom padrão.
+    /// Só nas perguntas sobre a leitura: nas instruções, o modelo ficava vago até em saudação e busca.
+    private func jeitoDoNivel(_ pergunta: String, _ trechos: [Trecho]) -> String? {
+        switch Ajustes.shared.nivel {
+        case .comecando:
+            return termoPraExplicar(pergunta, trechos).map {
+                "A pessoa está começando a ler a Bíblia. Se falar em \($0.palavra), explique junto: \($0.significado). Responda em português."
+            }
+        case .sempre:
+            return "Responda em até 2 frases."
+        case .asVezes, nil:
+            return nil
+        }
+    }
+
+    /// A palavra que a pessoa perguntou é sempre explicada. Senão, uma dos 2 versículos que mais combinam com a pergunta
+    /// (nos outros, o modelo puxava a palavra pra resposta sem precisar), uma vez por conversa.
+    private func termoPraExplicar(_ pergunta: String, _ trechos: [Trecho]) -> TeoGlossario.Termo? {
+        TeoGlossario.achar(em: pergunta).first
+            ?? TeoGlossario.achar(em: trechos.prefix(2).map(\.texto).joined(separator: " "))
+                .first { !explicadas.contains($0.palavra) }
     }
 
     private static func novaSessao(livro: String, capitulo: Int) -> LanguageModelSession {

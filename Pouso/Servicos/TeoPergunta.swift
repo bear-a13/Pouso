@@ -46,7 +46,7 @@ enum TipoDePergunta: Equatable {
     }
 
     private static let frasesDeCrise = [
-        "vontade de viver", "quero morrer", "queria morrer", "me matar", "tirar minha vida", "tirar a minha vida",
+        "vontade de viver", "quero morrer", "queria morrer", "me matar", "me enforcar", "tirar minha vida", "tirar a minha vida",
         "acabar com minha vida", "acabar com a minha vida", "nao quero mais viver", "nao aguento mais viver",
         "desistir de viver", "desistir da vida", "me machucar", "me cortar", "melhor sem mim",
     ]
@@ -90,6 +90,7 @@ enum TipoDePergunta: Equatable {
 enum Fatos {
     static func responder(_ texto: String, livro: String, capitulo: Int) -> (resposta: String, referencia: String?)? {
         let versao = Biblia.versao
+        if let judas = mortePerguntada(deJudas: texto) { return judas }
         if texto.contains("versiculo"), texto.contains("maior") || texto.contains("mais longo") || texto.contains("mais comprido") {
             guard let maior = versiculos().max(by: { $0.palavras < $1.palavras }) else { return nil }
             return ("O maior versículo da Bíblia é \(maior.referencia): são \(maior.palavras) palavras na \(versao). Dá pra ler ele inteiro na aba Bíblia.", maior.referencia)
@@ -130,6 +131,17 @@ enum Fatos {
             return ("\(atual.nome) \(capitulo) tem \(atual.capitulos[capitulo - 1].count) versículos.", nil)
         }
         return nil
+    }
+
+    /// A morte de Judas está em Mateus e Atos. Só com os versículos da leitura (João 13, 18), o modelo dizia que
+    /// a Bíblia não conta. Sobre o destino dele, que divide opiniões, a resposta não toma partido.
+    private static func mortePerguntada(deJudas texto: String) -> (resposta: String, referencia: String?)? {
+        guard texto.contains(/\bjudas\b/) else { return nil }
+        if texto.contains(/\bjudas\b.*\b(?:inferno|ceu|salvo|salvacao|perdoado|perdao)\b/) {
+            return ("A Bíblia conta que Judas se arrependeu e se enforcou (Mateus 27.5). O que aconteceu com ele depois da morte é um assunto que os cristãos discutem há muito tempo: vale conversar com a liderança da sua igreja.", "Mateus 27.5")
+        }
+        guard texto.contains(/\bse (?:matou|mata)\b|suicid|enforc|propria vida|judas (?:morreu|morre)\b|morreu (?:o )?judas|(?:morte|fim) (?:de|do) judas|(?:quem matou|aconteceu com|fim levou) (?:o )?judas/) else { return nil }
+        return ("Judas se arrependeu de ter entregado Jesus, devolveu as moedas e se enforcou (Mateus 27.5). Atos 1.18 também conta a morte dele, com outros detalhes.", "Mateus 27.5")
     }
 
     /// O livro que a pergunta cita ("1 joao 3"), o mais comprido que bater, e o capítulo, se vier.

@@ -28,7 +28,7 @@ struct BlocoVersiculo: View {
     }
 
     /// Junta os marcados de um capítulo em blocos (seguidos e da mesma cor).
-    static func blocos(_ marcados: [VersiculoMarcado]) -> [(id: Int, texto: String, referencia: String, cor: Color)] {
+    static func blocos(_ marcados: [VersiculoMarcado]) -> [(id: Int, versiculos: [Int], texto: String, referencia: String, cor: Color)] {
         guard let primeiro = marcados.first else { return [] }
         let versos = Biblia.capitulo(primeiro.livro, primeiro.capitulo)
         var grupos: [[VersiculoMarcado]] = []
@@ -43,7 +43,7 @@ struct BlocoVersiculo: View {
             let numeros = grupo.map(\.versiculo)
             let texto = numeros.compactMap { versos.indices.contains($0 - 1) ? versos[$0 - 1] : nil }.joined(separator: " ")
             let ref = "\(Biblia.referencia(primeiro.livro, primeiro.capitulo, versiculos: numeros)) · \(Biblia.versao)"
-            return (numeros[0], texto, ref, grupo[0].cor.cor)
+            return (numeros[0], numeros, texto, ref, grupo[0].cor.cor)
         }
     }
 }
