@@ -43,6 +43,10 @@ enum Plano {
     /// Capítulos do dia concluído que ainda esperam o dia virar pra avançar o plano.
     private static let chaveConcluido = "capituloConcluido"
     private static let chaveLidos = "capitulosLidos"
+    private static let chaveLidosAntes = "capitulosDePlanosAnteriores"
+
+    /// Todos os capítulos já lidos, somando os planos anteriores (Diário e Recompensa).
+    static var totalLidos: Int { AppGroup.defaults.integer(forKey: chaveLidosAntes) + lidos.count }
 
     /// Todos os capítulos do plano já marcados como lidos (os do dia e os extras).
     static var lidos: Set<Int> {
@@ -73,8 +77,8 @@ enum Plano {
     }
 
     /// "João 4", "João 4–5", "João 4 e 6".
-    static func leitura(_ capitulos: [Int]) -> String {
-        let nome = Biblia.livro(livro)?.nome ?? ""
+    static func leitura(_ capitulos: [Int], livro codigo: String = livro) -> String {
+        let nome = Biblia.livro(codigo)?.nome ?? ""
         guard let primeiro = capitulos.first, let ultimo = capitulos.last else { return nome }
         if primeiro == ultimo { return "\(nome) \(primeiro)" }
         if ultimo - primeiro == capitulos.count - 1 { return "\(nome) \(primeiro)–\(ultimo)" }
@@ -96,7 +100,7 @@ enum Plano {
     /// Tempo estimado de leitura, a ~200 palavras por minuto.
     /// Soma capítulo por capítulo: com flatMap o Swift escolhia a versão que devolve os capítulos inteiros,
     /// e a conta dava 1 palavra por capítulo ("Ler agora · 1 min" em João 6).
-    static func minutos(_ capitulos: [Int]) -> Int {
+    static func minutos(_ capitulos: [Int], livro: String = livro) -> Int {
         let palavras = capitulos.reduce(0) { total, capitulo in
             total + Biblia.capitulo(livro, capitulo).reduce(0) { $0 + $1.split(whereSeparator: \.isWhitespace).count }
         }
@@ -144,6 +148,7 @@ enum Plano {
             AppGroup.defaults.set(seguinte, forKey: chaveLivro)
             AppGroup.defaults.removeObject(forKey: chaveSeguinte)
             AppGroup.defaults.removeObject(forKey: chaveConcluido)
+            AppGroup.defaults.set(totalLidos, forKey: chaveLidosAntes)
             lidos = []
             ajustes.capituloAtual = 1
             return

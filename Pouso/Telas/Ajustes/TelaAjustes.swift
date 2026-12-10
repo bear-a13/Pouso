@@ -38,16 +38,16 @@ struct TelaAjustes: View {
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbarVisibility(.hidden, for: .tabBar)
         .sheet(isPresented: $editarHorario, onDismiss: reagendar) { FolhaHorario() }
-        .sheet(isPresented: $sobreOTeo, onDismiss: atualizarAjustesDaTela) { FolhaSobreOTeo() }
+        .sheet(isPresented: $sobreOTeo) { FolhaSobreOTeo() }
         .familyActivityPicker(isPresented: $escolherApps, selection: $selecao)
         .onChange(of: selecao) {
             Pausa.selecao = selecao
             Pausa.atualizarSeAtiva()
         }
         .onChange(of: permitirUmTempo) { Pausa.permitirUmTempo = permitirUmTempo }
-        .onChange(of: ajustes.lembreteAntes) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.lembreteAntes) { ligouLembreteAntes() }
         .onChange(of: ajustes.capitulosPorDia) { Notificacoes.reagendar() }
-        .onChange(of: ajustes.versiculoDoDia) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.versiculoDoDia) { ligouVersiculo() }
     }
 
     // MARK: - Partes
@@ -175,10 +175,21 @@ struct TelaAjustes: View {
         Notificacoes.reagendar()
     }
 
-    /// A tela de teste de desenvolvimento pode mudar os apps e o "um tempo".
-    private func atualizarAjustesDaTela() {
-        selecao = Pausa.selecao
-        permitirUmTempo = Pausa.permitirUmTempo
+    /// Quem disse "Agora não" no onboarding liga o lembrete por aqui. Sem permissão, o botão volta a desligar.
+    private func ligouLembreteAntes() {
+        guard ajustes.lembreteAntes else { return Notificacoes.reagendar() }
+        Task {
+            if await Notificacoes.pedirPermissao() { ajustes.lembreteAtivo = true } else { ajustes.lembreteAntes = false }
+            Notificacoes.reagendar()
+        }
+    }
+
+    private func ligouVersiculo() {
+        guard ajustes.versiculoDoDia else { return Notificacoes.reagendar() }
+        Task {
+            if await !Notificacoes.pedirPermissao() { ajustes.versiculoDoDia = false }
+            Notificacoes.reagendar()
+        }
     }
 }
 
@@ -212,16 +223,12 @@ private struct FolhaHorario: View {
 /// "Sobre o Teo": explicação curta do que ele é e do que não é.
 private struct FolhaSobreOTeo: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var mostrarTeste = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     MiniaturaTeo(pose: .rostoNeutro, tamanho: 64, fundo: .iaSuperficie)
-                        #if DEBUG
-                        .simultaneousGesture(LongPressGesture(minimumDuration: 10).onEnded { _ in mostrarTeste = true })
-                        #endif
                     Text("O Teo é uma IA que roda no seu iPhone, com o Apple Intelligence. O que você pergunta não sai do aparelho, e a conversa não fica guardada.")
                     Text("Ele te ajuda a entender a leitura e mostra a referência quando usa um versículo.")
                     Text("Ele pode errar. Não fala por Deus nem substitui sua igreja: pra dúvida maior, conversa com a sua liderança.")
@@ -242,7 +249,6 @@ private struct FolhaSobreOTeo: View {
             }
         }
         .presentationDetents([.medium])
-        .sheet(isPresented: $mostrarTeste) { ContentView() }
     }
 }
 

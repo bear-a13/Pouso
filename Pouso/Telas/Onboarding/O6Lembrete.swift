@@ -47,12 +47,21 @@ struct O6Lembrete: View {
                 .font(.corpo)
                 .foregroundStyle(.texto2)
         } botoes: {
-            Button("Agora não", action: avancar)
+            Button("Agora não", action: semLembrete)
                 .font(.headline)
                 .foregroundStyle(.texto2)
                 .frame(minHeight: 44)
             Button("Ativar lembrete", action: ativar)
                 .buttonStyle(.principal)
+        }
+    }
+
+    /// Sem lembrete, mas com a permissão: os botões da tela de bloqueio chegam por notificação.
+    private func semLembrete() {
+        Task {
+            ajustes.lembreteAtivo = false
+            _ = await Notificacoes.pedirPermissao()
+            avancar()
         }
     }
 

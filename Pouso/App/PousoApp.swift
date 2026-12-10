@@ -33,6 +33,7 @@ struct PousoApp: App {
             guard fase == .active else { return }
             Plano.avancarSeVirouODia()
             Notificacoes.reagendar()
+            Task { await Notificacoes.conferirPermissao() }
         }
     }
 }

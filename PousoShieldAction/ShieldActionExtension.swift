@@ -14,6 +14,8 @@ class ShieldActionExtension: ShieldActionDelegate {
     }
 
     private func responder(_ action: ShieldAction, _ completionHandler: @escaping (ShieldActionResponse) -> Void) {
+        // Sem notificação, a tela só tem o "Entendi": fecha o app bloqueado.
+        if Pausa.semNotificacao { return completionHandler(.close) }
         switch action {
         case .primaryButtonPressed:
             notificar(titulo: "Hora do pouso", corpo: "Toca aqui pra abrir \(Pausa.leitura ?? "a leitura"). Os apps voltam depois.",
@@ -27,6 +29,7 @@ class ShieldActionExtension: ShieldActionDelegate {
     }
 
     /// Manda a notificação e fecha o app bloqueado pra ela aparecer.
+    /// Se o iPhone recusar (a permissão foi tirada nos Ajustes), redesenha a tela mandando abrir o Pouso.
     private func notificar(titulo: String, corpo: String, destino: String,
                            _ completionHandler: @escaping (ShieldActionResponse) -> Void) {
         let conteudo = UNMutableNotificationContent()
@@ -36,8 +39,13 @@ class ShieldActionExtension: ShieldActionDelegate {
         conteudo.userInfo = ["destino": destino]
 
         let pedido = UNNotificationRequest(identifier: "pouso.\(destino)", content: conteudo, trigger: nil)
-        UNUserNotificationCenter.current().add(pedido) { _ in
-            completionHandler(.close)
+        UNUserNotificationCenter.current().add(pedido) { erro in
+            if (erro as? UNError)?.code == .notificationsNotAllowed {
+                Pausa.semNotificacao = true
+                completionHandler(.defer)
+            } else {
+                completionHandler(.close)
+            }
         }
     }
 }

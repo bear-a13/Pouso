@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import UserNotifications
 
 /// Lembrete diário "Hora do pouso", com a próxima leitura do plano.
@@ -8,12 +9,37 @@ enum Notificacoes {
     static let diasAgendados = 30
 
     static func pedirPermissao() async -> Bool {
-        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        let permitiu = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+        Pausa.semNotificacao = !permitiu
+        return permitiu
+    }
+
+    /// Guarda se falta a permissão (a Hoje avisa e a tela de bloqueio muda) e devolve a resposta.
+    @discardableResult
+    static func conferirPermissao() async -> Bool {
+        let estado = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        let falta = estado == .denied || estado == .notDetermined
+        Pausa.semNotificacao = falta
+        return falta
+    }
+
+    /// "Abrir Ajustes" (aviso da Hoje): a página de notificações do Pouso nos Ajustes do iPhone.
+    /// Se o iPhone ainda não perguntou, a página nem existe: pergunta agora.
+    static func abrirAjustes() async {
+        let estado = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        if estado == .notDetermined {
+            _ = await pedirPermissao()
+            reagendar()
+        } else if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+            await UIApplication.shared.open(url)
+        }
     }
 
     static func reagendar() {
         let ajustes = Ajustes.shared
         apagarLembretes()
+        let proxima = proximaLeitura
+        Pausa.guardarLeitura(proxima.leitura, tempo: proxima.tempo)
         if ajustes.lembreteAtivo {
             agendarLembretes(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias, antes: ajustes.lembreteAntes)
         }
@@ -61,9 +87,20 @@ enum Notificacoes {
     }
 
     static var texto: String {
-        let capitulos = Plano.proximaLeitura
-        let minutos = Plano.minutos(capitulos)
-        return "\(Plano.leitura(capitulos)) te espera. " + (minutos == 1 ? "É só 1 minuto." : "São só \(minutos) minutos.")
+        let proxima = proximaLeitura
+        return "\(proxima.leitura) te espera. \(proxima.tempo)"
+    }
+
+    /// "João 4" e "São só 5 minutos.". Com o próximo plano já escolhido, é o começo dele ("Marcos 1").
+    private static var proximaLeitura: (leitura: String, tempo: String) {
+        var livro = Plano.livro
+        var capitulos = Plano.proximaLeitura
+        if let seguinte = Plano.seguinte {
+            livro = seguinte
+            capitulos = Array(1...min(max(Ajustes.shared.capitulosPorDia, 1), 3))
+        }
+        let minutos = Plano.minutos(capitulos, livro: livro)
+        return (Plano.leitura(capitulos, livro: livro), minutos == 1 ? "É só 1 minuto." : "São só \(minutos) minutos.")
     }
 
     // MARK: - Versículo do dia

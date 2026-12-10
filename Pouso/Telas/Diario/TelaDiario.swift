@@ -85,7 +85,7 @@ struct TelaDiario: View {
         let sequencia = Registros.sequencia(de: registros)
         return LinhaAdaptavel(espaco: 10) {
             CardNumero(valor: "\(sequencia)", legenda: sequencia == 1 ? "dia seguido" : "dias seguidos", cor: .hojeTexto)
-            CardNumero(valor: "\(Plano.lidos.count)", legenda: Plano.lidos.count == 1 ? "capítulo lido" : "capítulos lidos",
+            CardNumero(valor: "\(Plano.totalLidos)", legenda: Plano.totalLidos == 1 ? "capítulo lido" : "capítulos lidos",
                        cor: .iaTexto)
             CardNumero(valor: pausasCumpridas, legenda: "pausas cumpridas", cor: .acaoTexto)
         }

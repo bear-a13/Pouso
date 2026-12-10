@@ -37,6 +37,6 @@ final class RegistroDoDia {
     /// "João 4" ou "João 4–5".
     var leitura: String {
         guard let capitulos, capitulos.count > 1 else { return "\(Biblia.livro(livro)?.nome ?? "") \(capitulo)" }
-        return Plano.leitura(capitulos)
+        return Plano.leitura(capitulos, livro: livro)
     }
 }

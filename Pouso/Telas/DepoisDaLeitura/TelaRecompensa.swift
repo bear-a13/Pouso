@@ -45,8 +45,8 @@ struct TelaRecompensa: View {
             LinhaAdaptavel(espaco: 14) {
                 CardConquista(rotulo: "Sequência", icone: "bolt.fill", numero: "\(sequencia)",
                               unidade: sequencia == 1 ? "dia" : "dias", cor: .atos, miolo: .atosClaro, tinta: .atos7)
-                CardConquista(rotulo: "Capítulos", icone: "book.fill", numero: "\(Plano.lidos.count)",
-                              unidade: Plano.lidos.count == 1 ? "lido" : "lidos", cor: .freaks, miolo: .freaksClaro, tinta: .freaks7)
+                CardConquista(rotulo: "Capítulos", icone: "book.fill", numero: "\(Plano.totalLidos)",
+                              unidade: Plano.totalLidos == 1 ? "lido" : "lidos", cor: .freaks, miolo: .freaksClaro, tinta: .freaks7)
                 CardConquista(rotulo: "Tempo", icone: "gauge.with.dots.needle.33percent",
                               numero: tempo, unidade: "min", cor: .hope, miolo: .hopeClaro, tinta: .hope6)
             }

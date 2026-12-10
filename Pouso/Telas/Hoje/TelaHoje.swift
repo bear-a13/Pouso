@@ -12,6 +12,13 @@ struct TelaHoje: View {
     @State private var ajustes = Ajustes.shared
     @State private var navegacao = Navegacao.shared
     @State private var atualizacao = 0
+    /// Quando tocou "Voltar" na escolha do próximo plano: só volta a abrir no outro dia (ou reabrindo o app).
+    @State private var escolhaAdiadaEm: Date?
+    /// A Hoje é a aba da frente (de outra aba, a escolha do plano não conseguiria abrir).
+    @State private var naTela = false
+    @State private var mostrarProximoPlano = false
+    @State private var semNotificacao = Pausa.semNotificacao
+    @State private var mostrarTeste = false
     @State private var abrirAjustes = false
     @State private var conversarComTeo = false
     @Environment(\.dynamicTypeSize) private var tamanhoDoTexto
@@ -30,8 +37,21 @@ struct TelaHoje: View {
         .fullScreenCover(isPresented: abrir("tempo"), onDismiss: atualizar) { TelaUmTempo() }
         .fullScreenCover(isPresented: abrir("leitura"), onDismiss: atualizar) { TelaLeitura() }
         .fullScreenCover(isPresented: abrir("bibliaFisica"), onDismiss: atualizar) { TelaBibliaFisica() }
+        // Plano terminado e nenhum seguinte escolhido: dia seguinte abre a E6.
+        .fullScreenCover(isPresented: $mostrarProximoPlano, onDismiss: fecharEscolhaDoPlano) {
+            NavigationStack { TelaProximoPlano { mostrarProximoPlano = false } }
+        }
+        .onAppear {
+            naTela = true
+            escolherPlanoSePreciso()
+        }
+        .onDisappear { naTela = false }
+        // Ferramentas de teste do bloqueio: toque longo no avatar, só em build de desenvolvimento.
+        .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
         .navigationDestination(isPresented: $abrirAjustes) { TelaAjustes() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
+        // Confere ao abrir e ao voltar dos Ajustes do iPhone.
+        .task(id: fase) { if fase == .active { semNotificacao = await Notificacoes.conferirPermissao() } }
         // O widget (E7) acompanha a Hoje.
         .onChange(of: atualizacao, initial: true) { ResumoWidget.atualizar(registros: registros) }
         .onChange(of: registros.map(\.status)) { ResumoWidget.atualizar(registros: registros) }
@@ -118,7 +138,8 @@ struct TelaHoje: View {
 
     private var avatar: some View {
         Button {
-            abrirAjustes = true
+            // Soltar depois do toque longo também dispara o toque: aí só a tela de teste abre.
+            if !mostrarTeste { abrirAjustes = true }
         } label: {
             Text(ajustes.nome.prefix(1).uppercased())
                 .font(.botaoBricolage)
@@ -127,6 +148,9 @@ struct TelaHoje: View {
                 .background(.avatar, in: .circle)
         }
         .accessibilityLabel("Ajustes")
+        #if DEBUG
+        .simultaneousGesture(LongPressGesture().onEnded { _ in mostrarTeste = true })
+        #endif
     }
 
     private func saudacao(_ dia: Dia, quebra: Bool) -> some View {
@@ -187,7 +211,23 @@ struct TelaHoje: View {
                            aoLerNaBiblia: { navegacao.destino = "bibliaFisica" })
     }
 
+    /// A semana e, pra quem tem apps em pausa e está sem notificações, o aviso.
+    @ViewBuilder
     private func semana(_ dia: Dia, estado: Estado) -> some View {
+        linhaDaSemana(dia, estado: estado)
+        if semNotificacao, appsEscolhidos > 0 {
+            AvisoNotificacoes {
+                Task {
+                    await Notificacoes.abrirAjustes()
+                    semNotificacao = Pausa.semNotificacao
+                }
+            }
+        }
+    }
+
+    private var appsEscolhidos: Int { Pausa.selecao.applicationTokens.count + Pausa.selecao.categoryTokens.count }
+
+    private func linhaDaSemana(_ dia: Dia, estado: Estado) -> some View {
         HStack(spacing: 8) {
             ForEach(dia.semana, id: \.data) { item in
                 let estadoDoDia: DiaDaSemana.Estado = if item.data == dia.hoje {
@@ -215,7 +255,7 @@ struct TelaHoje: View {
 
     @ViewBuilder
     private func apps(_ dia: Dia, estado: Estado) -> some View {
-        let total = Pausa.selecao.applicationTokens.count + Pausa.selecao.categoryTokens.count
+        let total = appsEscolhidos
         let quantos = total == 1 ? "1 app" : "\(total) apps"
         switch estado {
         case .feita:
@@ -230,10 +270,10 @@ struct TelaHoje: View {
                             legenda: "hoje é dia livre")
             } else if dia.antesDaPausa {
                 CardMetrica(icone: "lock.open.fill", corIcone: .acaoTexto, rotulo: "Apps", valor: quantos,
-                            legenda: "pausam às \(ajustes.horarioTexto)")
+                            legenda: "\(total == 1 ? "pausa" : "pausam") às \(ajustes.horarioTexto)")
             } else {
                 CardMetrica(icone: "lock.fill", corIcone: .acaoTexto, rotulo: "Em pausa", valor: quantos,
-                            legenda: "voltam depois da leitura")
+                            legenda: "\(total == 1 ? "volta" : "voltam") depois da leitura")
             }
         }
     }
@@ -243,6 +283,25 @@ struct TelaHoje: View {
     private func atualizar() {
         Plano.avancarSeVirouODia()
         atualizacao += 1
+        escolherPlanoSePreciso()
+    }
+
+    /// Ao abrir o app, ao voltar pra ele e ao voltar pra Hoje.
+    private func escolherPlanoSePreciso() {
+        let adiada = escolhaAdiadaEm.map { Calendar.current.isDateInToday($0) } ?? false
+        if naTela, !adiada, navegacao.destino == nil, planoTerminadoSemSeguinte { mostrarProximoPlano = true }
+    }
+
+    /// O plano já terminou (não foi hoje) e nenhum seguinte foi escolhido.
+    private var planoTerminadoSemSeguinte: Bool {
+        !Pausa.leituraFeitaHoje && Plano.concluido && Plano.seguinte == nil
+    }
+
+    /// Fechou a E6 sem escolher ("Voltar"): não reabre hoje.
+    /// Escolher um plano troca o livro na hora, então a condição some sozinha.
+    private func fecharEscolhaDoPlano() {
+        if planoTerminadoSemSeguinte { escolhaAdiadaEm = .now }
+        atualizar()
     }
 
     /// Abre a tela certa quando uma notificação do Pouso é tocada (ou "Ler agora").
