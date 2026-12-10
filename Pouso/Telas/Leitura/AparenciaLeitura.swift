@@ -43,8 +43,9 @@ struct AparenciaLeitura: View {
         .foregroundStyle(.texto)
         .padding(.horizontal, 20)
         .padding(.top, 20)
+        .rolaSeNaoCouber()
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(567), .large])
+        .detentes([.height(567), .large])
         .presentationBackground(.card)
     }
 
@@ -139,12 +140,7 @@ struct CabecalhoSheet: View {
                 }
             }
             Spacer(minLength: 0)
-            Button("Fechar", systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly)
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.texto)
-                .frame(width: 32, height: 32)
-                .background(.fundo, in: .circle)
+            BotaoRedondo(simbolo: "xmark", rotulo: "Fechar") { dismiss() }
         }
     }
 }

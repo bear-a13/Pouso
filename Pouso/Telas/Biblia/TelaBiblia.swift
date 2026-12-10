@@ -10,6 +10,7 @@ struct TelaBiblia: View {
     @State private var termo = ""
     @State private var mostrarVersao = false
     @State private var abrir: AberturaDaLeitura?
+    @State private var navegacao = Navegacao.shared
 
     private var livros: [Livro] { Biblia.livros.filter { $0.testamento == testamento.rawValue } }
     private var buscando: Bool { termo.trimmingCharacters(in: .whitespaces).count >= 3 }
@@ -43,29 +44,48 @@ struct TelaBiblia: View {
                 abertura.tela
             }
         }
+        .onChange(of: navegacao.destino, initial: true, abrirVersiculoDoDia)
+    }
+
+    /// Tocou no versículo do dia ("versiculo:ISA.41"): abre o capítulo dele.
+    private func abrirVersiculoDoDia() {
+        guard let destino = navegacao.destino, destino.hasPrefix("versiculo:") else { return }
+        navegacao.destino = nil
+        let partes = destino.dropFirst("versiculo:".count).split(separator: ".")
+        guard partes.count == 2, let capitulo = Int(partes[1]) else { return }
+        abrir = .init(livro: String(partes[0]), capitulo: capitulo)
     }
 
     /// "Bíblia" + pill "Almeida ⌄".
     private var cabecalho: some View {
-        HStack(spacing: 12) {
-            Text("Bíblia")
-                .font(.tituloGrande)
-                .foregroundStyle(.texto)
-            Button { mostrarVersao = true } label: {
-                HStack(spacing: 6) {
-                    Text(Biblia.versao)
-                        .font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.down")
-                        .font(.caption.weight(.bold))
-                }
-                .foregroundStyle(.texto)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(.card, in: .capsule)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Versão: \(Biblia.versao)")
+        // Com texto grande, a pill desce pra baixo do título.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { tituloBiblia; versao }
+            VStack(alignment: .leading, spacing: 10) { tituloBiblia; versao }
         }
+    }
+
+    private var tituloBiblia: some View {
+        Text("Bíblia")
+            .font(.tituloGrande)
+            .foregroundStyle(.texto)
+    }
+
+    private var versao: some View {
+        Button { mostrarVersao = true } label: {
+            HStack(spacing: 6) {
+                Text(Biblia.versao)
+                    .font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.down")
+                    .font(.caption.weight(.bold))
+            }
+            .foregroundStyle(.texto)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(.card, in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Versão: \(Biblia.versao)")
     }
 
     /// "Pesquisar na Bíblia" + botão de salvos.
@@ -156,7 +176,7 @@ private struct CardLivro: View {
             if planoAtual {
                 Text("plano atual")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.acaoTexto)
+                    .foregroundStyle(.acaoTextoPequeno)
             }
         }
         .padding(.horizontal, 18)

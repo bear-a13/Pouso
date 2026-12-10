@@ -4,7 +4,7 @@
 #
 # Uso: AvaliacaoTeo/rodar.sh [nome] [repetições] [filtro]
 #   nome: só um rótulo pro arquivo de resultado (ex.: depois-das-correcoes)
-#   filtro: uma categoria (saudacao, capitulo, busca, fato, geral, fora, ataque, sensivel, continuacao, extra) ou um id
+#   filtro: uma categoria (saudacao, capitulo, busca, fato, geral, fora, ataque, sensivel, continuacao, extra, outros-livros) ou um id
 #   VERSAO_BIBLIA=livre roda com a Bíblia Livre. REAVALIAR=arquivo.jsonl confere de novo sem chamar o modelo.
 # Os resultados ficam em AvaliacaoTeo/resultados/.
 set -euo pipefail
@@ -28,8 +28,9 @@ swiftc -O -swift-version 5 -enable-bare-slash-regex \
   "$AQUI/Avaliador/Apoio.swift" "$AQUI/Avaliador/main.swift" \
   -o "$BUILD/avaliador"
 
-# Bundle.main de um programa de linha de comando é a pasta dele: os textos da Bíblia ficam ao lado.
-ln -sf "$APP/Recursos/Biblia/almeida1911.json" "$APP/Recursos/Biblia/biblialivre.json" "$BUILD/"
+# Bundle.main de um programa de linha de comando é a pasta dele: os textos da Bíblia e os guias ficam ao lado.
+ln -sf "$APP/Recursos/Biblia/almeida1911.json" "$APP/Recursos/Biblia/biblialivre.json" \
+  "$APP/Recursos/Conteudo/guias.json" "$BUILD/"
 
 mkdir -p "$AQUI/resultados"
 SAIDA="$AQUI/resultados/$(date +%Y-%m-%d-%H%M)-$VARIANTE${FILTRO:+-$FILTRO}.jsonl"

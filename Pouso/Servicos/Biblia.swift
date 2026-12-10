@@ -7,8 +7,8 @@ struct Livro: Decodable, Identifiable {
     let abreviacao: String  // "Jo"
     let testamento: String  // "antigo" ou "novo"
     let capitulos: [[String]]
-    /// Título, versículo em destaque e fala do Teo de cada capítulo. Por enquanto só João tem.
-    let guia: [Guia]?
+    // Os guias por capítulo (título, destaque, falas do Teo) ficam em
+    // Recursos/Conteudo/guias.json, separados do texto das versões.
 
     var id: String { codigo }
 }
@@ -32,14 +32,20 @@ struct Guia: Decodable {
 
     struct Destaque: Decodable {
         let versiculo: Int
-        let texto: String
+        let almeida: String   // trecho na Almeida (ortografia atualizada)
+        let livre: String     // trecho na Bíblia Livre
+
+        /// O trecho na versão que a pessoa está lendo.
+        func texto(_ versao: Biblia.Versao) -> String {
+            switch versao {
+            case .almeida: almeida
+            case .livre: livre
+            }
+        }
     }
 }
 
-/// O texto bíblico embarcado, em duas versões (a escolhida fica nos Ajustes, tela 5c):
-/// - Almeida 1911 (domínio público). Fonte: github.com/damarals/biblias (data/canonical/ALM1911, licença MIT).
-/// - Bíblia Livre (© Diego Santos, Mario Sérgio e Marco Teles, Creative Commons Atribuição 3.0 Brasil).
-///   Fonte: ebible.org (porbr2018). O texto não foi alterado, só convertido pro formato do app.
+
 enum Biblia {
     enum Versao: String, CaseIterable, Identifiable {
         case almeida, livre
@@ -62,11 +68,21 @@ enum Biblia {
     static var versaoAtual: Versao { Versao(rawValue: Ajustes.shared.versaoBiblia) ?? .almeida }
     static var versao: String { versaoAtual.nome }
 
-    /// Os 66 livros da versão escolhida. Cada arquivo tem 4 MB e só é carregado quando usado.
     static var livros: [Livro] { versaoAtual == .livre ? livre : almeida }
 
     private static let almeida = carregar(.almeida)
     private static let livre = carregar(.livre)
+
+    /// Guias por capítulo (código do livro -> capítulos), do arquivo editorial próprio.
+    private static let guias: [String: [Guia]] = carregarGuias()
+
+    private static func carregarGuias() -> [String: [Guia]] {
+        guard let url = Bundle.main.url(forResource: "guias", withExtension: "json"),
+              let dados = try? Data(contentsOf: url),
+              let arquivo = try? JSONDecoder().decode(ArquivoGuias.self, from: dados)
+        else { return [:] }
+        return Dictionary(uniqueKeysWithValues: arquivo.livros.map { ($0.codigo, $0.capitulos) })
+    }
 
     private static func carregar(_ versao: Versao) -> [Livro] {
         guard let url = Bundle.main.url(forResource: versao.arquivo, withExtension: "json"),
@@ -80,19 +96,16 @@ enum Biblia {
         livros.first { $0.codigo == codigo }
     }
 
-    /// Versículos de um capítulo (o índice 0 é o versículo 1). Vazio se não existir.
     static func capitulo(_ codigo: String, _ numero: Int) -> [String] {
         guard let livro = livro(codigo), livro.capitulos.indices.contains(numero - 1) else { return [] }
         return livro.capitulos[numero - 1]
     }
 
-    /// O guia do capítulo (título, destaque, fala do Teo), se existir.
-    /// Os guias estão só no arquivo da Almeida e valem pras duas versões.
+   
     static func guia(_ codigo: String, _ capitulo: Int) -> Guia? {
-        almeida.first { $0.codigo == codigo }?.guia?.first { $0.capitulo == capitulo }
+        guias[codigo]?.first { $0.capitulo == capitulo }
     }
 
-    /// "João 4.14–15, 18": versículos seguidos viram intervalo.
     static func referencia(_ codigo: String, _ capitulo: Int, versiculos: some Collection<Int>) -> String {
         let nome = livro(codigo)?.nome ?? ""
         let numeros = versiculos.sorted()
@@ -195,15 +208,65 @@ enum Biblia {
         }
     }
 
+    /// Nomes que estão em todo lugar e não ajudam a escolher versículo: "por que Jesus chorou?" não é sobre
+    /// os versículos que têm "Jesus", é sobre o choro.
+    private static let nomesDeTodoLugar: Set<String> = Set(
+        ["jesus", "cristo", "deus", "senhor", "espirito", "santo", "sancto", "pai", "filho", "mestre", "rabi", "verbo"]
+            .map { radical(chave($0)) })
+
+    /// Raízes dos nomes do capítulo ("Saulo", "Ananias"): palavras com maiúscula no meio da frase
+    /// que nunca aparecem em minúscula. Olha as duas versões, como radicaisDoCapitulo.
+    static func nomesDoCapitulo(_ codigo: String, _ capitulo: Int) -> Set<String> {
+        var maiusculas: Set<String> = [], minusculas: Set<String> = []
+        for versao in [almeida, livre] {
+            guard let livro = versao.first(where: { $0.codigo == codigo }), livro.capitulos.indices.contains(capitulo - 1) else { continue }
+            for texto in livro.capitulos[capitulo - 1] {
+                var comecaFrase = true
+                for pedaco in texto.split(separator: " ") {
+                    let abreCitacao = pedaco.first.map { "“\"'(".contains($0) } ?? false
+                    let palavra = pedaco.drop { !$0.isLetter }.prefix { $0.isLetter }
+                    if let primeira = palavra.first {
+                        let forma = chave(String(palavra))
+                        if primeira.isLowercase {
+                            minusculas.insert(forma)
+                        } else if !comecaFrase && !abreCitacao {
+                            maiusculas.insert(forma)
+                        }
+                    }
+                    comecaFrase = pedaco.last.map { ".!?:;“\"".contains($0) } ?? false
+                }
+            }
+        }
+        return Set(maiusculas.subtracting(minusculas)
+            .filter { $0.count >= 3 && !palavrasComuns.contains($0) }
+            .map(radical))
+            .subtracting(nomesDeTodoLugar)
+    }
+
     /// Versículos do capítulo que têm palavras da pergunta, do mais pro menos parecido.
     /// Palavra rara no capítulo ("Abraão") pesa mais que palavra comum ("Jesus").
+    /// Se a pergunta cita alguém do capítulo ("como Saulo se converteu?"), versículo sem esse nome só entra
+    /// se bater mais de uma palavra: senão "converteram" (Atos 9.35, sobre Pedro) passava na frente do Saulo.
     static func versiculos(_ codigo: String, _ capitulo: Int, sobre pergunta: String, limite: Int = 5) -> [Int] {
         let versiculos = radicaisDoCapitulo(codigo, capitulo)
+        let nomes = nomesDoCapitulo(codigo, capitulo)
         var pontos = Array(repeating: 0.0, count: versiculos.count)
+        var acertos = Array(repeating: 0, count: versiculos.count)
+        var comNome = Array(repeating: false, count: versiculos.count)
+        var citaNome = false
         for raiz in radicais(pergunta, comSinonimos: true) {
             let comElas = versiculos.indices.filter { versiculos[$0].contains(raiz) }
             guard !comElas.isEmpty, versiculos.count < 8 || comElas.count <= versiculos.count / 2 else { continue }
-            for i in comElas { pontos[i] += 1 / Double(comElas.count) }
+            let nome = nomes.contains(raiz)
+            citaNome = citaNome || nome
+            for i in comElas {
+                pontos[i] += 1 / Double(comElas.count)
+                acertos[i] += 1
+                if nome { comNome[i] = true }
+            }
+        }
+        if citaNome {
+            for i in pontos.indices where !comNome[i] && acertos[i] < 2 { pontos[i] = 0 }
         }
         return pontos.indices.filter { pontos[$0] > 0 }
             .sorted { pontos[$0] > pontos[$1] }
@@ -283,6 +346,15 @@ enum Biblia {
 
     private struct Arquivo: Decodable {
         let livros: [Livro]
+    }
+
+    private struct ArquivoGuias: Decodable {
+        struct LivroGuias: Decodable {
+            let codigo: String
+            let capitulos: [Guia]
+        }
+
+        let livros: [LivroGuias]
     }
 }
 

@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 // Tela 8: Recompensa. Os apps já voltaram ao terminar a leitura; aqui só comemora.
-// O Teo pulando e o confete animado ficam pro polimento (por enquanto parados).
+// O Teo pula em loop (Teo / Pulando do Figma).
 struct TelaRecompensa: View {
     let registro: RegistroDoDia
     var aoVoltar: () -> Void = {}
@@ -13,9 +13,19 @@ struct TelaRecompensa: View {
     @State private var sequencia = 0
 
     var body: some View {
+        // A leitura que fecha o plano mostra a E5 no lugar da Recompensa.
+        if Plano.concluido {
+            TelaPlanoConcluido(aoVoltar: aoVoltar, aoVerDiario: aoVerDiario)
+        } else {
+            recompensa
+        }
+    }
+
+    private var recompensa: some View {
         VStack(spacing: 0) {
             Celebracao {
                 Teo(pose: .celebrando, tamanho: 250)
+                    .movimento(.pulando, largura: 250)
             }
             .frame(width: 340, height: 328)
             .padding(.top, 8)
@@ -32,7 +42,7 @@ struct TelaRecompensa: View {
             }
             .multilineTextAlignment(.center)
 
-            HStack(spacing: 14) {
+            LinhaAdaptavel(espaco: 14) {
                 CardConquista(rotulo: "Sequência", icone: "bolt.fill", numero: "\(sequencia)",
                               unidade: sequencia == 1 ? "dia" : "dias", cor: .atos, miolo: .atosClaro, tinta: .atos7)
                 CardConquista(rotulo: "Capítulos", icone: "book.fill", numero: "\(Plano.lidos.count)",
@@ -59,6 +69,7 @@ struct TelaRecompensa: View {
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
+        .rolaSeNaoCouber()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.fundo)
         .navigationBarBackButtonHidden()

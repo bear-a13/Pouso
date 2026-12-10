@@ -20,8 +20,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         Navegacao.shared.destino = response.notification.request.content.userInfo["destino"] as? String
     }
 
-    // Chegou com o app aberto: mostra o banner mesmo assim.
+    // Chegou com o app aberto: mostra o banner mesmo assim e guarda na Central de Notificações.
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        [.banner, .list, .sound]
     }
 }

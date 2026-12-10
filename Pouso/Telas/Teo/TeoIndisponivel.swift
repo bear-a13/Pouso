@@ -33,12 +33,10 @@ struct TeoIndisponivel: View {
     private var aviso: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
-                Teo(pose: .rostoPensativo, tamanho: 50)
-                    .frame(width: 52, height: 52)
-                    .background(.fundo, in: .circle)
+                MiniaturaTeo(pose: .rostoPensativo, tamanho: 52, fundo: .fundo)
                 Text("ops…")
                     .font(.teoManuscrito(30))
-                    .foregroundStyle(.iaTexto)
+                    .foregroundStyle(.iaCardTexto)
             }
             Text("Eu preciso do Apple Intelligence pra conversar")
                 .font(.custom(Fonte.bricolageExtraBold, size: 22, relativeTo: .title2))
@@ -50,7 +48,7 @@ struct TeoIndisponivel: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.iaSuperficie, in: .rect(cornerRadius: 28))
+        .background(.iaCard, in: .rect(cornerRadius: 28))
     }
 
     private func contextoPronto(_ contexto: Guia.Contexto) -> some View {

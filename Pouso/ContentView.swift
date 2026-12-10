@@ -2,13 +2,14 @@ import FamilyControls
 import SwiftUI
 import UserNotifications
 
-// Tela de teste, sem design. Abre com toque longo no avatar da Hoje (só em build de desenvolvimento).
+// Tela de teste, sem design. Abre com toque longo no Teo de Ajustes > sobre o Teo (só em build de desenvolvimento).
 struct ContentView: View {
     @State private var autorizado = AuthorizationCenter.shared.authorizationStatus == .approved
     @State private var mostrarPicker = false
     @State private var selecao = Pausa.selecao
     @State private var horario = Date.now
     @State private var aviso = ""
+    @State private var mostrarGaleria = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -44,11 +45,19 @@ struct ContentView: View {
                 }
                 .buttonStyle(.bordered)
             }
+
+            #if DEBUG
+            Button("Galeria do widget") { mostrarGaleria = true }
+                .buttonStyle(.bordered)
+            #endif
         }
         .padding()
         .buttonStyle(.borderedProminent)
         .familyActivityPicker(isPresented: $mostrarPicker, selection: $selecao)
         .onChange(of: selecao) { Pausa.selecao = selecao }
+        #if DEBUG
+        .sheet(isPresented: $mostrarGaleria) { GaleriaDoWidget() }
+        #endif
     }
 
     private func pedirNotificacoes() {

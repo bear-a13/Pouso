@@ -24,12 +24,7 @@ struct FolhaVersiculos: View {
                         .foregroundStyle(.texto2)
                 }
                 Spacer(minLength: 0)
-                Button("Fechar", systemImage: "xmark", action: aoFechar)
-                    .labelStyle(.iconOnly)
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.texto)
-                    .frame(width: 32, height: 32)
-                    .background(.fundo, in: .circle)
+                BotaoRedondo(simbolo: "xmark", rotulo: "Fechar", acao: aoFechar)
             }
 
             HStack(spacing: 0) {
@@ -60,8 +55,9 @@ struct FolhaVersiculos: View {
         .foregroundStyle(.texto)
         .padding(.horizontal, 20)
         .padding(.top, 20)
+        .rolaSeNaoCouber()
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(250)])
+        .detentes([.height(250)], noTextoGrande: [.medium, .large])
         .presentationBackgroundInteraction(.enabled)
         .presentationBackground(.card)
         .sheet(isPresented: $compartilhando) {

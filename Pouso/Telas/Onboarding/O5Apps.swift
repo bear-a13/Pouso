@@ -36,7 +36,7 @@ struct O5Apps: View {
 
             HStack(spacing: 12) {
                 Image(systemName: "bolt.fill")
-                    .foregroundStyle(.hojeTexto)
+                    .foregroundStyle(.atos)
                 Text("Dica: comece com 2 ou 3 apps. Dá pra ajustar depois em Ajustes.")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.texto)
@@ -68,7 +68,7 @@ struct O5Apps: View {
         conteudo()
             .labelStyle(.titleAndIcon)
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.acaoTexto)
+            .foregroundStyle(.acaoTextoPequeno)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(.sobreCor, in: .capsule)

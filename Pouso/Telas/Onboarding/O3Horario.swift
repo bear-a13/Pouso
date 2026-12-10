@@ -30,7 +30,7 @@ struct EditorDeHorario: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(spacing: 4) {
-                DatePicker("Horário", selection: horario, displayedComponents: .hourAndMinute)
+                DatePicker("Horário", selection: horario, in: limite, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.wheel)
                     .labelsHidden()
                 Text("seus apps ficam em pausa até você ler")
@@ -81,6 +81,14 @@ struct EditorDeHorario: View {
                     .foregroundStyle(.texto2)
             }
         }
+    }
+
+    /// De 0:00 a 23:44: a pausa precisa de 15 minutos até o fim do dia.
+    private var limite: ClosedRange<Date> {
+        let ultimo = Pausa.ultimoMinutoDoDia
+        let inicio = Calendar.current.date(from: DateComponents(hour: 0, minute: 0)) ?? .distantPast
+        let fim = Calendar.current.date(from: DateComponents(hour: ultimo / 60, minute: ultimo % 60)) ?? .distantFuture
+        return inicio...fim
     }
 
     /// Liga o DatePicker à hora e ao minuto dos Ajustes.

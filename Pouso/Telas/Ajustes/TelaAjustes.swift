@@ -38,7 +38,7 @@ struct TelaAjustes: View {
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbarVisibility(.hidden, for: .tabBar)
         .sheet(isPresented: $editarHorario, onDismiss: reagendar) { FolhaHorario() }
-        .sheet(isPresented: $sobreOTeo) { FolhaSobreOTeo() }
+        .sheet(isPresented: $sobreOTeo, onDismiss: atualizarAjustesDaTela) { FolhaSobreOTeo() }
         .familyActivityPicker(isPresented: $escolherApps, selection: $selecao)
         .onChange(of: selecao) {
             Pausa.selecao = selecao
@@ -46,6 +46,8 @@ struct TelaAjustes: View {
         }
         .onChange(of: permitirUmTempo) { Pausa.permitirUmTempo = permitirUmTempo }
         .onChange(of: ajustes.lembreteAntes) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.capitulosPorDia) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.versiculoDoDia) { Notificacoes.reagendar() }
     }
 
     // MARK: - Partes
@@ -101,6 +103,10 @@ struct TelaAjustes: View {
             linha("Lembrete 10 min antes") {
                 Toggle("Lembrete 10 min antes", isOn: $ajustes.lembreteAntes).labelsHidden()
             }
+            divisoria
+            linha("Versículo do dia") {
+                Toggle("Versículo do dia", isOn: $ajustes.versiculoDoDia).labelsHidden()
+            }
         }
         .tint(.freaks)
         .padding(.horizontal, 20)
@@ -116,6 +122,8 @@ struct TelaAjustes: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             controle()
         }
+        // Respiro em cima e embaixo pra o texto grande (2 linhas) não encostar na divisória.
+        .padding(.vertical, 8)
         .frame(minHeight: 60)
     }
 
@@ -124,33 +132,19 @@ struct TelaAjustes: View {
     }
 
     private func botaoPasso(_ simbolo: String, rotulo: String, ativo: Bool, acao: @escaping () -> Void) -> some View {
-        Button(action: acao) {
-            Image(systemName: simbolo)
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.texto)
-                .frame(width: 32, height: 32)
-                .background(.fundo, in: .circle)
-        }
-        .buttonStyle(.plain)
-        .disabled(!ativo)
-        .opacity(ativo ? 1 : 0.4)
-        .accessibilityLabel(rotulo)
+        BotaoRedondo(simbolo: simbolo, rotulo: rotulo, acao: acao)
+            .disabled(!ativo)
+            .opacity(ativo ? 1 : 0.4)
     }
 
     private var sobre: some View {
         Button { sobreOTeo = true } label: {
             HStack(spacing: 12) {
-                ZStack(alignment: .bottom) {
-                    Teo(pose: .rostoCurioso, tamanho: 48)
-                        .offset(y: 3)
-                }
-                .frame(width: 48, height: 48)
-                .background(.fundo)
-                .clipShape(Circle())
+                MiniaturaTeo(pose: .rostoCurioso, tamanho: 48, fundo: .fundo)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("sobre o Teo")
                         .font(.teoManuscrito(22))
-                        .foregroundStyle(.iaTexto)
+                        .foregroundStyle(.iaCardTexto)
                     Text("IA no seu iPhone. Cita a referência e não substitui sua liderança.")
                         .font(.subheadline.weight(.medium))
                         .lineSpacing(2)
@@ -162,7 +156,7 @@ struct TelaAjustes: View {
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 16)
-            .background(.iaSuperficie, in: .rect(cornerRadius: 26))
+            .background(.iaCard, in: .rect(cornerRadius: 26))
         }
         .buttonStyle(.plain)
     }
@@ -177,8 +171,14 @@ struct TelaAjustes: View {
     }
 
     private func reagendar() {
-        try? Horario.agendar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
+        try? Horario.trocar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
         Notificacoes.reagendar()
+    }
+
+    /// A tela de teste de desenvolvimento pode mudar os apps e o "um tempo".
+    private func atualizarAjustesDaTela() {
+        selecao = Pausa.selecao
+        permitirUmTempo = Pausa.permitirUmTempo
     }
 }
 
@@ -212,12 +212,16 @@ private struct FolhaHorario: View {
 /// "Sobre o Teo": explicação curta do que ele é e do que não é.
 private struct FolhaSobreOTeo: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var mostrarTeste = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Teo(pose: .rostoNeutro, tamanho: 64)
+                    MiniaturaTeo(pose: .rostoNeutro, tamanho: 64, fundo: .iaSuperficie)
+                        #if DEBUG
+                        .simultaneousGesture(LongPressGesture(minimumDuration: 10).onEnded { _ in mostrarTeste = true })
+                        #endif
                     Text("O Teo é uma IA que roda no seu iPhone, com o Apple Intelligence. O que você pergunta não sai do aparelho, e a conversa não fica guardada.")
                     Text("Ele te ajuda a entender a leitura e mostra a referência quando usa um versículo.")
                     Text("Ele pode errar. Não fala por Deus nem substitui sua igreja: pra dúvida maior, conversa com a sua liderança.")
@@ -238,6 +242,7 @@ private struct FolhaSobreOTeo: View {
             }
         }
         .presentationDetents([.medium])
+        .sheet(isPresented: $mostrarTeste) { ContentView() }
     }
 }
 

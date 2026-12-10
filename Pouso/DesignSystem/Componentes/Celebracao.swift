@@ -6,19 +6,7 @@ struct Celebracao<Conteudo: View>: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            GeometryReader { geo in
-                let largura = geo.size.width
-                ForEach([0.12, 0.5, 0.88], id: \.self) { x in
-                    Feixe()
-                        .fill(.luz)
-                        .frame(width: largura * 0.36, height: geo.size.height)
-                        .position(x: largura * x, y: geo.size.height / 2)
-                }
-            }
-            Ellipse()
-                .fill(.luz)
-                .frame(height: 40)
-                .padding(.horizontal, 40)
+            Palco()
             conteudo
                 .padding(.bottom, 16)
             Confete()
@@ -27,16 +15,46 @@ struct Celebracao<Conteudo: View>: View {
     }
 }
 
-/// Um feixe: estreito em cima, largo embaixo.
-private struct Feixe: Shape {
-    func path(in rect: CGRect) -> Path {
-        Path { p in
-            p.move(to: CGPoint(x: rect.midX - rect.width * 0.12, y: rect.minY))
-            p.addLine(to: CGPoint(x: rect.midX + rect.width * 0.12, y: rect.minY))
-            p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-            p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-            p.closeSubpath()
+/// O palco do Figma (340 × 328): três refletores no alto com os feixes virados pro centro e o chão iluminado.
+private struct Palco: View {
+    private static let largura: CGFloat = 340
+    private static let altura: CGFloat = 328.417
+
+    /// Feixes: topo (x inicial, x final) em y = 14 e base (x inicial, x final) em y = 308.4.
+    private static let feixes: [(topo: (CGFloat, CGFloat), base: (CGFloat, CGFloat))] = [
+        ((0, 40), (100, 210)), ((154, 186), (90, 250)), ((300, 340), (130, 240)),
+    ]
+    private static let refletores: [CGFloat] = [7, 157, 307]
+
+    var body: some View {
+        GeometryReader { geo in
+            let sx = geo.size.width / Self.largura
+            let sy = geo.size.height / Self.altura
+            ZStack(alignment: .topLeading) {
+                ForEach(Self.feixes.indices, id: \.self) { i in
+                    let f = Self.feixes[i]
+                    Path { p in
+                        p.move(to: CGPoint(x: f.topo.0 * sx, y: 14 * sy))
+                        p.addLine(to: CGPoint(x: f.topo.1 * sx, y: 14 * sy))
+                        p.addLine(to: CGPoint(x: f.base.1 * sx, y: 308.417 * sy))
+                        p.addLine(to: CGPoint(x: f.base.0 * sx, y: 308.417 * sy))
+                        p.closeSubpath()
+                    }
+                    .fill(.luz)
+                }
+                Ellipse()
+                    .fill(.luz)
+                    .frame(width: 280 * sx, height: 46 * sy)
+                    .offset(x: 30 * sx, y: 282.417 * sy)
+                ForEach(Self.refletores, id: \.self) { x in
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(.base)
+                        .frame(width: 26 * sx, height: 18 * sy)
+                        .offset(x: x * sx)
+                }
+            }
         }
+        .accessibilityHidden(true)
     }
 }
 

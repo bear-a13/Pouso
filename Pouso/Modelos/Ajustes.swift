@@ -19,6 +19,8 @@ final class Ajustes {
     var lembreteAtivo: Bool { didSet { defaults.set(lembreteAtivo, forKey: "lembreteAtivo") } }
     /// "Lembrete 10 min antes" (E3): o lembrete chega 10 min antes do horário, em vez de no horário.
     var lembreteAntes: Bool { didSet { defaults.set(lembreteAntes, forKey: "lembreteAntes") } }
+    /// Versículo do dia (notificação ao meio-dia). Desligado até a pessoa ligar nos Ajustes.
+    var versiculoDoDia: Bool { didSet { defaults.set(versiculoDoDia, forKey: "versiculoDoDia") } }
     var onboardingConcluido: Bool { didSet { defaults.set(onboardingConcluido, forKey: "onboardingConcluido") } }
 
 
@@ -53,6 +55,7 @@ final class Ajustes {
         dias = Set(d.array(forKey: "dias") as? [Int] ?? Array(1...7))
         lembreteAtivo = d.bool(forKey: "lembreteAtivo")
         lembreteAntes = d.bool(forKey: "lembreteAntes")
+        versiculoDoDia = d.bool(forKey: "versiculoDoDia")
         onboardingConcluido = d.bool(forKey: "onboardingConcluido")
         capituloAtual = d.object(forKey: "capituloAtual") as? Int ?? 1
         capitulosPorDia = d.object(forKey: "capitulosPorDia") as? Int ?? 1
@@ -61,7 +64,7 @@ final class Ajustes {
         fundoLeitura = d.string(forKey: "fundoLeitura").flatMap(FundoLeitura.init) ?? .sistema
         mostrarNumeros = d.object(forKey: "mostrarNumeros") as? Bool ?? true
         teoNaLeitura = d.object(forKey: "teoNaLeitura") as? Bool ?? true
-        versaoBiblia = d.string(forKey: "versaoBiblia") ?? "almeida"
+        versaoBiblia = d.string(forKey: "versaoBiblia") ?? "livre"
     }
 
     // "7:00"

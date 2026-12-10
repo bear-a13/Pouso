@@ -50,7 +50,7 @@ struct TelaOQueFicou: View {
                         .background(.card, in: .circle)
                     Text("Teo: “Sem pressão, escreve do seu jeito.”")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.iaTexto)
+                        .foregroundStyle(.iaTextoPequeno)
                 }
             }
             .foregroundStyle(.texto)

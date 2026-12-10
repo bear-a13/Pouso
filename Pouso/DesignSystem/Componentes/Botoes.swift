@@ -37,6 +37,9 @@ private struct BotaoCapsula: View {
         configuration.label
             .font(.botao)
             .foregroundStyle(texto)
+            // Respiro pro texto grande em 2 linhas; no tamanho normal a altura continua a do Figma.
+            .padding(.vertical, 10)
+            .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: altura)
             .background(fundo, in: raio.map { AnyShape(.rect(cornerRadius: $0)) } ?? AnyShape(.capsule))
             .opacity(habilitado ? (configuration.isPressed ? 0.8 : 1) : 0.4)
@@ -51,6 +54,28 @@ extension ButtonStyle where Self == BotaoPrincipal {
 extension ButtonStyle where Self == BotaoSecundario {
     static var secundario: BotaoSecundario { .init() }
     static func secundario(altura: CGFloat, raio: CGFloat) -> BotaoSecundario { .init(altura: altura, raio: raio) }
+}
+
+/// Botão redondo de 32 (fechar, + e −). O toque vale 44 × 44, o mínimo do iOS; o visual e o layout continuam em 32.
+struct BotaoRedondo: View {
+    let simbolo: String
+    let rotulo: String
+    let acao: () -> Void
+
+    var body: some View {
+        Button(action: acao) {
+            Image(systemName: simbolo)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.texto)
+                .frame(width: 32, height: 32)
+                .background(.fundo, in: .circle)
+                .padding(6)
+                .contentShape(.rect)
+                .padding(-6)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(rotulo)
+    }
 }
 
 #Preview {

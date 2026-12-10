@@ -10,7 +10,7 @@ struct VersaoBiblia: View {
                            subtitulo: "Almeida ou Bíblia Livre. As outras chegam quando a licença sair.")
 
             VStack(spacing: 0) {
-                versao(.almeida, detalhe: "português · domínio público")
+                versao(.almeida, detalhe: "português · domínio público · ortografia atualizada")
                 divisoria
                 versao(.livre, detalhe: "português atual · uso livre com crédito")
                 divisoria
@@ -28,13 +28,17 @@ struct VersaoBiblia: View {
         .foregroundStyle(.texto)
         .padding(.horizontal, 20)
         .padding(.top, 20)
+        .rolaSeNaoCouber()
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(450)])
+        .detentes([.height(450)])
         .presentationBackground(.card)
     }
 
     private func versao(_ versao: Biblia.Versao, detalhe: String) -> some View {
-        Button { ajustes.versaoBiblia = versao.rawValue } label: {
+        Button {
+            ajustes.versaoBiblia = versao.rawValue
+            Notificacoes.reagendar() // o versículo do dia vem na versão escolhida
+        } label: {
             Linha(nome: versao.nome, detalhe: detalhe,
                   estado: ajustes.versaoBiblia == versao.rawValue ? .escolhida : .disponivel)
         }

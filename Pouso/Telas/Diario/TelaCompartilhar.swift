@@ -121,7 +121,7 @@ struct CardStory: View {
                     .font(.system(size: 10, weight: .bold))
                     .tracking(0.6)
                     .textCase(.uppercase)
-                    .foregroundStyle(.hojeTexto)
+                    .foregroundStyle(.hojeTextoPequeno)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(.sobreCor, in: .capsule)

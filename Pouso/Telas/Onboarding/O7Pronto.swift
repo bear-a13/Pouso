@@ -31,7 +31,7 @@ struct O7Pronto: View {
                     .foregroundStyle(.texto2)
             }
 
-            HStack(spacing: 14) {
+            LinhaAdaptavel(espaco: 14) {
                 CardConquista(rotulo: "Horário", icone: "calendar", numero: ajustes.horarioTexto,
                               unidade: ajustes.diasTexto, cor: .atos, miolo: .atosClaro, tinta: .atos7)
                 CardConquista(rotulo: "Em pausa", icone: "lock.fill", numero: "\(totalDeApps)",
@@ -58,7 +58,6 @@ struct O7Pronto: View {
         Pausa.selecao.applicationTokens.count + Pausa.selecao.categoryTokens.count
     }
 
-    /// "Hoje", "Amanhã" ou "No seu próximo dia", conforme o horário e os dias escolhidos.
     private var quando: String {
         let calendario = Calendar.current
         let agora = Date.now

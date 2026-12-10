@@ -31,6 +31,15 @@ enum Pausa {
     /// Quantos minutos a pessoa pediu no último "um tempo" (15, 30 ou 60).
     static var umTempoMinutos: Int { AppGroup.defaults.integer(forKey: chaveUmTempoMinutos) }
 
+    /// false depois que o "um tempo" foi cancelado (leitura feita ou horário trocado).
+    static var temUmTempo: Bool { AppGroup.defaults.object(forKey: chaveUmTempoAte) != nil }
+
+    /// Esquece o "um tempo" em andamento e o aviso do fim dele.
+    static func esquecerUmTempo() {
+        AppGroup.defaults.removeObject(forKey: chaveUmTempoAte)
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [avisoFimDoTempo])
+    }
+
     static func comecarUmTempo(minutos: Int, ate fim: Date) {
         AppGroup.defaults.set(fim, forKey: chaveUmTempoAte)
         AppGroup.defaults.set(minutos, forKey: chaveUmTempoMinutos)
@@ -65,17 +74,54 @@ enum Pausa {
     static func desligar() {
         store.clearAllSettings()
     }
+
+    // MARK: Horário
+
+    /// Último horário que dá pra escolher (23:44): a Apple exige 15 minutos até o fim do dia (23:59).
+    static let ultimoMinutoDoDia = 23 * 60 + 44
+
+    /// true se `agora` está entre o horário do pouso e o fim de um dia de leitura.
+    /// Para um minuto antes das 23:59: se o iOS avisar o fim do dia um pouco cedo, a pausa sai mesmo assim.
+    static func noHorario(_ agora: Date = .now, calendario: Calendar = .current) -> Bool {
+        let d = AppGroup.defaults
+        return noHorario(agora, hora: d.object(forKey: "hora") as? Int ?? 7, minuto: d.object(forKey: "minuto") as? Int ?? 0,
+                         dias: Set(d.array(forKey: "dias") as? [Int] ?? Array(1...7)), calendario: calendario)
+    }
+
+    static func noHorario(_ agora: Date, hora: Int, minuto: Int, dias: Set<Int>, calendario: Calendar) -> Bool {
+        let partes = calendario.dateComponents([.weekday, .hour, .minute], from: agora)
+        let minutos = (partes.hour ?? 0) * 60 + (partes.minute ?? 0)
+        let inicio = min(hora * 60 + minuto, ultimoMinutoDoDia)
+        return dias.contains(partes.weekday ?? 0) && minutos >= inicio && minutos < 23 * 60 + 58
+    }
+
+    // MARK: Textos do bloqueio
+
+    /// A próxima leitura a fazer ("João 4") e o tempo dela ("São só 5 minutos."), gravados pelo app.
+    /// A tela de bloqueio e as notificações das extensões não leem a Bíblia: só isto.
+    static var leitura: String? { AppGroup.defaults.string(forKey: "pausaLeitura") }
+    static var tempoDaLeitura: String? { AppGroup.defaults.string(forKey: "pausaTempo") }
+
+    static func guardarLeitura(_ leitura: String, tempo: String) {
+        AppGroup.defaults.set(leitura, forKey: "pausaLeitura")
+        AppGroup.defaults.set(tempo, forKey: "pausaTempo")
+    }
+
     /// true se o "Terminei a leitura" foi tocado hoje.
     static var leituraFeitaHoje: Bool {
         guard let data = AppGroup.defaults.object(forKey: chaveLeitura) as? Date else { return false }
         return Calendar.current.isDateInToday(data)
     }
 
+    /// Quando o "Terminei a leitura" foi tocado pela última vez.
+    static var ultimaLeitura: Date? {
+        AppGroup.defaults.object(forKey: chaveLeitura) as? Date
+    }
+
     static func terminarLeitura() {
         AppGroup.defaults.set(Date(), forKey: chaveLeitura)
-        AppGroup.defaults.removeObject(forKey: chaveUmTempoAte)
+        esquecerUmTempo()
         desligar()
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [avisoFimDoTempo])
     }
 
     /// Só pra teste: esquece que a leitura de hoje foi feita.

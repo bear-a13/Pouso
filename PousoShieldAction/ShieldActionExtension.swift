@@ -16,7 +16,7 @@ class ShieldActionExtension: ShieldActionDelegate {
     private func responder(_ action: ShieldAction, _ completionHandler: @escaping (ShieldActionResponse) -> Void) {
         switch action {
         case .primaryButtonPressed:
-            notificar(titulo: "Hora do pouso", corpo: "Toca aqui pra abrir a leitura. Os apps voltam depois.",
+            notificar(titulo: "Hora do pouso", corpo: "Toca aqui pra abrir \(Pausa.leitura ?? "a leitura"). Os apps voltam depois.",
                       destino: "leitura", completionHandler)
         case .secondaryButtonPressed:
             notificar(titulo: "Precisa de um tempo?", corpo: "Toca aqui pra escolher quanto tempo.",

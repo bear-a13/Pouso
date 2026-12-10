@@ -1,0 +1,2495 @@
+{
+ "versao": 1,
+ "livros": [
+  {
+   "codigo": "PSA",
+   "capitulos": [
+    {
+     "capitulo": 1,
+     "titulo": "Os dois caminhos",
+     "tituloCurto": "Os dois caminhos",
+     "teo": "O livro de orações da Bíblia começa falando de caminho, não de oração. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã começam os Salmos, com uma árvore perto da água.",
+     "notaTeo": "Árvore não dá fruto na pressa. Dá no seu tempo, perto da água.",
+     "perguntas": [
+      "O que são os Salmos?",
+      "O que é meditar na lei?",
+      "Por que a árvore e a palha?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Os Salmos são 150 orações e canções do povo de Israel, escritas ao longo de séculos.",
+       "O Salmo 1 é a porta de entrada: dois caminhos, o do justo e o do ímpio.",
+       "Quem medita na palavra é como árvore junto à água; o ímpio é palha que o vento leva."
+      ],
+      "referencia": "Salmos 1.1–6"
+     },
+     "destaque": {
+      "versiculo": 3,
+      "almeida": "Pois será como a árvore plantada junto a ribeiros de águas, que dá o seu fruto no seu tempo; as suas folhas não cairão, e tudo quanto fizer prosperará.",
+      "livre": "Porque será como a árvore, plantada junto a ribeiros de águas, que dá fruto a seu tempo, e suas folhas não caem; e tudo quanto fizer prosperará."
+     }
+    },
+    {
+     "capitulo": 2,
+     "titulo": "O rei de Deus",
+     "tituloCurto": "O rei de Deus",
+     "teo": "Os reis da terra se juntam contra Deus, e Deus... ri. Bem diferente do que a gente imagina.",
+     "teoAmanha": "Mandou bem! Amanhã tem reis da terra se agitando à toa.",
+     "notaTeo": "Tanta agitação no mundo, e Deus segue no controle. Dá pra descansar nisso.",
+     "perguntas": [
+      "Quem é o “ungido” do salmo?",
+      "Por que esse salmo aparece no Novo Testamento?",
+      "O que é “beijar o Filho”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "É um salmo de coroação: Deus estabelece seu rei em Sião.",
+       "Os cristãos leram esse salmo apontando pra Jesus, o Filho.",
+       "O fim convida a se refugiar nele: bem-aventurados os que confiam."
+      ],
+      "referencia": "Salmos 2.1–12"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "Pede-me, e eu te darei as nações por herança, e os fins da terra por tua possessão.",
+      "livre": "Pede-me, e te darei as nações por herança, e os confins da terra por posse."
+     }
+    },
+    {
+     "capitulo": 3,
+     "titulo": "Um escudo pra mim",
+     "tituloCurto": "Um escudo pra mim",
+     "teo": "Davi escreveu isso fugindo do próprio filho. E mesmo assim dormiu.",
+     "teoAmanha": "Mandou bem! Amanhã Davi foge do filho e ainda assim consegue dormir.",
+     "notaTeo": "Muita gente contra, e Davi deitou e dormiu. Paz não é falta de problema.",
+     "perguntas": [
+      "Quem era Absalão?",
+      "O que significa “Selá”?",
+      "Como Davi conseguiu dormir?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O título conta: Davi fugia de Absalão, seu filho, que tomou o trono.",
+       "“Selá” aparece muitas vezes nos Salmos, talvez uma pausa na música.",
+       "Davi diz que se deitou, dormiu e acordou, porque o Senhor o sustentava."
+      ],
+      "referencia": "Salmos 3.1–5"
+     },
+     "destaque": {
+      "versiculo": 3,
+      "almeida": "Porém tu, Senhor, és um escudo para mim, a minha glória, e o que exalta a minha cabeça.",
+      "livre": "minha glória, e o que levanta minha cabeça."
+     }
+    },
+    {
+     "capitulo": 4,
+     "titulo": "Em paz me deito",
+     "tituloCurto": "Em paz me deito",
+     "teo": "É uma oração de antes de dormir. Lê de novo hoje à noite.",
+     "teoAmanha": "Mandou bem! Amanhã é uma oração de boa noite.",
+     "notaTeo": "Antes de dormir, falar com Deus e deixar o resto com ele.",
+     "perguntas": [
+      "Por que esse salmo é pra noite?",
+      "O que é “alegria maior que a do trigo e do vinho”?",
+      "O que é se irar sem pecar?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi pede que Deus responda e fala com quem o difama.",
+       "Ele aconselha: na cama, examine o coração e fique quieto.",
+       "A alegria que Deus dá é maior que a de uma colheita farta."
+      ],
+      "referencia": "Salmos 4.4–8"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "Em paz também me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança.",
+      "livre": "porque só tu, SENHOR, me fazes habitar seguro."
+     }
+    },
+    {
+     "capitulo": 5,
+     "titulo": "Pela manhã",
+     "tituloCurto": "Pela manhã",
+     "teo": "Ontem foi oração da noite, hoje é da manhã. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã é uma oração da manhã.",
+     "notaTeo": "Começar o dia falando com Deus e esperando a resposta. Bom jeito de começar.",
+     "perguntas": [
+      "Por que orar de manhã?",
+      "O que é “vigiar” aqui?",
+      "Por que Davi fala dos inimigos?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi ora de manhã e espera, atento à resposta.",
+       "Ele contrasta quem mente e engana com quem se refugia em Deus.",
+       "O salmo termina com alegria: Deus cerca o justo como um escudo."
+      ],
+      "referencia": "Salmos 5.1–3, 11–12"
+     },
+     "destaque": {
+      "versiculo": 3,
+      "almeida": "Pela manhã ouvirás a minha voz, ó Senhor; pela manhã me apresentarei a ti, e vigiarei.",
+      "livre": "SENHOR, pela manhã ouves minha voz; pela manhã me apresento a ti, e fico vigiando."
+     }
+    },
+    {
+     "capitulo": 6,
+     "titulo": "Cansado de chorar",
+     "tituloCurto": "Cansado de chorar",
+     "teo": "Davi diz que molhou a cama de tanto chorar. A Bíblia não esconde tristeza.",
+     "teoAmanha": "Mandou bem! Amanhã é um salmo de quem está cansado de chorar.",
+     "notaTeo": "Davi levou a tristeza inteira pra Deus. E no fim disse: ele me ouviu.",
+     "perguntas": [
+      "Por que a Bíblia tem salmos tristes?",
+      "O que é um salmo de lamento?",
+      "O que mudou no fim do salmo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "É um lamento: Davi está doente, abatido e sem forças.",
+       "Ele chora a noite toda e pede que Deus tenha misericórdia.",
+       "No fim, muda o tom: o Senhor ouviu o meu choro."
+      ],
+      "referencia": "Salmos 6.2–9"
+     },
+     "destaque": {
+      "versiculo": 9,
+      "almeida": "O Senhor já ouviu a minha súplica; o Senhor aceitará a minha oração.",
+      "livre": "O SENHOR ouviu minha súplica; o SENHOR aceita minha oração."
+     }
+    },
+    {
+     "capitulo": 7,
+     "titulo": "Deus é meu refúgio",
+     "tituloCurto": "Deus é meu refúgio",
+     "teo": "Davi pede que Deus examine o coração dele. Coragem pra pedir isso.",
+     "teoAmanha": "Mandou bem! Amanhã Davi pede justiça a Deus.",
+     "notaTeo": "Quando acusam a gente injustamente, dá pra deixar a defesa com Deus.",
+     "perguntas": [
+      "Quem era Cuxe, o benjamita?",
+      "O que é “Deus prova os corações”?",
+      "O que acontece com quem cava uma cova?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi é acusado e corre pra Deus como refúgio.",
+       "Ele pede que Deus julgue com justiça, inclusive a ele mesmo.",
+       "Quem cava uma cova cai nela: o mal volta pra quem faz."
+      ],
+      "referencia": "Salmos 7.1, 8–16"
+     },
+     "destaque": {
+      "versiculo": 10,
+      "almeida": "O meu escudo é de Deus, que salva os retos de coração.",
+      "livre": "Meu escudo está em Deus, que salva os corretos de coração."
+     }
+    },
+    {
+     "capitulo": 8,
+     "titulo": "Quem é o homem?",
+     "tituloCurto": "Quem é o homem?",
+     "teo": "Davi olhou pro céu à noite e se sentiu pequeno. E lembrado.",
+     "teoAmanha": "Mandou bem! Amanhã Davi olha as estrelas e se pergunta quem é o homem.",
+     "notaTeo": "Tão pequeno diante das estrelas, e Deus ainda lembra de você.",
+     "perguntas": [
+      "Por que Davi se sentiu pequeno?",
+      "O que é ser “pouco menor que os anjos”?",
+      "Por que Jesus citou esse salmo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi contempla a lua e as estrelas, obra dos dedos de Deus.",
+       "Mesmo assim, Deus coroou o ser humano de glória e honra.",
+       "O salmo começa e termina igual: quão admirável é o teu nome."
+      ],
+      "referencia": "Salmos 8.1–9"
+     },
+     "destaque": {
+      "versiculo": 4,
+      "almeida": "Que é o homem mortal para que te lembres dele?",
+      "livre": "que é o ser humano, para que te lembres dele?"
+     }
+    },
+    {
+     "capitulo": 9,
+     "titulo": "Nunca desamparou",
+     "tituloCurto": "Nunca desamparou",
+     "teo": "Davi diz que vai contar todas as maravilhas de Deus. Todas.",
+     "teoAmanha": "Mandou bem! Amanhã é um salmo de agradecimento.",
+     "notaTeo": "Quem conhece Deus de perto aprende a confiar. Ele não larga quem procura.",
+     "perguntas": [
+      "O que é um salmo acróstico?",
+      "Quem são os oprimidos aqui?",
+      "Por que Davi agradece antes de pedir?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Os Salmos 9 e 10 formam um acróstico: cada parte começa com uma letra hebraica.",
+       "Davi agradece porque Deus fez justiça e é refúgio pro oprimido.",
+       "Só depois de agradecer ele pede ajuda de novo."
+      ],
+      "referencia": "Salmos 9.1–10"
+     },
+     "destaque": {
+      "versiculo": 10,
+      "almeida": "porque tu, Senhor, nunca desamparaste aos que te buscam.",
+      "livre": "porque tu, SENHOR, não desamparas os que te buscam."
+     }
+    },
+    {
+     "capitulo": 10,
+     "titulo": "Deus ouve os humildes",
+     "tituloCurto": "Deus ouve os humildes",
+     "teo": "O salmo começa perguntando: Senhor, por que estás longe? Bem sincero.",
+     "teoAmanha": "Mandou bem! Amanhã alguém pergunta por que Deus parece longe.",
+     "notaTeo": "Às vezes Deus parece longe. O salmo não esconde isso, e termina dizendo: ele ouve.",
+     "perguntas": [
+      "Por que Deus parece longe às vezes?",
+      "Quem é o ímpio do salmo?",
+      "Quem são os órfãos e oprimidos?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O salmista reclama: o ímpio persegue o pobre e acha que Deus não vê.",
+       "Ele pede que Deus se levante e não esqueça dos humildes.",
+       "No fim, a confiança volta: Deus ouve e faz justiça ao órfão."
+      ],
+      "referencia": "Salmos 10.1–2, 12–18"
+     },
+     "destaque": {
+      "versiculo": 17,
+      "almeida": "Senhor, tu ouviste os desejos dos mansos; confortarás os seus corações;",
+      "livre": "SENHOR, tu ouves o desejo dos mansos;"
+     }
+    },
+    {
+     "capitulo": 11,
+     "titulo": "No Senhor confio",
+     "tituloCurto": "No Senhor confio",
+     "teo": "Mandaram Davi fugir pro monte como um passarinho. Olha quem falando, né?",
+     "teoAmanha": "Mandou bem! Amanhã mandam Davi fugir que nem passarinho.",
+     "notaTeo": "Quando tudo balança, Davi não fugiu. Ficou firme em quem não balança.",
+     "perguntas": [
+      "Por que mandaram Davi fugir?",
+      "O que são os “fundamentos”?",
+      "O que é ver a face de Deus?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Conselheiros dizem a Davi pra fugir, porque os fundamentos estão ruindo.",
+       "Davi responde que o Senhor está no seu santo templo e vê tudo.",
+       "Quem é reto verá a face de Deus."
+      ],
+      "referencia": "Salmos 11.1–7"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "No Senhor confio; como dizeis à minha alma: Foge para a vossa montanha como passaro?",
+      "livre": "como vós dizeis à minha alma: Foge para tua montanha, como um pássaro?"
+     }
+    },
+    {
+     "capitulo": 12,
+     "titulo": "Palavras puras",
+     "tituloCurto": "Palavras puras",
+     "teo": "O salmo reclama de lábios bajuladores e línguas que mentem. Bem atual.",
+     "teoAmanha": "Mandou bem! Amanhã o salmo fala de palavras: as nossas e as de Deus.",
+     "notaTeo": "Tanta palavra vazia por aí. As de Deus são como prata limpa, sete vezes.",
+     "perguntas": [
+      "O que é prata refinada sete vezes?",
+      "Por que o salmo fala tanto de palavras?",
+      "O que é “lábios lisonjeiros”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O salmista sente que não há mais gente fiel, só mentira e bajulação.",
+       "Deus responde que vai se levantar pelos oprimidos.",
+       "As palavras de Deus são puras como prata refinada sete vezes."
+      ],
+      "referencia": "Salmos 12.1–6"
+     },
+     "destaque": {
+      "versiculo": 6,
+      "almeida": "As palavras do Senhor são palavras puras, como prata refinada em fornalha de barro, purificada sete vezes.",
+      "livre": "As palavras do SENHOR são palavras puras; prata refinada em forno de barro, purificada sete vezes."
+     }
+    },
+    {
+     "capitulo": 13,
+     "titulo": "Até quando?",
+     "tituloCurto": "Até quando?",
+     "teo": "“Até quando?” aparece quatro vezes no começo. Depois o salmo vira.",
+     "teoAmanha": "Mandou bem! Amanhã é um salmo de quem pergunta: até quando?",
+     "notaTeo": "Seis versículos: começa em “até quando” e termina cantando. Às vezes a virada é curta.",
+     "perguntas": [
+      "Por que Davi pergunta “até quando”?",
+      "O que é “alumia os meus olhos”?",
+      "O que fez o salmo mudar de tom?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi sente que Deus o esqueceu e repete: até quando?",
+       "Ele pede que Deus ilumine seus olhos, pra não dormir o sono da morte.",
+       "No fim, escolhe confiar e cantar, porque Deus foi bom com ele."
+      ],
+      "referencia": "Salmos 13.1–6"
+     },
+     "destaque": {
+      "versiculo": 5,
+      "almeida": "Mas eu confio na tua benignidade: na tua salvação se alegrará o meu coração.",
+      "livre": "Mas eu confio em tua leal bondade; meu coração se alegrará em tua salvação."
+     }
+    },
+    {
+     "capitulo": 14,
+     "titulo": "Deus olha do céu",
+     "tituloCurto": "Deus olha do céu",
+     "teo": "Diz o tolo no coração: não há Deus. O salmo começa forte.",
+     "teoAmanha": "Mandou bem! Amanhã Deus olha do céu procurando quem o busca.",
+     "notaTeo": "Deus procura quem procura ele. Hoje, você está nessa lista.",
+     "perguntas": [
+      "Quem é o “néscio” do salmo?",
+      "Por que Paulo citou esse salmo?",
+      "O que é Sião?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O néscio é quem vive como se Deus não existisse.",
+       "Paulo usa esse salmo em Romanos pra dizer que ninguém é justo sozinho.",
+       "O fim espera a salvação vinda de Sião, o monte de Jerusalém."
+      ],
+      "referencia": "Salmos 14.1–7"
+     },
+     "destaque": {
+      "versiculo": 2,
+      "almeida": "O Senhor olhou desde os céus para os filhos dos homens, para ver se havia algum que tivesse entendimento e buscasse a Deus.",
+      "livre": "O SENHOR olha desde os céus para os filhos dos homens, para ver se há alguém com entendimento, que busque a Deus."
+     }
+    },
+    {
+     "capitulo": 15,
+     "titulo": "Quem morará contigo?",
+     "tituloCurto": "Quem morará contigo?",
+     "teo": "A resposta pra pergunta é uma lista bem prática: falar verdade, não fofocar, cumprir a palavra.",
+     "teoAmanha": "Mandou bem! Amanhã Davi pergunta quem pode morar com Deus.",
+     "notaTeo": "Andar com Deus aparece nas coisas pequenas: na língua, na palavra dada, no dinheiro.",
+     "perguntas": [
+      "O que era o tabernáculo?",
+      "Por que fala de juros?",
+      "O que é “jurar com dano e não mudar”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O tabernáculo era a tenda onde Deus habitava no meio do povo.",
+       "O salmo responde com atitudes: verdade, respeito ao próximo, honestidade.",
+       "Quem vive assim nunca será abalado."
+      ],
+      "referencia": "Salmos 15.1–5"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "Senhor, quem habitará no teu tabernaculo? quem morará no teu santo monte?",
+      "livre": "Quem habitará em teu santo monte?"
+     }
+    },
+    {
+     "capitulo": 16,
+     "titulo": "Fartura de alegria",
+     "tituloCurto": "Fartura de alegria",
+     "teo": "Pedro citou esse salmo no Pentecostes, falando da ressurreição. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã é um salmo sobre a alegria de estar com Deus.",
+     "notaTeo": "Davi disse que a parte dele era Deus. E achou que era uma herança linda.",
+     "perguntas": [
+      "O que é “as linhas caem em lugares deliciosos”?",
+      "Por que Pedro citou esse salmo?",
+      "O que é a vereda da vida?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi diz que Deus é a sua porção, a parte que lhe coube na herança.",
+       "Ele confia que Deus não vai deixá-lo na morte.",
+       "Em Atos 2, Pedro lê isso apontando pra ressurreição de Jesus."
+      ],
+      "referencia": "Salmos 16.5–11"
+     },
+     "destaque": {
+      "versiculo": 11,
+      "almeida": "na tua presença há fartura de alegrias; à tua mão direita há delicias perpetuamente.",
+      "livre": "em tua presença há fartura de alegrias; delícias estão à tua direita para sempre."
+     }
+    },
+    {
+     "capitulo": 17,
+     "titulo": "Menina dos olhos",
+     "tituloCurto": "Menina dos olhos",
+     "teo": "Debaixo da sombra das asas. Esse eu gosto, por motivos óbvios.",
+     "teoAmanha": "Mandou bem! Amanhã Davi pede pra ser guardado como a menina dos olhos.",
+     "notaTeo": "Você é guardado como a parte mais protegida do olho. Cuidado assim.",
+     "perguntas": [
+      "O que é a “menina do olho”?",
+      "Por que a imagem das asas?",
+      "O que é “satisfeito com a tua semelhança”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi pede que Deus ouça sua causa justa e examine seu coração.",
+       "Ele pede proteção como a pupila do olho, que a gente protege por instinto.",
+       "No fim, ele diz que vai acordar satisfeito vendo o rosto de Deus."
+      ],
+      "referencia": "Salmos 17.1–8, 15"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "Guarda-me como à menina do olho, esconde-me debaixo da sombra das tuas asas,",
+      "livre": "Guarda-me como a pupila do olho;"
+     }
+    },
+    {
+     "capitulo": 18,
+     "titulo": "Meu rochedo",
+     "tituloCurto": "Meu rochedo",
+     "teo": "Davi cantou esse depois de escapar de Saul. Conta quantos nomes ele dá pra Deus no versículo 2.",
+     "teoAmanha": "Mandou bem! Amanhã Davi canta depois de escapar de Saul.",
+     "notaTeo": "Rochedo, fortaleza, escudo. Davi gastou palavras porque Deus foi tudo isso pra ele.",
+     "perguntas": [
+      "Quando Davi escreveu esse salmo?",
+      "Por que tantas imagens de força?",
+      "O que é “saltar uma muralha”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O título diz que Davi cantou no dia em que Deus o livrou de Saul e dos inimigos.",
+       "Ele descreve Deus descendo com trovão e tirando ele das águas.",
+       "É um dos salmos mais longos, quase igual a 2 Samuel 22."
+      ],
+      "referencia": "Salmos 18.1–6, 16–19"
+     },
+     "destaque": {
+      "versiculo": 2,
+      "almeida": "O Senhor é o meu rochedo, e o meu lugar forte e o meu libertador; o meu Deus, a minha fortaleza, em quem confio, o meu escudo, a força da minha salvação, e o meu alto refugio.",
+      "livre": "meu escudo, a força de minha salvação, meu alto refúgio."
+     }
+    },
+    {
+     "capitulo": 19,
+     "titulo": "Os céus contam",
+     "tituloCurto": "Os céus contam",
+     "teo": "Metade do salmo fala do céu, metade da palavra de Deus. As duas falam dele.",
+     "teoAmanha": "Mandou bem! Amanhã o salmo começa olhando pro céu.",
+     "notaTeo": "O céu fala sem palavras. A Bíblia fala com palavras. Deus não fica em silêncio.",
+     "perguntas": [
+      "Como o céu “fala”?",
+      "Por que comparar a lei com mel?",
+      "O que são “erros ocultos”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O céu e o sol anunciam a glória de Deus sem dizer nada.",
+       "Depois, o salmo elogia a lei do Senhor: perfeita, doce, que alegra o coração.",
+       "Termina com uma oração famosa: sejam agradáveis as palavras da minha boca."
+      ],
+      "referencia": "Salmos 19.1–6, 7–14"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "Os céus declararam a glória de Deus e o firmamento anuncia a obra das suas mãos.",
+      "livre": "Os céus declaram a glória de Deus; e o firmamento anuncia a obra de suas mãos."
+     }
+    },
+    {
+     "capitulo": 20,
+     "titulo": "Carros e cavalos",
+     "tituloCurto": "Carros e cavalos",
+     "teo": "Esse é uma oração pelo rei antes da batalha. O povo orando junto.",
+     "teoAmanha": "Mandou bem! Amanhã o povo ora pelo rei antes da batalha.",
+     "notaTeo": "Cada um confia em alguma coisa. O salmo convida a confiar no nome de Deus.",
+     "perguntas": [
+      "Por que carros e cavalos?",
+      "Quem orava esse salmo?",
+      "O que é “o Senhor te ouça no dia da angústia”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O povo abençoa o rei antes de uma guerra.",
+       "Carros e cavalos eram a melhor tecnologia militar da época.",
+       "O povo diz que confia em Deus, não na força do exército."
+      ],
+      "referencia": "Salmos 20.1–9"
+     },
+     "destaque": {
+      "versiculo": 7,
+      "almeida": "Uns confiam em carros e outros em cavalos, mas nós faremos menção do nome do Senhor nosso Deus.",
+      "livre": "porém nós invocamos o nome do SENHOR, nosso Deus."
+     }
+    },
+    {
+     "capitulo": 21,
+     "titulo": "O rei se alegra",
+     "tituloCurto": "O rei se alegra",
+     "teo": "Ontem o povo orou pelo rei. Hoje agradece pela vitória. Repara na sequência.",
+     "teoAmanha": "Mandou bem! Amanhã o rei agradece pela vitória.",
+     "notaTeo": "Depois do pedido, a gratidão. Lembrar de agradecer quando a oração é respondida.",
+     "perguntas": [
+      "Por que o salmo 21 é par do 20?",
+      "O que o rei pediu?",
+      "O que é “coroa de ouro fino”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O salmo 20 pede a vitória, o 21 agradece por ela.",
+       "O rei pediu vida, e Deus deu longos dias.",
+       "O povo celebra que o rei confia no Senhor."
+      ],
+      "referencia": "Salmos 21.1–7"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "O rei se alegra em tua força, Senhor; e na tua salvação grandemente se regozija.",
+      "livre": "SENHOR, o rei se alegra em tua força, e grandemente jubila em tua salvação."
+     }
+    },
+    {
+     "capitulo": 22,
+     "titulo": "Por que me desamparaste?",
+     "tituloCurto": "Por que me desamparaste?",
+     "teo": "Jesus gritou o começo desse salmo na cruz. Lê sabendo disso.",
+     "teoAmanha": "Mandou bem! Amanhã é o salmo que Jesus citou na cruz.",
+     "notaTeo": "Começa no abandono e termina no louvor. Jesus conhecia o salmo inteiro.",
+     "perguntas": [
+      "Por que Jesus citou esse salmo?",
+      "O que é “repartem as minhas vestes”?",
+      "Como o salmo termina?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi se sente abandonado por Deus e cercado de inimigos.",
+       "Detalhes como as vestes repartidas e as mãos e os pés aparecem na crucificação.",
+       "O fim é de vitória: todos os confins da terra vão se voltar pro Senhor."
+      ],
+      "referencia": "Salmos 22.1, 16–18, 27"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "Meu Deus, meu Deus, porque me desamparaste?",
+      "livre": "Meu Deus, meu Deus, por que me desamparaste?"
+     }
+    },
+    {
+     "capitulo": 23,
+     "titulo": "O Senhor é meu pastor",
+     "tituloCurto": "O Senhor é meu pastor",
+     "teo": "Depois do salmo da cruz vem o do pastor. Não é por acaso.",
+     "teoAmanha": "Mandou bem! Amanhã é o salmo mais conhecido de todos.",
+     "notaTeo": "Até no vale da sombra da morte, ele está junto. Não é passeio, é companhia.",
+     "perguntas": [
+      "Por que Deus é chamado de pastor?",
+      "O que são a vara e o cajado?",
+      "O que é “unges a minha cabeça com óleo”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi foi pastor antes de ser rei. Ele sabia como é cuidar de ovelha.",
+       "A vara protegia dos predadores; o cajado guiava e puxava a ovelha.",
+       "Ungir com óleo era como receber um convidado de honra."
+      ],
+      "referencia": "Salmos 23.1–6"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "O Senhor é o meu pastor, nada me faltará.",
+      "livre": "O SENHOR é meu pastor, nada me faltará."
+     }
+    },
+    {
+     "capitulo": 24,
+     "titulo": "Do Senhor é a terra",
+     "tituloCurto": "Do Senhor é a terra",
+     "teo": "No final, os portões são mandados levantar a cabeça. Que imagem.",
+     "teoAmanha": "Mandou bem! Amanhã os portões se abrem pro Rei da glória.",
+     "notaTeo": "Tudo é de Deus, inclusive você. E ele quer entrar.",
+     "perguntas": [
+      "Quando esse salmo era cantado?",
+      "O que é “mãos limpas e coração puro”?",
+      "Quem é o Rei da glória?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Talvez fosse cantado na entrada da arca em Jerusalém.",
+       "Quem pode subir ao monte do Senhor? Quem tem mãos limpas e coração puro.",
+       "Os portões se abrem e entra o Rei da glória, o Senhor dos exércitos."
+      ],
+      "referencia": "Salmos 24.1–10"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "Do Senhor é a terra e a sua plenitude, o mundo e aqueles que nele habitam.",
+      "livre": "Do SENHOR é a terra e sua plenitude; o mundo, e os que nele habitam."
+     }
+    },
+    {
+     "capitulo": 25,
+     "titulo": "Ensina-me teus caminhos",
+     "tituloCurto": "Ensina-me teus caminhos",
+     "teo": "Davi pede pra Deus esquecer os pecados da juventude dele. Todo mundo tem alguns.",
+     "teoAmanha": "Mandou bem! Amanhã Davi pede pra Deus ensinar o caminho.",
+     "notaTeo": "Pedir direção é coisa de quem sabe que não sabe tudo. Davi pediu.",
+     "perguntas": [
+      "O que é “segredo do Senhor”?",
+      "Por que Davi fala dos pecados da mocidade?",
+      "O que é esperar em Deus?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Outro acróstico: cada verso começa com uma letra do alfabeto hebraico.",
+       "Davi pede direção, perdão e proteção.",
+       "Deus guia os humildes e mostra o caminho aos que o temem."
+      ],
+      "referencia": "Salmos 25.4–14"
+     },
+     "destaque": {
+      "versiculo": 4,
+      "almeida": "Faz-me saber os teus caminhos, Senhor; ensina-me as tuas veredas.",
+      "livre": "Faz-me conhecer teus caminhos, SENHOR; ensina-me tuas veredas."
+     }
+    },
+    {
+     "capitulo": 26,
+     "titulo": "Amo a tua casa",
+     "tituloCurto": "Amo a tua casa",
+     "teo": "Davi pede pra Deus examinar até o coração e os rins dele. Era assim que se falava de sentimentos.",
+     "teoAmanha": "Mandou bem! Amanhã Davi fala do amor pela casa de Deus.",
+     "notaTeo": "Davi gostava de estar onde Deus estava. Aqui, agora, também conta.",
+     "perguntas": [
+      "Por que os rins?",
+      "O que é “lavar as mãos na inocência”?",
+      "Por que Davi ama a casa de Deus?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi pede que Deus o examine e prove, porque quer andar com integridade.",
+       "Ele se afasta dos falsos e lava as mãos pra se aproximar do altar.",
+       "Os rins eram vistos como lugar das emoções mais fundas."
+      ],
+      "referencia": "Salmos 26.1–8"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "Senhor, eu tenho amado a habitação da tua casa e o lugar onde permanece a tua glória.",
+      "livre": "SENHOR, eu amo a morada de tua casa, e o lugar onde tua glória habita."
+     }
+    },
+    {
+     "capitulo": 27,
+     "titulo": "Minha luz",
+     "tituloCurto": "Minha luz",
+     "teo": "Davi diz que só quer uma coisa. Repara o que ele escolheu.",
+     "teoAmanha": "Mandou bem! Amanhã Davi pergunta: a quem temerei?",
+     "notaTeo": "De tudo, Davi pediu uma coisa: estar perto de Deus. Ele achou que bastava.",
+     "perguntas": [
+      "Qual é a “uma coisa” que Davi pediu?",
+      "O que é “contemplar a formosura do Senhor”?",
+      "O que é “espera no Senhor”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Mesmo com um exército contra, Davi diz que não vai temer.",
+       "Ele pede uma coisa só: morar na casa do Senhor.",
+       "O salmo termina com um conselho: espera no Senhor, anima-te."
+      ],
+      "referencia": "Salmos 27.1–4, 14"
+     },
+     "destaque": {
+      "versiculo": 1,
+      "almeida": "O Senhor é a minha luz e a minha salvação; a quem temerei?",
+      "livre": "O SENHOR é minha luz e minha salvação; a quem temerei?"
+     }
+    },
+    {
+     "capitulo": 28,
+     "titulo": "Minha força",
+     "tituloCurto": "Minha força",
+     "teo": "No começo Davi pede: não fiques calado. No meio ele diz: ele ouviu.",
+     "teoAmanha": "Mandou bem! Amanhã Davi pede pra Deus não ficar em silêncio.",
+     "notaTeo": "Davi pediu, foi ouvido e cantou. Vale lembrar do que Deus já respondeu.",
+     "perguntas": [
+      "Por que Davi tinha medo do silêncio de Deus?",
+      "O que é “levanto as mãos”?",
+      "Por que ele ora pelo povo no fim?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Davi clama pra Deus não ficar em silêncio.",
+       "No meio do salmo, ele bendiz: o Senhor ouviu a minha súplica.",
+       "No fim, ora pelo povo: salva e apascenta o teu povo."
+      ],
+      "referencia": "Salmos 28.1–2, 6–9"
+     },
+     "destaque": {
+      "versiculo": 7,
+      "almeida": "O Senhor é a minha força e o meu escudo; nele confiou o meu coração, e fui socorrido: pelo que o meu coração salta de prazer, e com o meu canto o louvarei.",
+      "livre": "e com meu canto o louvarei."
+     }
+    },
+    {
+     "capitulo": 29,
+     "titulo": "A voz do Senhor",
+     "tituloCurto": "A voz do Senhor",
+     "teo": "“A voz do Senhor” aparece sete vezes. É uma tempestade em forma de música.",
+     "teoAmanha": "Mandou bem! Amanhã tem trovão: a voz do Senhor sobre as águas.",
+     "notaTeo": "Depois do trovão, a última palavra é paz. Força e paz, juntas.",
+     "perguntas": [
+      "Por que a voz de Deus é como trovão?",
+      "Onde ficam o Líbano e Cades?",
+      "O que é o dilúvio aqui?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O salmo descreve uma tempestade vindo do mar e passando pela terra.",
+       "A voz do Senhor quebra cedros do Líbano e sacode o deserto de Cades.",
+       "Termina com o Senhor reinando e dando paz ao seu povo."
+      ],
+      "referencia": "Salmos 29.3–11"
+     },
+     "destaque": {
+      "versiculo": 11,
+      "almeida": "O Senhor dará força ao seu povo; o Senhor abençoará o seu povo com paz",
+      "livre": "O SENHOR dá força ao seu povo; o SENHOR abençoa seu povo com paz."
+     }
+    },
+    {
+     "capitulo": 30,
+     "titulo": "A alegria vem pela manhã",
+     "tituloCurto": "A alegria vem pela manhã",
+     "teo": "Último dia. Davi diz que Deus trocou o luto dele em dança. Bom jeito de fechar.",
+     "teoAmanha": "Mandou bem! Amanhã é o último: a alegria que vem pela manhã.",
+     "notaTeo": "Teve noite, teve choro. E teve manhã. Que bom que você chegou até aqui.",
+     "perguntas": [
+      "Pra que festa foi escrito esse salmo?",
+      "O que é trocar pano de saco por alegria?",
+      "Por que Davi diz que estava seguro demais?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O título fala da dedicação da casa: talvez cantado numa inauguração.",
+       "Davi conta que se sentiu seguro demais, e Deus o fez lembrar de quem dependia.",
+       "No fim, Deus trocou o luto em dança e o pano de saco em alegria."
+      ],
+      "referencia": "Salmos 30.1–12"
+     },
+     "destaque": {
+      "versiculo": 5,
+      "almeida": "o choro pode durar uma noite, mas a alegria vem pela manhã.",
+      "livre": "o choro pode durar uma noite, mas a alegria vem pela manhã."
+     }
+    }
+   ]
+  },
+  {
+   "codigo": "MRK",
+   "capitulos": [
+    {
+     "capitulo": 1,
+     "titulo": "Jesus chama os pescadores",
+     "tituloCurto": "Os primeiros discípulos",
+     "teo": "Marcos não perde tempo: no primeiro capítulo já tem batismo, deserto e milagre. Repara no ritmo.",
+     "teoAmanha": "Mandou bem! Amanhã começa Marcos, e Jesus chama uns pescadores.",
+     "notaTeo": "Eles largaram as redes na hora. Jesus chamou gente comum pra uma missão enorme.",
+     "perguntas": [
+      "Por que Marcos começa tão rápido?",
+      "Por que Jesus foi batizado?",
+      "O que pescadores tinham de especial?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Marcos é o evangelho mais curto e o mais acelerado. “Logo” aparece o tempo todo.",
+       "João Batista prepara o caminho, e Jesus é batizado no Jordão.",
+       "Simão, André, Tiago e João deixam as redes e seguem Jesus."
+      ],
+      "referencia": "Marcos 1.1–20"
+     },
+     "destaque": {
+      "versiculo": 17,
+      "almeida": "Vinde após mim, e eu farei que sejais pescadores de homens.",
+      "livre": "Vinde após mim, e farei serdes pescadores de gente."
+     }
+    },
+    {
+     "capitulo": 2,
+     "titulo": "O paralítico pelo telhado",
+     "tituloCurto": "O paralítico pelo telhado",
+     "teo": "Os amigos do paralítico abriram um buraco no telhado. Isso é que é amizade.",
+     "teoAmanha": "Mandou bem! Amanhã tem uns amigos abrindo o telhado pra chegar até Jesus.",
+     "notaTeo": "Jesus olhou a fé dos amigos. Às vezes a gente chega até ele carregado por alguém.",
+     "perguntas": [
+      "Por que Jesus perdoou antes de curar?",
+      "Quem eram os publicanos?",
+      "Por que comer com pecadores era escândalo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "As casas tinham teto plano de barro e palha. Dava pra abrir um buraco.",
+       "Levi era publicano: cobrava imposto pra Roma e era visto como traidor.",
+       "Jesus come com ele e diz que veio chamar os pecadores."
+      ],
+      "referencia": "Marcos 2.1–17"
+     },
+     "destaque": {
+      "versiculo": 17,
+      "almeida": "Os sãos não necessitam de médico, mas, sim, os que estão doentes; eu não vim chamar os justos, mas sim os pecadores, ao arrependimento.",
+      "livre": "Os que têm saúde não precisam de médico, mas sim, os que estão doentes. Eu não vim chamar os justos, mas sim, os pecadores, ao arrependimento."
+     }
+    },
+    {
+     "capitulo": 3,
+     "titulo": "Os doze escolhidos",
+     "tituloCurto": "Os doze escolhidos",
+     "teo": "A própria família de Jesus achou que ele tinha enlouquecido. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus escolhe os doze no monte.",
+     "notaTeo": "Jesus abriu a família dele pra todo mundo que faz a vontade de Deus. Tem lugar pra você.",
+     "perguntas": [
+      "Por que Jesus escolheu doze?",
+      "Por que curar no sábado incomodava?",
+      "O que é a blasfêmia contra o Espírito?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus cura um homem no sábado, e os fariseus começam a tramar contra ele.",
+       "No monte, ele escolhe doze pra ficarem com ele e anunciarem a mensagem.",
+       "Doze lembra as doze tribos de Israel: um novo começo pro povo de Deus."
+      ],
+      "referencia": "Marcos 3.1–19"
+     },
+     "destaque": {
+      "versiculo": 35,
+      "almeida": "Porque qualquer que fizer a vontade de Deus esse é meu irmão, e minha irmã, e minha mãe.",
+      "livre": "Pois quem fizer a vontade de Deus, esse é meu irmão, minha irmã, e mãe."
+     }
+    },
+    {
+     "capitulo": 4,
+     "titulo": "A tempestade no mar",
+     "tituloCurto": "A tempestade no mar",
+     "teo": "Jesus estava dormindo no meio da tempestade. Numa almofada, ainda por cima.",
+     "teoAmanha": "Mandou bem! Amanhã tem semente, parábola e uma tempestade no mar.",
+     "notaTeo": "O mar obedeceu. O medo dos discípulos mudou de assunto: quem é esse?",
+     "perguntas": [
+      "O que a parábola do semeador quer dizer?",
+      "Por que Jesus falava em parábolas?",
+      "Por que os discípulos tiveram medo depois?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus conta a parábola do semeador: a mesma semente em solos diferentes.",
+       "O mar da Galileia fica entre montes, e tempestades chegam de repente.",
+       "Depois da calma, os discípulos perguntam: quem é este, que até o vento obedece?"
+      ],
+      "referencia": "Marcos 4.3–8, 37–41"
+     },
+     "destaque": {
+      "versiculo": 39,
+      "almeida": "Cala-te, aquieta-te. E o vento se aquietou, e houve grande bonança.",
+      "livre": "Cala-te, aquieta-te! E o vento se aquietou, e houve grande bonança."
+     }
+    },
+    {
+     "capitulo": 5,
+     "titulo": "A menina e a mulher que tocou",
+     "tituloCurto": "A filha de Jairo",
+     "teo": "Duas histórias numa só: uma menina de 12 anos e uma mulher doente há 12 anos.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus vai até a casa de Jairo, e alguém toca na roupa dele no caminho.",
+     "notaTeo": "Jesus parou tudo pra olhar uma mulher que ninguém via. E ainda chegou a tempo.",
+     "perguntas": [
+      "Por que a mulher tocou escondido?",
+      "Quem era Jairo?",
+      "O que aconteceu com os porcos?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus liberta um homem possuído na região dos gadarenos.",
+       "A mulher com hemorragia era considerada impura e vivia isolada.",
+       "Jairo era chefe da sinagoga. Jesus diz: não temas, crê somente."
+      ],
+      "referencia": "Marcos 5.25–36"
+     },
+     "destaque": {
+      "versiculo": 36,
+      "almeida": "Não temas, crê sómente.",
+      "livre": "Não temas; crê somente."
+     }
+    },
+    {
+     "capitulo": 6,
+     "titulo": "Jesus anda sobre o mar",
+     "tituloCurto": "Jesus anda sobre o mar",
+     "teo": "Cinco pães, dois peixes e cinco mil homens. Faz a conta.",
+     "teoAmanha": "Mandou bem! Amanhã tem multiplicação de pães e Jesus andando sobre a água.",
+     "notaTeo": "Jesus foi até eles no meio do vento contrário. Ele não espera o mar acalmar.",
+     "perguntas": [
+      "Por que Jesus não foi aceito em Nazaré?",
+      "Por que Herodes matou João Batista?",
+      "O que os pães e peixes ensinam?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Nazaré, a cidade dele, quase ninguém acreditou.",
+       "Herodes mandou matar João Batista por causa de uma promessa numa festa.",
+       "Jesus alimenta a multidão e depois anda sobre o mar até o barco."
+      ],
+      "referencia": "Marcos 6.1–6, 35–50"
+     },
+     "destaque": {
+      "versiculo": 50,
+      "almeida": "Tende bom animo; sou eu, não temais.",
+      "livre": "Sou eu, não temais."
+     }
+    },
+    {
+     "capitulo": 7,
+     "titulo": "O que sai do coração",
+     "tituloCurto": "O que sai do coração",
+     "teo": "Uma mulher estrangeira respondeu Jesus com uma frase esperta. E ele gostou.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus fala do que contamina de verdade.",
+     "notaTeo": "Não é o que entra na boca que suja. É o que sai do coração. Vale olhar pra dentro.",
+     "perguntas": [
+      "Por que lavar as mãos era tão importante?",
+      "Quem era a mulher siro-fenícia?",
+      "Por que Jesus usou saliva pra curar?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Os fariseus seguiam rituais de lavagem herdados da tradição.",
+       "Jesus diz que o que contamina vem de dentro, do coração.",
+       "Uma mulher grega insiste pela filha, e Jesus atende."
+      ],
+      "referencia": "Marcos 7.1–8, 20–30"
+     },
+     "destaque": {
+      "versiculo": 37,
+      "almeida": "Tudo faz bem: faz ouvir os surdos e falar os mudos.",
+      "livre": "Tudo ele faz bem!"
+     }
+    },
+    {
+     "capitulo": 8,
+     "titulo": "Quem vocês dizem que eu sou?",
+     "tituloCurto": "Quem dizem que eu sou?",
+     "teo": "É a pergunta mais importante do livro. E fica bem no meio dele.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus faz a pergunta mais importante de Marcos.",
+     "notaTeo": "Pedro acertou a resposta e logo depois errou o caminho. Seguir é aprender aos poucos.",
+     "perguntas": [
+      "O que significa “Cristo”?",
+      "Por que Jesus repreendeu Pedro?",
+      "O que é tomar a cruz?"
+     ],
+     "contexto": {
+      "topicos": [
+       "“Cristo” é a palavra grega pra Messias: o ungido que Israel esperava.",
+       "Jesus anuncia que vai sofrer, morrer e ressuscitar. Pedro não aceita.",
+       "Seguir Jesus é negar a si mesmo e tomar a sua cruz."
+      ],
+      "referencia": "Marcos 8.27–35"
+     },
+     "destaque": {
+      "versiculo": 29,
+      "almeida": "Porém vós quem dizeis que eu sou? E, respondendo Pedro, lhe disse: Tu és o Cristo.",
+      "livre": "Porém quem vos dizeis que eu sou? E Pedro, respondendo, disse-lhe: Tu és o Cristo."
+     }
+    },
+    {
+     "capitulo": 9,
+     "titulo": "Eu creio, ajuda minha incredulidade",
+     "tituloCurto": "A transfiguração",
+     "teo": "O pai do menino disse “eu creio” e “ajuda minha falta de fé” na mesma frase. Bem honesto.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus brilha no monte, e um pai pede ajuda pra crer.",
+     "notaTeo": "Fé com dúvida ainda é fé. Jesus não mandou o pai embora.",
+     "perguntas": [
+      "O que foi a transfiguração?",
+      "Por que Moisés e Elias apareceram?",
+      "Por que os discípulos não conseguiram curar o menino?"
+     ],
+     "contexto": {
+      "topicos": [
+       "No monte, Jesus aparece transfigurado, com Moisés e Elias.",
+       "Moisés representa a Lei e Elias os profetas.",
+       "Lá embaixo, um pai pede ajuda pelo filho, e Jesus fala de oração."
+      ],
+      "referencia": "Marcos 9.2–8, 23–29"
+     },
+     "destaque": {
+      "versiculo": 24,
+      "almeida": "Eu creio, Senhor! ajuda a minha incredulidade.",
+      "livre": "Creio, Senhor! Ajuda minha incredulidade."
+     }
+    },
+    {
+     "capitulo": 10,
+     "titulo": "Veio pra servir",
+     "tituloCurto": "Veio pra servir",
+     "teo": "Tiago e João pediram os melhores lugares. Jesus respondeu falando de servir.",
+     "teoAmanha": "Mandou bem! Amanhã tem um jovem rico e um cego gritando na estrada.",
+     "notaTeo": "Grande é quem serve. Jesus virou a lógica de quem manda de cabeça pra baixo.",
+     "perguntas": [
+      "Por que o jovem rico foi embora triste?",
+      "O que é o camelo e a agulha?",
+      "Quem era Bartimeu?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Um jovem rico pergunta como herdar a vida eterna e não consegue largar os bens.",
+       "Tiago e João pedem lugares de honra. Jesus fala de servir.",
+       "Bartimeu, cego, grita até ser ouvido e segue Jesus pelo caminho."
+      ],
+      "referencia": "Marcos 10.17–22, 42–52"
+     },
+     "destaque": {
+      "versiculo": 45,
+      "almeida": "Porque o Filho do homem também não veiu para ser servido, mas para servir e dar a sua vida em resgate por muitos.",
+      "livre": "Porque o Filho do homem também não veio para ser servido, mas para servir, e dar sua vida em resgate por muitos."
+     }
+    },
+    {
+     "capitulo": 11,
+     "titulo": "A entrada em Jerusalém",
+     "tituloCurto": "A entrada em Jerusalém",
+     "teo": "Jesus entra na cidade montado num jumentinho, não num cavalo de guerra. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus entra em Jerusalém num jumentinho.",
+     "notaTeo": "O rei chegou humilde. E a primeira coisa que ele faz é limpar a casa de oração.",
+     "perguntas": [
+      "Por que um jumentinho?",
+      "O que significa “Hosana”?",
+      "Por que Jesus amaldiçoou a figueira?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Zacarias 9 fala de um rei humilde, montado num jumento.",
+       "“Hosana” quer dizer “salva agora”. O povo grita isso pra Jesus.",
+       "A figueira sem fruto e o templo cheio de comércio andam juntos na história."
+      ],
+      "referencia": "Marcos 11.1–17"
+     },
+     "destaque": {
+      "versiculo": 24,
+      "almeida": "Portanto vos digo que tudo o que pedirdes, orando, crede que o recebereis, e tê-lo-eis;",
+      "livre": "Portanto vos digo que tudo o que pedirdes orando, crede que recebereis, e vós o tereis."
+     }
+    },
+    {
+     "capitulo": 12,
+     "titulo": "O maior mandamento",
+     "tituloCurto": "O maior mandamento",
+     "teo": "Uma viúva deu duas moedinhas e Jesus disse que foi a maior oferta. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã alguém pergunta a Jesus qual é o maior mandamento.",
+     "notaTeo": "Amar a Deus e o próximo. Jesus resumiu tudo em duas frases.",
+     "perguntas": [
+      "Por que perguntaram sobre o imposto?",
+      "O que os saduceus não acreditavam?",
+      "Por que a oferta da viúva valeu mais?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Líderes tentam pegar Jesus com perguntas: imposto, ressurreição, mandamentos.",
+       "Ele responde: amar a Deus de todo o coração e o próximo como a si mesmo.",
+       "A viúva dá tudo o que tinha, duas moedinhas."
+      ],
+      "referencia": "Marcos 12.13–17, 28–44"
+     },
+     "destaque": {
+      "versiculo": 30,
+      "almeida": "Amarás, pois, o Senhor teu Deus de todo o teu coração, e de toda a tua alma, e de todo o teu entendimento, e de todas as tuas forças: este é o primeiro mandamento.",
+      "livre": "amarás, pois, o Senhor teu Deus de todo o teu coração, de toda a tua alma, de todo o teu entendimento, e com todas as tuas forças’."
+     }
+    },
+    {
+     "capitulo": 13,
+     "titulo": "Vigiai",
+     "tituloCurto": "Vigiai",
+     "teo": "Os discípulos admiravam as pedras do templo. Jesus disse que nada ia ficar de pé.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus fala do fim e pede pra gente ficar acordado.",
+     "notaTeo": "Ninguém sabe o dia. Jesus não pediu medo, pediu atenção.",
+     "perguntas": [
+      "O templo foi mesmo destruído?",
+      "Jesus estava falando do fim do mundo?",
+      "O que é vigiar na prática?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus anuncia a destruição do templo. Aconteceu no ano 70, pelos romanos.",
+       "Ele fala de guerras, perseguições e da volta do Filho do homem.",
+       "O recado final é simples: vigiai, porque não sabeis o dia."
+      ],
+      "referencia": "Marcos 13.1–2, 32–37"
+     },
+     "destaque": {
+      "versiculo": 31,
+      "almeida": "Passará o céu e a terra, mas as minhas palavras não passarão.",
+      "livre": "O céu e a terra passarão, mas minhas palavras não passarão."
+     }
+    },
+    {
+     "capitulo": 14,
+     "titulo": "A última ceia e o Getsêmani",
+     "tituloCurto": "A última ceia",
+     "teo": "Jesus chamou Deus de “Abba”, um jeito bem íntimo de dizer “pai”.",
+     "teoAmanha": "Mandou bem! Amanhã tem a última ceia e a noite no Getsêmani.",
+     "notaTeo": "Jesus estava com medo e orou assim mesmo. Dá pra levar a angústia pra Deus.",
+     "perguntas": [
+      "Por que a mulher derramou o perfume?",
+      "O que significa o pão e o cálice?",
+      "Por que Pedro negou Jesus?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Uma mulher unge Jesus com um perfume caríssimo em Betânia.",
+       "Na ceia da Páscoa, Jesus dá novo sentido ao pão e ao vinho.",
+       "No Getsêmani ele ora angustiado. Depois é preso, e Pedro o nega três vezes."
+      ],
+      "referencia": "Marcos 14.3–9, 22–36"
+     },
+     "destaque": {
+      "versiculo": 36,
+      "almeida": "porém não o que eu quero, mas o que tu queres.",
+      "livre": "porém não se faça o que eu quero, mas sim, o que tu queres."
+     }
+    },
+    {
+     "capitulo": 15,
+     "titulo": "A cruz",
+     "tituloCurto": "A cruz",
+     "teo": "Quem reconheceu Jesus na cruz foi um soldado romano. Logo ele.",
+     "teoAmanha": "Mandou bem! Amanhã é a cruz. Lê devagar.",
+     "notaTeo": "O véu rasgou de cima a baixo. O caminho até Deus ficou aberto.",
+     "perguntas": [
+      "Quem era Pilatos?",
+      "Por que soltaram Barrabás?",
+      "O que significa o véu rasgado?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Pilatos era o governador romano e tinha o poder de condenar.",
+       "A multidão pede Barrabás, e Jesus é crucificado.",
+       "O véu do templo separava o lugar santíssimo. Ele se rasga quando Jesus morre."
+      ],
+      "referencia": "Marcos 15.6–15, 37–39"
+     },
+     "destaque": {
+      "versiculo": 39,
+      "almeida": "Verdadeiramente este homem era o Filho de Deus.",
+      "livre": "Verdadeiramente este homem era Filho de Deus."
+     }
+    },
+    {
+     "capitulo": 16,
+     "titulo": "Ele ressuscitou",
+     "tituloCurto": "Ele ressuscitou",
+     "teo": "As primeiras a saber foram as mulheres, indo cuidar do corpo. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã é o último de Marcos: o túmulo vazio.",
+     "notaTeo": "O túmulo estava vazio. A história que parecia acabada estava só começando.",
+     "perguntas": [
+      "Quem eram as mulheres no túmulo?",
+      "Por que o anjo citou Pedro?",
+      "Por que Marcos termina de um jeito tão curto?"
+     ],
+     "contexto": {
+      "topicos": [
+       "No primeiro dia da semana, as mulheres vão ungir o corpo de Jesus.",
+       "Encontram a pedra removida e um jovem dizendo que ele ressuscitou.",
+       "O recado é ir contar aos discípulos “e a Pedro”, o mesmo que tinha negado."
+      ],
+      "referencia": "Marcos 16.1–8"
+     },
+     "destaque": {
+      "versiculo": 6,
+      "almeida": "já resuscitou, não está aqui; eis aqui o lugar onde o pozeram.",
+      "livre": "Ele já ressuscitou, não está aqui. Eis aqui o lugar onde o puseram."
+     }
+    }
+   ]
+  },
+  {
+   "codigo": "JHN",
+   "capitulos": [
+    {
+     "capitulo": 1,
+     "titulo": "O Verbo se fez carne",
+     "tituloCurto": "O Verbo se fez carne",
+     "teo": "João começa igualzinho a Gênesis: “No princípio”. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã a gente começa do começo: o Verbo que se fez carne.",
+     "notaTeo": "João começou lá no princípio pra mostrar que Jesus sempre esteve aqui.",
+     "perguntas": [
+      "Por que João chama Jesus de “Verbo”?",
+      "Quem era João Batista?",
+      "O que significa “Cordeiro de Deus”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "“Verbo” traduz logos: a palavra que cria e revela. Judeus e gregos conheciam a ideia.",
+       "João Batista preparava o povo pro Messias, chamando ao arrependimento.",
+       "Os primeiros discípulos seguem Jesus depois que João aponta pra ele."
+      ],
+      "referencia": "João 1.1, 29–37"
+     },
+     "destaque": {
+      "versiculo": 14,
+      "almeida": "E o Verbo se fez carne, e habitou entre nós, e vimos a sua glória, como a glória do unigênito do Pai, cheio de graça e de verdade.",
+      "livre": "glória do unigênito do Pai), cheio de graça e de verdade."
+     }
+    },
+    {
+     "capitulo": 2,
+     "titulo": "As bodas de Caná",
+     "tituloCurto": "As bodas de Caná",
+     "teo": "O primeiro milagre de Jesus foi numa festa de casamento. Curioso, né?",
+     "teoAmanha": "Mandou bem! Amanhã tem casamento, e Jesus transformando água em vinho.",
+     "notaTeo": "Jesus não deixou a festa acabar. Ele liga pros detalhes da nossa vida.",
+     "perguntas": [
+      "Por que o primeiro sinal foi num casamento?",
+      "Pra que serviam as talhas de pedra?",
+      "Por que Jesus expulsou os vendedores do templo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Casamentos duravam dias. Faltar vinho era vergonha pra família.",
+       "As talhas guardavam água pra purificação, um ritual judaico.",
+       "No templo, Jesus reage ao comércio no lugar de oração."
+      ],
+      "referencia": "João 2.1–16"
+     },
+     "destaque": {
+      "versiculo": 5,
+      "almeida": "Fazei tudo quanto ele vos disser.",
+      "livre": "Fazei tudo quanto ele vos disser."
+     }
+    },
+    {
+     "capitulo": 3,
+     "titulo": "Jesus e Nicodemos",
+     "tituloCurto": "Jesus e Nicodemos",
+     "teo": "Nicodemos foi ver Jesus de noite. Por que será?",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê Nicodemos indo falar com Jesus de noite.",
+     "notaTeo": "Nicodemos foi à noite. Talvez com medo do que iam falar dele.",
+     "perguntas": [
+      "Quem era Nicodemos?",
+      "O que é “nascer de novo”?",
+      "Por que Moisés levantou uma serpente?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Nicodemos era fariseu e um dos líderes dos judeus.",
+       "Jesus fala de um novo começo que vem de Deus, não do esforço humano.",
+       "A serpente de bronze (Números 21) salvava quem olhasse pra ela."
+      ],
+      "referencia": "João 3.1–16"
+     },
+     "destaque": {
+      "versiculo": 16,
+      "almeida": "Porque Deus amou o mundo de tal maneira, que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+      "livre": "Porque Deus amou o mundo de tal maneira, que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."
+     }
+    },
+    {
+     "capitulo": 4,
+     "titulo": "Jesus e a mulher samaritana",
+     "tituloCurto": "A mulher samaritana",
+     "teo": "Sabia que judeus e samaritanos nem dividiam copo? Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê Jesus conversando com uma mulher no poço.",
+     "notaTeo": "Jesus puxou conversa com quem todo mundo evitava. E não desistiu dela.",
+     "perguntas": [
+      "Por que Jesus pediu água pra ela?",
+      "O que é essa “água viva”?",
+      "Quem eram os samaritanos?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Judeus e samaritanos não se davam: quase não conversavam.",
+       "“Hora sexta” é perto do meio-dia, o horário mais quente.",
+       "Mesmo assim, Jesus pede água e puxa conversa."
+      ],
+      "referencia": "João 4.6–9"
+     },
+     "destaque": {
+      "versiculo": 14,
+      "almeida": "Mas aquele que beber da água que eu lhe der nunca terá sede, porque a água que eu lhe der se fará nele uma fonte de água que salte para a vida eterna.",
+      "livre": "porém aquele que beber da água que eu lhe der, nunca mais terá sede, mas a água que eu lhe der se tornará nele uma fonte de água, jorrando para a vida eterna."
+     }
+    },
+    {
+     "capitulo": 5,
+     "titulo": "A cura no tanque de Betesda",
+     "tituloCurto": "A cura no sábado",
+     "teo": "O homem esperava fazia 38 anos. Repara no que Jesus pergunta pra ele.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê Jesus curando no sábado.",
+     "notaTeo": "Trinta e oito anos esperando. Jesus chegou e perguntou o que ele queria.",
+     "perguntas": [
+      "Por que curar no sábado era um problema?",
+      "O que era o tanque de Betesda?",
+      "O que Jesus quis dizer com “meu Pai trabalha até agora”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O sábado era o dia de descanso, com muitas regras sobre o que contava como trabalho.",
+       "Muitos doentes esperavam no tanque de Betesda, em Jerusalém.",
+       "O homem curado estava doente havia 38 anos."
+      ],
+      "referencia": "João 5.1–17"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "Levanta-te, toma a tua cama, e anda.",
+      "livre": "Levanta-te, toma o teu leito, e anda."
+     }
+    },
+    {
+     "capitulo": 6,
+     "titulo": "Jesus, o pão da vida",
+     "tituloCurto": "O pão da vida",
+     "teo": "Jesus alimenta uma multidão com cinco pães. Depois explica o que isso quer dizer.",
+     "teoAmanha": "Mandou bem! Amanhã tem pão e peixe pra mais de cinco mil pessoas.",
+     "notaTeo": "Muita gente seguiu pelo pão. Pedro ficou porque só Jesus tinha palavras de vida.",
+     "perguntas": [
+      "Por que Jesus se chama “pão da vida”?",
+      "O que era o maná?",
+      "Por que muitos discípulos foram embora?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus alimenta uma multidão com cinco pães e dois peixes.",
+       "O maná foi o pão que Deus deu a Israel no deserto.",
+       "Depois do discurso, muitos acham a fala dura e deixam de seguir Jesus."
+      ],
+      "referencia": "João 6.9–14, 66"
+     },
+     "destaque": {
+      "versiculo": 35,
+      "almeida": "Eu sou o pão da vida; aquele que vem a mim não terá fome, e quem crê em mim nunca terá sede",
+      "livre": "Eu sou o pão da vida; quem vem a mim jamais terá fome, e quem crê em mim nunca terá sede."
+     }
+    },
+    {
+     "capitulo": 7,
+     "titulo": "Jesus na festa dos tabernáculos",
+     "tituloCurto": "A festa dos tabernáculos",
+     "teo": "Nem os irmãos de Jesus criam nele ainda. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus vai pra festa, com todo mundo discutindo sobre ele.",
+     "notaTeo": "Até a família duvidava. Jesus seguiu firme mesmo assim.",
+     "perguntas": [
+      "O que era a Festa dos Tabernáculos?",
+      "Por que os irmãos de Jesus não criam nele?",
+      "Que água é essa que Jesus promete?"
+     ],
+     "contexto": {
+      "topicos": [
+       "A festa lembrava os anos de Israel morando em tendas no deserto.",
+       "Na festa havia um ritual com água tirada do tanque de Siloé.",
+       "No último dia, Jesus convida: quem tem sede, venha a mim."
+      ],
+      "referencia": "João 7.2–5, 37–38"
+     },
+     "destaque": {
+      "versiculo": 37,
+      "almeida": "Se alguém tem sede, venha a mim, e beba.",
+      "livre": "Se alguém tem sede, venha a mim, e beba."
+     }
+    },
+    {
+     "capitulo": 8,
+     "titulo": "Jesus, a luz do mundo",
+     "tituloCurto": "A luz do mundo",
+     "teo": "Repara no que Jesus faz quando trazem a mulher pra ser apedrejada: ele escreve no chão.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê quem tem coragem de atirar a primeira pedra.",
+     "notaTeo": "Ninguém atirou a pedra. Jesus não condenou e mandou ela recomeçar.",
+     "perguntas": [
+      "Por que trouxeram a mulher até Jesus?",
+      "O que significa “eu sou a luz do mundo”?",
+      "Por que eles falavam tanto de Abraão?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Escribas e fariseus usam a mulher pra testar Jesus.",
+       "Jesus não condena, mas manda que ela não peque mais.",
+       "Durante a festa, o templo era iluminado por grandes candelabros."
+      ],
+      "referencia": "João 8.3–12"
+     },
+     "destaque": {
+      "versiculo": 12,
+      "almeida": "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.",
+      "livre": "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida."
+     }
+    },
+    {
+     "capitulo": 9,
+     "titulo": "Jesus cura um cego de nascença",
+     "tituloCurto": "O cego de nascença",
+     "teo": "Todo mundo queria achar um culpado pela cegueira. Jesus responde diferente.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê um cego enxergando pela primeira vez.",
+     "notaTeo": "O cego não sabia explicar tudo. Só sabia que antes não via e agora vê.",
+     "perguntas": [
+      "Por que achavam que a cegueira era castigo?",
+      "O que era o tanque de Siloé?",
+      "Por que os pais do cego ficaram com medo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Muita gente achava que doença era castigo por algum pecado.",
+       "Jesus cura o cego com lodo e manda ele se lavar em Siloé.",
+       "Quem dissesse que Jesus era o Cristo podia ser expulso da sinagoga."
+      ],
+      "referencia": "João 9.1–7, 22"
+     },
+     "destaque": {
+      "versiculo": 25,
+      "almeida": "uma coisa sei, que, havendo eu sido cego, agora vejo.",
+      "livre": "uma coisa sei, que eu era cego, e agora vejo."
+     }
+    },
+    {
+     "capitulo": 10,
+     "titulo": "Jesus, o bom pastor",
+     "tituloCurto": "O bom pastor",
+     "teo": "Pastor e ovelha era cena do dia a dia pra quem ouvia Jesus.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus fala do bom pastor que conhece cada ovelha.",
+     "notaTeo": "Jesus conhece cada ovelha pelo nome. Inclusive você.",
+     "perguntas": [
+      "O que significa Jesus ser a porta?",
+      "Como era a vida de um pastor naquela época?",
+      "O que era a Festa da Dedicação?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Pastores conheciam as ovelhas pelo nome e andavam na frente delas.",
+       "À noite, o pastor dormia na entrada do curral, como uma porta.",
+       "A Festa da Dedicação lembrava a purificação do templo."
+      ],
+      "referencia": "João 10.1–11, 22"
+     },
+     "destaque": {
+      "versiculo": 11,
+      "almeida": "Eu sou o bom Pastor: o bom Pastor dá a sua vida pelas ovelhas.",
+      "livre": "Eu sou o bom Pastor; o bom Pastor dá sua vida pelas ovelhas."
+     }
+    },
+    {
+     "capitulo": 11,
+     "titulo": "A ressurreição de Lázaro",
+     "tituloCurto": "A ressurreição de Lázaro",
+     "teo": "Aqui tá o versículo mais curto da Bíblia. Tenta achar.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê Lázaro saindo do túmulo.",
+     "notaTeo": "Jesus chorou, mesmo sabendo que ia ressuscitar Lázaro. Ele sente com a gente.",
+     "perguntas": [
+      "Por que Jesus esperou dois dias pra ir?",
+      "Por que Jesus chorou?",
+      "Por que esse milagre irritou os líderes?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Lázaro, Marta e Maria eram amigos próximos de Jesus, em Betânia.",
+       "Quando Jesus chega, Lázaro já estava morto havia quatro dias.",
+       "Depois desse sinal, os líderes decidem matar Jesus."
+      ],
+      "referencia": "João 11.5–6, 39, 53"
+     },
+     "destaque": {
+      "versiculo": 25,
+      "almeida": "Eu sou a ressurreição e a vida;",
+      "livre": "Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá."
+     }
+    },
+    {
+     "capitulo": 12,
+     "titulo": "Jesus entra em Jerusalém",
+     "tituloCurto": "A entrada em Jerusalém",
+     "teo": "Maria derrama um perfume caríssimo nos pés de Jesus. Repara em quem reclama.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus entra em Jerusalém num jumentinho.",
+     "notaTeo": "Maria deu o melhor que tinha. Judas só pensou no dinheiro.",
+     "perguntas": [
+      "Por que Maria derramou perfume nos pés de Jesus?",
+      "Por que Jesus entrou em Jerusalém num jumentinho?",
+      "O que é o grão de trigo que morre?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O perfume de nardo valia quase um ano de salário.",
+       "Entrar num jumentinho cumpre a profecia de Zacarias 9.9.",
+       "A multidão recebe Jesus com ramos de palmeira gritando “Hosana”."
+      ],
+      "referencia": "João 12.3–15"
+     },
+     "destaque": {
+      "versiculo": 46,
+      "almeida": "Eu sou a luz que vim ao mundo, para que todo aquele que crê em mim não permaneça nas trevas.",
+      "livre": "Eu, a luz, vim ao mundo, para que todo aquele que crê em mim não permaneça nas trevas."
+     }
+    },
+    {
+     "capitulo": 13,
+     "titulo": "Jesus lava os pés dos discípulos",
+     "tituloCurto": "O lava-pés",
+     "teo": "Lavar os pés era serviço de escravo. Repara em quem se abaixa aqui.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê Jesus lavando os pés dos discípulos.",
+     "notaTeo": "Jesus lavou até os pés de quem ia traí-lo. Serviço sem escolher pra quem.",
+     "perguntas": [
+      "Por que Jesus lavou os pés dos discípulos?",
+      "Por que Pedro não queria deixar?",
+      "O que tem de novo no “novo mandamento”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Lavar os pés era tarefa de servo. As estradas eram de terra.",
+       "Jesus, o mestre, faz o serviço mais simples da casa.",
+       "Ele manda os discípulos se amarem como ele os amou."
+      ],
+      "referencia": "João 13.4–15, 34"
+     },
+     "destaque": {
+      "versiculo": 34,
+      "almeida": "Que vos ameis uns aos outros, como eu vos amei a vós, que também vós uns a outros vos ameis.",
+      "livre": "que vós ameis uns aos outros; assim como eu vos amei, também vós ameis uns aos outros."
+     }
+    },
+    {
+     "capitulo": 14,
+     "titulo": "O caminho, a verdade e a vida",
+     "tituloCurto": "O caminho, a verdade e a vida",
+     "teo": "Tomé faz a pergunta que talvez todo mundo quisesse fazer.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus diz que é o caminho, a verdade e a vida.",
+     "notaTeo": "Tomé não entendeu e perguntou. Jesus respondeu sem dar bronca.",
+     "perguntas": [
+      "O que Jesus quis dizer com “eu sou o caminho”?",
+      "Quem é o Consolador?",
+      "Que paz é essa que Jesus deixa?"
+     ],
+     "contexto": {
+      "topicos": [
+       "É a última ceia: Jesus prepara os discípulos pra sua partida.",
+       "Tomé e Filipe fazem perguntas sinceras, e Jesus responde com calma.",
+       "Jesus promete o Espírito Santo, o Consolador."
+      ],
+      "referencia": "João 14.1–6, 16"
+     },
+     "destaque": {
+      "versiculo": 6,
+      "almeida": "Eu sou o caminho, e a verdade e a vida.",
+      "livre": "Eu sou o caminho, a verdade, e a vida."
+     }
+    },
+    {
+     "capitulo": 15,
+     "titulo": "A videira verdadeira",
+     "tituloCurto": "A videira verdadeira",
+     "teo": "Galho sozinho não dá fruto. Jesus usa isso pra falar da gente.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê a videira e os ramos.",
+     "notaTeo": "Ficar perto de Jesus é o que faz a vida dar fruto. Não é esforço sozinho.",
+     "perguntas": [
+      "Por que Jesus se compara a uma videira?",
+      "O que é “permanecer” nele?",
+      "Por que o mundo odiaria os discípulos?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Videiras eram comuns em Israel, e o povo já era chamado de vinha de Deus.",
+       "O ramo só dá fruto se estiver ligado à videira.",
+       "Jesus chama os discípulos de amigos, não de servos."
+      ],
+      "referencia": "João 15.1–5, 15"
+     },
+     "destaque": {
+      "versiculo": 5,
+      "almeida": "Eu sou a videira, vós as varas: quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.",
+      "livre": "quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer."
+     }
+    },
+    {
+     "capitulo": 16,
+     "titulo": "A promessa do Consolador",
+     "tituloCurto": "O Consolador",
+     "teo": "Jesus avisa que vai ter aflição. E fala o que fazer com ela.",
+     "teoAmanha": "Mandou bem! Amanhã Jesus prepara os amigos pra despedida.",
+     "notaTeo": "Jesus não prometeu vida sem aflição. Prometeu que venceu o mundo.",
+     "perguntas": [
+      "Por que era bom Jesus ir embora?",
+      "O que o Espírito Santo faz, segundo Jesus?",
+      "O que Jesus quis dizer com “eu venci o mundo”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus avisa que os discípulos vão passar por dificuldades.",
+       "Ele compara a tristeza deles com as dores de um parto que viram alegria.",
+       "Ele termina dizendo: tenham bom ânimo, eu venci o mundo."
+      ],
+      "referencia": "João 16.7, 21, 33"
+     },
+     "destaque": {
+      "versiculo": 33,
+      "almeida": "no mundo tereis aflição, mas tende bom ânimo, eu venci o mundo.",
+      "livre": "no mundo vós tereis aflição; mas tende bom ânimo; eu venci o mundo."
+     }
+    },
+    {
+     "capitulo": 17,
+     "titulo": "A oração de Jesus",
+     "tituloCurto": "A oração de Jesus",
+     "teo": "Nessa oração Jesus ora por quem ia crer depois. Procura o versículo 20.",
+     "teoAmanha": "Mandou bem! Amanhã a gente ouve Jesus orando, inclusive por você.",
+     "notaTeo": "No versículo 20, Jesus orou por quem ia crer depois. Isso inclui você.",
+     "perguntas": [
+      "Por quem Jesus ora nesse capítulo?",
+      "O que significa “ser um”?",
+      "O que é a vida eterna, segundo Jesus?"
+     ],
+     "contexto": {
+      "topicos": [
+       "É uma oração de Jesus pouco antes de ser preso.",
+       "Ele ora por si, pelos discípulos e por quem ainda iria crer.",
+       "O pedido central é que os seus sejam um."
+      ],
+      "referencia": "João 17.1–3, 20–21"
+     },
+     "destaque": {
+      "versiculo": 17,
+      "almeida": "Santifica-os na tua verdade: a tua palavra é a verdade.",
+      "livre": "tua palavra é a verdade."
+     }
+    },
+    {
+     "capitulo": 18,
+     "titulo": "A prisão de Jesus",
+     "tituloCurto": "A prisão de Jesus",
+     "teo": "Pedro jurou que nunca ia negar Jesus. Repara no que acontece aqui.",
+     "teoAmanha": "Mandou bem! Amanhã a gente vê Jesus sendo preso e Pedro negando.",
+     "notaTeo": "Pedro negou três vezes. Mas a história dele não termina aqui.",
+     "perguntas": [
+      "Por que Pedro negou Jesus?",
+      "Quem eram Anás e Caifás?",
+      "O que Pilatos quis dizer com “o que é a verdade”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Jesus é preso num jardim, depois do ribeiro de Cedrom.",
+       "Anás era sogro de Caifás, o sumo sacerdote naquele ano.",
+       "Os líderes judeus precisavam de Roma, de Pilatos, pra condenar alguém à morte."
+      ],
+      "referencia": "João 18.1, 13, 31"
+     },
+     "destaque": {
+      "versiculo": 27,
+      "almeida": "E Pedro negou outra vez, e logo o galo cantou.",
+      "livre": "E Pedro negou outra vez, e imediatamente o galo cantou."
+     }
+    },
+    {
+     "capitulo": 19,
+     "titulo": "A crucificação",
+     "tituloCurto": "A crucificação",
+     "teo": "Repara em quem ficou perto da cruz até o fim.",
+     "teoAmanha": "Mandou bem! Amanhã é o capítulo da cruz. Vai com calma.",
+     "notaTeo": "Na cruz, Jesus ainda cuidou da mãe. Até o fim ele pensou nos outros.",
+     "perguntas": [
+      "O que significa “está consumado”?",
+      "Por que a placa estava em três línguas?",
+      "Quem era José de Arimateia?"
+     ],
+     "contexto": {
+      "topicos": [
+       "A crucificação era a pena romana mais cruel e humilhante.",
+       "A placa em hebraico, grego e latim dizia: Jesus Nazareno, Rei dos Judeus.",
+       "José de Arimateia e Nicodemos sepultam Jesus num túmulo novo."
+      ],
+      "referencia": "João 19.19–20, 30, 38–41"
+     },
+     "destaque": {
+      "versiculo": 30,
+      "almeida": "Está consumado.",
+      "livre": "Está consumado; e, inclinando a cabeça, entregou o Espírito."
+     }
+    },
+    {
+     "capitulo": 20,
+     "titulo": "A ressurreição de Jesus",
+     "tituloCurto": "O túmulo vazio",
+     "teo": "Maria Madalena é a primeira a ver Jesus ressuscitado. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã o túmulo tá vazio.",
+     "notaTeo": "Maria só reconheceu Jesus quando ele disse o nome dela.",
+     "perguntas": [
+      "Por que Maria Madalena não reconheceu Jesus?",
+      "Por que Tomé duvidou?",
+      "Quem são os que “não viram e creram”?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Maria Madalena é a primeira a ver o túmulo vazio.",
+       "Jesus aparece aos discípulos com as portas fechadas e deseja paz.",
+       "João explica por que escreveu: pra que vocês creiam."
+      ],
+      "referencia": "João 20.1, 19, 31"
+     },
+     "destaque": {
+      "versiculo": 29,
+      "almeida": "bem-aventurados os que não viram, e creram.",
+      "livre": "bem-aventurados aqueles que não viram, e creram."
+     }
+    },
+    {
+     "capitulo": 21,
+     "titulo": "Jesus e Pedro na praia",
+     "tituloCurto": "Jesus e Pedro na praia",
+     "teo": "Pedro negou três vezes. Agora Jesus pergunta três vezes. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã é o último: café da manhã na praia com Jesus.",
+     "notaTeo": "Três perguntas, três chances. Jesus devolveu o lugar de Pedro.",
+     "perguntas": [
+      "Por que os discípulos voltaram a pescar?",
+      "Por que Jesus perguntou três vezes a Pedro?",
+      "O que Jesus disse sobre o discípulo amado?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Depois da ressurreição, Jesus aparece no mar de Tiberíades.",
+       "Pedro, que negou três vezes, ouve três vezes: apascenta as minhas ovelhas.",
+       "O livro termina dizendo que Jesus fez muito mais do que está escrito."
+      ],
+      "referencia": "João 21.1, 15–17, 25"
+     },
+     "destaque": {
+      "versiculo": 17,
+      "almeida": "e disse-lhe: Senhor, tu sabes todas as coisas; tu sabes que eu te amo.",
+      "livre": "E disse-lhe: Senhor, tu sabes todas as coisas, tu sabes que eu te amo."
+     }
+    }
+   ]
+  },
+  {
+   "codigo": "ACT",
+   "capitulos": [
+    {
+     "capitulo": 1,
+     "titulo": "Jesus sobe ao céu",
+     "tituloCurto": "Jesus sobe ao céu",
+     "teo": "Atos é a continuação de Lucas. Mesmo autor, mesmo destinatário: Teófilo.",
+     "teoAmanha": "Mandou bem! Amanhã começa Atos, com Jesus subindo ao céu.",
+     "notaTeo": "Jesus foi embora e deixou a missão com gente comum. E prometeu não deixar ninguém sozinho.",
+     "perguntas": [
+      "Quem escreveu Atos?",
+      "Por que escolheram outro apóstolo?",
+      "O que é ser testemunha?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Lucas escreveu o evangelho e depois Atos, os dois pra um tal de Teófilo.",
+       "Jesus promete o Espírito Santo e sobe ao céu diante dos discípulos.",
+       "Matias é escolhido pra ocupar o lugar de Judas entre os doze."
+      ],
+      "referencia": "Atos 1.1–11, 26"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós; e ser-me-heis testemunhas, tanto em Jerusalém como em toda a Judea e Samaria, e até aos confins da terra.",
+      "livre": "e sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até os confins da terra."
+     }
+    },
+    {
+     "capitulo": 2,
+     "titulo": "O Pentecostes",
+     "tituloCurto": "O Pentecostes",
+     "teo": "Gente de vários países ouviu a mensagem na própria língua. Ao mesmo tempo.",
+     "teoAmanha": "Mandou bem! Amanhã o Espírito Santo desce, e tem fogo e vento.",
+     "notaTeo": "A igreja começou numa mesa: ensino, comunhão, pão e oração. Simples assim.",
+     "perguntas": [
+      "O que era a festa de Pentecostes?",
+      "O que foram as línguas de fogo?",
+      "Como era a vida da primeira igreja?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Pentecostes era uma festa judaica, 50 dias depois da Páscoa.",
+       "O Espírito vem com som de vento e línguas de fogo, e todos entendem a mensagem.",
+       "Pedro prega, cerca de três mil creem, e eles passam a viver juntos."
+      ],
+      "referencia": "Atos 2.1–11, 41–47"
+     },
+     "destaque": {
+      "versiculo": 42,
+      "almeida": "E perseveravam na doutrina dos apóstolos, e na comunhão, e no partir do pão e nas orações.",
+      "livre": "E perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão, e nas orações."
+     }
+    },
+    {
+     "capitulo": 3,
+     "titulo": "O que eu tenho isso te dou",
+     "tituloCurto": "O coxo na porta Formosa",
+     "teo": "O homem pediu uma moeda e saiu pulando. Literalmente.",
+     "teoAmanha": "Mandou bem! Amanhã Pedro e João encontram um homem na porta do templo.",
+     "notaTeo": "Pedro não tinha dinheiro, mas tinha Jesus. Às vezes é isso que a pessoa precisa.",
+     "perguntas": [
+      "O que era a porta Formosa?",
+      "Por que o povo se juntou?",
+      "O que Pedro pregou depois?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Um homem que não andava desde o nascimento pedia esmola na porta do templo.",
+       "Pedro e João o curam em nome de Jesus, e ele entra no templo pulando.",
+       "Pedro aproveita a multidão pra falar de Jesus."
+      ],
+      "referencia": "Atos 3.1–12"
+     },
+     "destaque": {
+      "versiculo": 6,
+      "almeida": "mas o que tenho isso te dou.",
+      "livre": "mas o que eu tenho, isso eu te dou: em nome de Jesus Cristo, o nazareno, levanta-te, e anda!"
+     }
+    },
+    {
+     "capitulo": 4,
+     "titulo": "Não podemos deixar de falar",
+     "tituloCurto": "Pedro e João presos",
+     "teo": "Os líderes viram que Pedro e João eram homens simples e ficaram espantados. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Pedro e João são presos por falar de Jesus.",
+     "notaTeo": "Mandaram calar, e eles oraram pedindo coragem. Não pediram pra problema sumir.",
+     "perguntas": [
+      "Quem era o Sinédrio?",
+      "Por que mandaram os apóstolos calar?",
+      "Como a igreja dividia os bens?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O Sinédrio era o conselho de líderes judeus em Jerusalém.",
+       "Pedro e João são proibidos de falar de Jesus e respondem que não podem calar.",
+       "A igreja ora por coragem e compartilha tudo, ninguém passava necessidade."
+      ],
+      "referencia": "Atos 4.1–20, 32"
+     },
+     "destaque": {
+      "versiculo": 12,
+      "almeida": "E em nenhum outro há salvação, porque também debaixo do céu nenhum outro nome há, dado entre os homens, em que devamos ser salvos.",
+      "livre": "E em nenhum outro há salvação; porque nenhum outro nome há debaixo do céu, dado entre os seres humanos, em quem devemos ser salvos."
+     }
+    },
+    {
+     "capitulo": 5,
+     "titulo": "Mais importa obedecer a Deus",
+     "tituloCurto": "Obedecer a Deus",
+     "teo": "Um anjo abriu a prisão, e os apóstolos voltaram pro templo pra pregar. De novo.",
+     "teoAmanha": "Mandou bem! Amanhã os apóstolos saem da prisão e voltam pra pregar.",
+     "notaTeo": "Gamaliel disse: se for de Deus, ninguém para. Vale pra hoje também.",
+     "perguntas": [
+      "O que aconteceu com Ananias e Safira?",
+      "Quem foi Gamaliel?",
+      "Por que os apóstolos se alegraram depois de apanhar?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Ananias e Safira mentem sobre uma oferta e morrem.",
+       "Os apóstolos são presos e soltos por um anjo.",
+       "Gamaliel, um mestre respeitado, aconselha deixar os apóstolos em paz."
+      ],
+      "referencia": "Atos 5.1–11, 17–42"
+     },
+     "destaque": {
+      "versiculo": 29,
+      "almeida": "Mais importa obedecer a Deus do que aos homens.",
+      "livre": "É mais necessário obedecer a Deus do que às pessoas."
+     }
+    },
+    {
+     "capitulo": 6,
+     "titulo": "Estêvão, cheio de graça",
+     "tituloCurto": "Os sete escolhidos",
+     "teo": "A primeira briga da igreja foi sobre comida pras viúvas. Bem humano, né?",
+     "teoAmanha": "Mandou bem! Amanhã a igreja cresce e escolhe sete pra servir.",
+     "notaTeo": "Servir mesa também é ministério. Estêvão começou ali.",
+     "perguntas": [
+      "Por que escolheram sete?",
+      "Quem eram os helenistas?",
+      "Por que acusaram Estêvão?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Judeus de fala grega reclamam que suas viúvas eram esquecidas na distribuição.",
+       "Os apóstolos escolhem sete homens pra cuidar disso, entre eles Estêvão.",
+       "Estêvão é acusado falsamente diante do Sinédrio."
+      ],
+      "referencia": "Atos 6.1–15"
+     },
+     "destaque": {
+      "versiculo": 8,
+      "almeida": "E Estevão, cheio de fé e de poder, fazia prodigios e grandes signais entre o povo.",
+      "livre": "E Estêvão, cheio de fé e poder, fazia milagres e grandes sinais entre o povo."
+     }
+    },
+    {
+     "capitulo": 7,
+     "titulo": "Estêvão, o primeiro mártir",
+     "tituloCurto": "O primeiro mártir",
+     "teo": "Um jovem chamado Saulo segurava as roupas de quem apedrejava Estêvão. Guarda esse nome.",
+     "teoAmanha": "Mandou bem! Amanhã Estêvão conta a história de Israel diante do conselho.",
+     "notaTeo": "Estêvão morreu perdoando, igual a Jesus. E alguém ali nunca esqueceu.",
+     "perguntas": [
+      "Por que Estêvão contou a história de Israel?",
+      "Quem era Saulo?",
+      "Por que Estêvão perdoou?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Estêvão conta a história de Abraão, José e Moisés pra mostrar que o povo resistia a Deus.",
+       "Os ouvintes se enfurecem e o apedrejam fora da cidade.",
+       "Ele morre orando pelos que o matavam. Saulo consentia na morte dele."
+      ],
+      "referencia": "Atos 7.51–60"
+     },
+     "destaque": {
+      "versiculo": 59,
+      "almeida": "Senhor Jesus, recebe o meu espírito.",
+      "livre": "Senhor Jesus, recebe o meu espírito!"
+     }
+    },
+    {
+     "capitulo": 8,
+     "titulo": "Filipe e o etíope",
+     "tituloCurto": "Filipe e o etíope",
+     "teo": "Um oficial da Etiópia lia Isaías numa carruagem, sem entender. Aí chega Filipe.",
+     "teoAmanha": "Mandou bem! Amanhã Filipe encontra um etíope lendo Isaías na estrada.",
+     "notaTeo": "O etíope perguntou o que entendia. A conversa começou com uma dúvida honesta.",
+     "perguntas": [
+      "Por que a igreja se espalhou?",
+      "Quem era Simão, o mágico?",
+      "O que o etíope lia em Isaías?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Depois de Estêvão, a perseguição espalha a igreja pela Judeia e Samaria.",
+       "Filipe prega em Samaria, e um mágico chamado Simão tenta comprar o poder de Deus.",
+       "O etíope lia Isaías 53, sobre o servo levado como ovelha ao matadouro."
+      ],
+      "referencia": "Atos 8.1–5, 26–38"
+     },
+     "destaque": {
+      "versiculo": 35,
+      "almeida": "lhe anunciou a Jesus.",
+      "livre": "Então Filipe, abrindo sua boca, e começando nessa escritura, anunciou-lhe o Evangelho de Jesus."
+     }
+    },
+    {
+     "capitulo": 9,
+     "titulo": "Saulo no caminho de Damasco",
+     "tituloCurto": "Saulo em Damasco",
+     "teo": "Saulo ia prender cristãos e terminou cego, pedindo ajuda a um cristão. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Saulo encontra Jesus no caminho de Damasco.",
+     "notaTeo": "Ananias foi com medo e chamou Saulo de irmão. Coragem às vezes é só obedecer.",
+     "perguntas": [
+      "Por que Saulo perseguia os cristãos?",
+      "Quem foi Ananias de Damasco?",
+      "Por que Saulo ficou cego?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Saulo era fariseu e via os cristãos como ameaça à fé judaica.",
+       "Uma luz do céu o derruba, e Jesus pergunta: por que me persegues?",
+       "Ananias ora por ele, Saulo volta a ver e começa a pregar Jesus."
+      ],
+      "referencia": "Atos 9.1–20"
+     },
+     "destaque": {
+      "versiculo": 6,
+      "almeida": "Senhor, que queres que faça?",
+      "livre": "Senhor, que queres que eu faça?"
+     }
+    },
+    {
+     "capitulo": 10,
+     "titulo": "Pedro e Cornélio",
+     "tituloCurto": "Pedro e Cornélio",
+     "teo": "Pedro sonhou com bichos que judeu não comia. O sonho não era sobre comida.",
+     "teoAmanha": "Mandou bem! Amanhã Pedro tem uma visão estranha num terraço.",
+     "notaTeo": "Deus derrubou um muro na cabeça de Pedro. Ninguém fica de fora.",
+     "perguntas": [
+      "Quem era Cornélio?",
+      "O que o lençol com animais significava?",
+      "Por que judeus não entravam em casa de gentio?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Cornélio era um centurião romano, gentio, que temia a Deus.",
+       "Pedro vê um lençol com animais impuros e ouve: não chames impuro o que Deus purificou.",
+       "Na casa de Cornélio, o Espírito desce sobre os gentios."
+      ],
+      "referencia": "Atos 10.1–35, 44"
+     },
+     "destaque": {
+      "versiculo": 34,
+      "almeida": "Reconheço por verdade que Deus não faz acepção de pessoas;",
+      "livre": "Reconheço em verdade que Deus não faz acepção de pessoas."
+     }
+    },
+    {
+     "capitulo": 11,
+     "titulo": "Chamados cristãos",
+     "tituloCurto": "Chamados cristãos",
+     "teo": "O nome “cristão” nasceu em Antioquia. Talvez até como apelido.",
+     "teoAmanha": "Mandou bem! Amanhã a igreja de Antioquia ganha um nome novo.",
+     "notaTeo": "Barnabé viu a graça de Deus e se alegrou. Ele foi buscar Saulo pra ajudar.",
+     "perguntas": [
+      "Por que criticaram Pedro?",
+      "Quem era Barnabé?",
+      "Onde fica Antioquia?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Pedro explica em Jerusalém por que entrou na casa de gentios.",
+       "Em Antioquia, muitos gregos creem, e Barnabé vai até lá.",
+       "Barnabé busca Saulo em Tarso, e eles ensinam juntos um ano inteiro."
+      ],
+      "referencia": "Atos 11.1–26"
+     },
+     "destaque": {
+      "versiculo": 26,
+      "almeida": "e em Antiochia foram os discipulos, pela primeira vez, chamados cristãos.",
+      "livre": "e em Antioquia os discípulos foram pela primeira vez chamados de cristãos."
+     }
+    },
+    {
+     "capitulo": 12,
+     "titulo": "Pedro sai da prisão",
+     "tituloCurto": "Pedro sai da prisão",
+     "teo": "Pedro bateu na porta e a moça ficou tão feliz que esqueceu de abrir. Rodé, o nome dela.",
+     "teoAmanha": "Mandou bem! Amanhã um anjo tira Pedro da prisão no meio da noite.",
+     "notaTeo": "A igreja orava e, quando a resposta bateu na porta, ninguém acreditou. A gente também é assim.",
+     "perguntas": [
+      "Quem era esse Herodes?",
+      "Por que Pedro dormia tranquilo?",
+      "O que aconteceu com Herodes?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Herodes Agripa I mata Tiago e prende Pedro pra agradar os líderes.",
+       "Um anjo acorda Pedro, as correntes caem e os portões se abrem.",
+       "Na casa de Maria, a igreja orava, e custou a acreditar que era ele."
+      ],
+      "referencia": "Atos 12.1–17"
+     },
+     "destaque": {
+      "versiculo": 5,
+      "almeida": "porém a egreja fazia continua oração por ele a Deus.",
+      "livre": "porém a igreja fazia fervorosa oração a Deus por ele."
+     }
+    },
+    {
+     "capitulo": 13,
+     "titulo": "Luz para os gentios",
+     "tituloCurto": "A primeira viagem",
+     "teo": "Daqui em diante Saulo vira Paulo, e a história sai de Israel. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo e Barnabé partem na primeira viagem.",
+     "notaTeo": "A igreja jejuou, orou e mandou os dois. Missão começa em comunidade.",
+     "perguntas": [
+      "Por que Saulo virou Paulo?",
+      "Onde foi a primeira viagem?",
+      "Por que pregavam primeiro nas sinagogas?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Antioquia, o Espírito separa Barnabé e Saulo pra uma missão.",
+       "Eles passam por Chipre e pela Galácia. Saulo passa a ser chamado Paulo.",
+       "Muitos judeus rejeitam a mensagem, e eles se voltam aos gentios."
+      ],
+      "referencia": "Atos 13.1–4, 9, 44–48"
+     },
+     "destaque": {
+      "versiculo": 47,
+      "almeida": "Eu te pus para luz dos gentios, para que sejas para salvação até aos confins da terra.",
+      "livre": "Eu te pus como luz para os gentios, para que tu sejas como salvação até às extremidades da terra."
+     }
+    },
+    {
+     "capitulo": 14,
+     "titulo": "Muitas tribulações",
+     "tituloCurto": "Listra e Icônio",
+     "teo": "Em Listra acharam que Paulo e Barnabé eram deuses. No dia seguinte, apedrejaram Paulo.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo e Barnabé são confundidos com deuses.",
+     "notaTeo": "Paulo levantou e voltou pra mesma cidade. Pra encorajar quem ficou.",
+     "perguntas": [
+      "Por que chamaram Barnabé de Júpiter?",
+      "Paulo morreu apedrejado?",
+      "O que eram os anciãos?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Listra, Paulo cura um coxo, e o povo quer oferecer sacrifícios a eles.",
+       "Logo depois, opositores convencem a multidão e Paulo é apedrejado.",
+       "Ele se levanta e eles voltam pelas cidades, fortalecendo os discípulos."
+      ],
+      "referencia": "Atos 14.8–23"
+     },
+     "destaque": {
+      "versiculo": 22,
+      "almeida": "por muitas tribulações nos importa entrar no reino de Deus.",
+      "livre": "entrar no Reino de Deus por meio de muitas aflições."
+     }
+    },
+    {
+     "capitulo": 15,
+     "titulo": "O concílio de Jerusalém",
+     "tituloCurto": "O concílio de Jerusalém",
+     "teo": "A igreja teve uma reunião difícil e resolveu com uma carta. Vale ler a carta.",
+     "teoAmanha": "Mandou bem! Amanhã os apóstolos se reúnem pra resolver uma grande discussão.",
+     "notaTeo": "Discordar faz parte. Eles ouviram, conversaram e decidiram juntos.",
+     "perguntas": [
+      "Qual era a discussão?",
+      "Por que Paulo e Barnabé se separaram?",
+      "O que dizia a carta?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Alguns diziam que os gentios precisavam se circuncidar pra serem salvos.",
+       "Em Jerusalém, Pedro e Tiago defendem a salvação pela graça.",
+       "Depois, Paulo e Barnabé discordam sobre Marcos e seguem caminhos diferentes."
+      ],
+      "referencia": "Atos 15.1–11, 36–39"
+     },
+     "destaque": {
+      "versiculo": 11,
+      "almeida": "Antes crêmos que seremos salvos pela graça do Senhor Jesus Cristo, como eles também.",
+      "livre": "Mas cremos que, pela graça do Senhor Jesus Cristo, nós somos salvos, assim como também eles."
+     }
+    },
+    {
+     "capitulo": 16,
+     "titulo": "Cantando na prisão",
+     "tituloCurto": "Cantando na prisão",
+     "teo": "Paulo e Silas, presos e machucados, cantavam à meia-noite. Os outros presos ouviam.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo e Silas cantam presos à meia-noite.",
+     "notaTeo": "O carcereiro ia se matar, e terminou o dia batizado com a família. Que virada.",
+     "perguntas": [
+      "Quem era Lídia?",
+      "Por que prenderam Paulo e Silas?",
+      "Por que eles não fugiram?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Paulo tem uma visão de um macedônio pedindo ajuda e vai pra Europa.",
+       "Em Filipos, Lídia, vendedora de púrpura, abre a casa pra eles.",
+       "Presos, eles cantam, um terremoto abre as portas e o carcereiro crê."
+      ],
+      "referencia": "Atos 16.9–15, 25–34"
+     },
+     "destaque": {
+      "versiculo": 31,
+      "almeida": "Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.",
+      "livre": "Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa."
+     }
+    },
+    {
+     "capitulo": 17,
+     "titulo": "Paulo em Atenas",
+     "tituloCurto": "Paulo em Atenas",
+     "teo": "Paulo citou poetas gregos pra falar de Deus em Atenas. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo fala sobre o deus desconhecido em Atenas.",
+     "notaTeo": "Paulo começou do que eles já conheciam. Dá pra falar de Deus com a linguagem do outro.",
+     "perguntas": [
+      "Quem eram os bereanos?",
+      "O que era o Areópago?",
+      "Que altar era esse ao deus desconhecido?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Bereia, o povo conferia nas Escrituras o que Paulo dizia.",
+       "Em Atenas, Paulo vê a cidade cheia de ídolos e um altar ao deus desconhecido.",
+       "No Areópago, ele anuncia esse Deus que criou tudo e está perto de cada um."
+      ],
+      "referencia": "Atos 17.10–11, 22–31"
+     },
+     "destaque": {
+      "versiculo": 28,
+      "almeida": "Porque nele vivemos, e nos movemos, e existimos; como também alguns dos vossos poetas disseram: Porque somos também sua geração.",
+      "livre": "Porque nele vivemos, e nos movemos, e somos; assim como também alguns de vossos poetas disseram; porque também nós somos descendência dele."
+     }
+    },
+    {
+     "capitulo": 18,
+     "titulo": "Não temas, fala",
+     "tituloCurto": "Paulo em Corinto",
+     "teo": "Paulo fazia tendas pra se sustentar. Pregador de dia, artesão também.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo chega a Corinto e faz tendas com Áquila e Priscila.",
+     "notaTeo": "Até Paulo tinha medo. Deus falou com ele numa visão: tem muita gente minha aqui.",
+     "perguntas": [
+      "Quem eram Áquila e Priscila?",
+      "Como era Corinto?",
+      "Quem era Apolo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Corinto, Paulo trabalha com Áquila e Priscila, que também faziam tendas.",
+       "Deus o encoraja numa visão, e ele fica um ano e meio ali.",
+       "Apolo, um pregador eloquente, aprende mais com Priscila e Áquila."
+      ],
+      "referencia": "Atos 18.1–11, 24–26"
+     },
+     "destaque": {
+      "versiculo": 9,
+      "almeida": "Não temas, mas fala, e não te cales;",
+      "livre": "Não temas, mas fala, e não te cales."
+     }
+    },
+    {
+     "capitulo": 19,
+     "titulo": "Tumulto em Éfeso",
+     "tituloCurto": "Tumulto em Éfeso",
+     "teo": "Queimaram livros de magia que valiam uma fortuna. E um ourives armou uma confusão.",
+     "teoAmanha": "Mandou bem! Amanhã tem fogueira de livros e tumulto em Éfeso.",
+     "notaTeo": "Quando a mensagem mexe com o bolso de alguém, dá barulho. Mas ela segue.",
+     "perguntas": [
+      "Quem era a deusa Diana?",
+      "Por que queimaram os livros?",
+      "Quem foram os filhos de Ceva?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Éfeso tinha o templo de Diana (Ártemis), uma das maravilhas do mundo antigo.",
+       "Muitos que praticavam magia creem e queimam seus livros.",
+       "Demétrio, que vendia imagens da deusa, provoca um tumulto no teatro."
+      ],
+      "referencia": "Atos 19.17–29"
+     },
+     "destaque": {
+      "versiculo": 20,
+      "almeida": "Assim a palavra do Senhor crescia poderosamente e prevalecia.",
+      "livre": "Assim a palavra do Senhor crescia e prevalecia poderosamente."
+     }
+    },
+    {
+     "capitulo": 20,
+     "titulo": "Mais feliz é dar",
+     "tituloCurto": "Despedida em Mileto",
+     "teo": "Um rapaz dormiu ouvindo Paulo e caiu da janela. Paulo falava até meia-noite.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo se despede dos amigos de Éfeso.",
+     "notaTeo": "A despedida teve choro e abraço. Paulo amava aquelas pessoas.",
+     "perguntas": [
+      "O que aconteceu com Êutico?",
+      "Por que Paulo ia pra Jerusalém?",
+      "Onde Jesus disse que é melhor dar?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Trôade, Êutico cai da janela durante a pregação, e Paulo o levanta.",
+       "Em Mileto, Paulo reúne os anciãos de Éfeso pra se despedir.",
+       "Ele cita uma frase de Jesus que não está nos evangelhos: mais feliz é dar."
+      ],
+      "referencia": "Atos 20.7–12, 17–38"
+     },
+     "destaque": {
+      "versiculo": 35,
+      "almeida": "Mais bem-aventurada coisa é dar do que receber.",
+      "livre": "Mais bem-aventurado é dar do que receber."
+     }
+    },
+    {
+     "capitulo": 21,
+     "titulo": "Pronto pra ir",
+     "tituloCurto": "Paulo preso no templo",
+     "teo": "Todo mundo pediu pra Paulo não ir a Jerusalém. Ele foi.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo chega a Jerusalém e é preso no templo.",
+     "notaTeo": "Paulo sabia o risco e foi mesmo assim. Os amigos disseram: faça-se a vontade do Senhor.",
+     "perguntas": [
+      "Quem era o profeta Ágabo?",
+      "Por que prenderam Paulo no templo?",
+      "Quem era o comandante romano?"
+     ],
+     "contexto": {
+      "topicos": [
+       "O profeta Ágabo amarra as próprias mãos com o cinto de Paulo pra mostrar o que viria.",
+       "Em Jerusalém, acusam Paulo de levar gregos ao templo, e a multidão o agarra.",
+       "Soldados romanos o salvam e o prendem."
+      ],
+      "referencia": "Atos 21.10–14, 27–36"
+     },
+     "destaque": {
+      "versiculo": 13,
+      "almeida": "porque eu estou pronto, não só a ser ligado, mas ainda a morrer em Jerusalém pelo nome do Senhor Jesus",
+      "livre": "morrer em Jerusalém, pelo nome do Senhor Jesus."
+     }
+    },
+    {
+     "capitulo": 22,
+     "titulo": "Paulo conta sua história",
+     "tituloCurto": "Paulo conta sua história",
+     "teo": "Paulo falou em hebraico e a multidão ficou em silêncio. Até ele dizer “gentios”.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo conta a própria história pra multidão.",
+     "notaTeo": "A melhor defesa de Paulo foi contar o que Jesus fez na vida dele.",
+     "perguntas": [
+      "Por que Paulo falou em hebraico?",
+      "O que é ser cidadão romano?",
+      "Por que a multidão se enfureceu?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Da escada da fortaleza, Paulo conta como encontrou Jesus no caminho de Damasco.",
+       "Quando fala que Deus o mandou aos gentios, a multidão grita contra ele.",
+       "Ele escapa dos açoites dizendo que é cidadão romano."
+      ],
+      "referencia": "Atos 22.1–16, 21–29"
+     },
+     "destaque": {
+      "versiculo": 16,
+      "almeida": "Levanta-te, e batiza-te, e lava os teus pecados, invocando o nome do Senhor.",
+      "livre": "Levanta-te, e sê batizado, e lava teus pecados, invocando o nome do Senhor."
+     }
+    },
+    {
+     "capitulo": 23,
+     "titulo": "Tem ânimo",
+     "tituloCurto": "Paulo diante do conselho",
+     "teo": "Mais de quarenta homens juraram não comer até matar Paulo. O sobrinho dele descobriu.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo enfrenta o conselho e escapa de uma emboscada.",
+     "notaTeo": "No meio da confusão, Jesus apareceu pra Paulo à noite. Ele não estava sozinho.",
+     "perguntas": [
+      "Quem eram fariseus e saduceus?",
+      "Quem salvou Paulo da emboscada?",
+      "Por que levaram Paulo pra Cesareia?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Diante do conselho, Paulo divide fariseus e saduceus falando da ressurreição.",
+       "À noite, o Senhor o encoraja: ele vai testemunhar em Roma.",
+       "O sobrinho de Paulo descobre o plano, e ele é levado pra Cesareia com escolta."
+      ],
+      "referencia": "Atos 23.6–24"
+     },
+     "destaque": {
+      "versiculo": 11,
+      "almeida": "importa testificar também em Roma.",
+      "livre": "também em Roma."
+     }
+    },
+    {
+     "capitulo": 24,
+     "titulo": "Diante de Félix",
+     "tituloCurto": "Diante de Félix",
+     "teo": "Félix ficou com medo ouvindo Paulo e mandou ele voltar “outra hora”. Dois anos se passaram.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo se defende diante do governador Félix.",
+     "notaTeo": "Félix sempre adiava. Tem conversa com Deus que a gente também empurra pra depois.",
+     "perguntas": [
+      "Quem era Félix?",
+      "Do que acusaram Paulo?",
+      "Por que Félix deixou Paulo preso?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Um advogado chamado Tértulo acusa Paulo de causar tumultos.",
+       "Paulo se defende e fala de justiça, domínio próprio e juízo.",
+       "Félix adia a decisão, esperando dinheiro, e Paulo fica preso dois anos."
+      ],
+      "referencia": "Atos 24.1–27"
+     },
+     "destaque": {
+      "versiculo": 16,
+      "almeida": "E por isso procuro sempre ter uma consciência sem ofensa, tanto para com Deus como para com os homens.",
+      "livre": "E nisto eu pratico, em que tanto para com Deus como para com os seres humanos eu sempre tenha uma consciência limpa."
+     }
+    },
+    {
+     "capitulo": 25,
+     "titulo": "Apelo para César",
+     "tituloCurto": "Apelo para César",
+     "teo": "Paulo usou um direito de cidadão romano: ser julgado pelo imperador.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo apela pra César.",
+     "notaTeo": "Paulo usou o que tinha à mão. E foi assim que chegou a Roma.",
+     "perguntas": [
+      "Quem era Festo?",
+      "O que é apelar para César?",
+      "Quem eram Agripa e Berenice?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Festo substitui Félix, e os líderes judeus voltam a acusar Paulo.",
+       "Pra não ser julgado em Jerusalém, Paulo apela ao imperador.",
+       "O rei Agripa visita Festo e quer ouvir Paulo."
+      ],
+      "referencia": "Atos 25.1–12, 22"
+     },
+     "destaque": {
+      "versiculo": 11,
+      "almeida": "porém, se nada há das coisas de que estes me acusam, ninguem me pode entregar a eles; apelo para Cesar.",
+      "livre": "mas se nada há das coisas que este me acusam, ninguém pode me entregar a eles."
+     }
+    },
+    {
+     "capitulo": 26,
+     "titulo": "Por pouco",
+     "tituloCurto": "Paulo e o rei Agripa",
+     "teo": "Festo achou que Paulo tinha enlouquecido de tanto estudar. Repara nisso.",
+     "teoAmanha": "Mandou bem! Amanhã Paulo conta sua história pro rei Agripa.",
+     "notaTeo": "Paulo queria que todos fossem como ele, “menos estas cadeias”. Livre mesmo preso.",
+     "perguntas": [
+      "Por que Paulo contou de novo sua conversão?",
+      "Agripa acreditou?",
+      "Por que não soltaram Paulo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Diante de Agripa, Paulo conta pela terceira vez em Atos como encontrou Jesus.",
+       "Festo o interrompe e diz que ele está louco.",
+       "Agripa diz que Paulo podia ser solto se não tivesse apelado a César."
+      ],
+      "referencia": "Atos 26.1–32"
+     },
+     "destaque": {
+      "versiculo": 28,
+      "almeida": "Por pouco não me persuades a que me faça cristão.",
+      "livre": "Por pouco tu me convences a me tornar cristão."
+     }
+    },
+    {
+     "capitulo": 27,
+     "titulo": "O naufrágio",
+     "tituloCurto": "O naufrágio",
+     "teo": "Duas semanas de tempestade, 276 pessoas no navio, e o preso é quem acalma todo mundo.",
+     "teoAmanha": "Mandou bem! Amanhã o navio de Paulo pega uma tempestade daquelas.",
+     "notaTeo": "Paulo mandou todo mundo comer. Fé também cuida do básico.",
+     "perguntas": [
+      "Por que viajar no inverno era perigoso?",
+      "Quantas pessoas havia no navio?",
+      "Onde o navio encalhou?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Paulo avisa que a viagem seria perigosa, mas o centurião não ouve.",
+       "Uma tempestade arrasta o navio por catorze dias.",
+       "Paulo encoraja todos, eles comem, e o navio encalha perto de uma ilha. Ninguém morre."
+      ],
+      "referencia": "Atos 27.9–44"
+     },
+     "destaque": {
+      "versiculo": 25,
+      "almeida": "Portanto, ó varões, tende bom animo; porque creio em Deus, que há de acontecer assim como a mim me foi dito.",
+      "livre": "Portanto, homens, tende bom ânimo; porque eu creio em Deus que assim será, conforme o que me foi dito."
+     }
+    },
+    {
+     "capitulo": 28,
+     "titulo": "Paulo em Roma",
+     "tituloCurto": "Paulo em Roma",
+     "teo": "Uma víbora mordeu Paulo e o povo esperou ele cair morto. Ele só sacudiu a mão.",
+     "teoAmanha": "Mandou bem! Amanhã é o último de Atos: Paulo chega a Roma.",
+     "notaTeo": "Atos termina aberto, com Paulo pregando. A história continua com quem lê.",
+     "perguntas": [
+      "Onde fica Malta?",
+      "Por que a víbora não matou Paulo?",
+      "Por que Atos termina sem contar o fim de Paulo?"
+     ],
+     "contexto": {
+      "topicos": [
+       "Em Malta, Paulo é mordido por uma víbora e não sofre nada.",
+       "Em Roma, ele vive dois anos numa casa alugada, sob guarda.",
+       "Ele recebe todos e prega sem impedimento. O livro termina aí."
+      ],
+      "referencia": "Atos 28.1–6, 30–31"
+     },
+     "destaque": {
+      "versiculo": 31,
+      "almeida": "Prégando o reino de Deus, e ensinando com toda a ousadia as coisas pertencentes ao Senhor Jesus Cristo, sem impedimento algum.",
+      "livre": "Pregando o Reino de Deus, e ensinando com ousadia a doutrina do Senhor Jesus Cristo, sem impedimento algum."
+     }
+    }
+   ]
+  }
+ ]
+}

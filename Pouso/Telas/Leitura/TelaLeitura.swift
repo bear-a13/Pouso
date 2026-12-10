@@ -374,11 +374,11 @@ private struct TextoDoCapitulo: View {
             : .system(size: tamanho, weight: .medium)
         var resultado = AttributedString()
         // Versículo vazio (a Bíblia Livre não tem Marcos 5.19 nem Atos 28.29 separados): fica de fora.
-        for (i, versiculo) in versiculos.enumerated() where !versiculo.isEmpty {
+        for (i, versiculo) in versiculos.enumerated() where !versiculo.isEmpty && versiculo != "''" {
             if ajustes.mostrarNumeros {
                 var numero = AttributedString("\(i + 1) ")
                 numero.font = .system(size: tamanho * 0.75, weight: .semibold)
-                numero.foregroundColor = .acaoTexto
+                numero.foregroundColor = .acaoTextoPequeno
                 resultado += numero
             }
             var corpo = AttributedString(versiculo)
@@ -407,7 +407,7 @@ private struct PerguntaProTeo: View {
                 .background(.card, in: .circle)
             Text("Ficou com dúvida? Pergunta pro Teo")
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(.iaTexto)
+                .foregroundStyle(.iaTextoPequeno)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14)
