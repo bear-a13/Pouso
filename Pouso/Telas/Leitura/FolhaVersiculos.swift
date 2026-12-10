@@ -9,9 +9,8 @@ struct FolhaVersiculos: View {
     /// Dos escolhidos, os que já têm cor (pra marcar "Tirar" como útil).
     let marcadas: Set<Int>
     let aoPintar: (VersiculoMarcado.Cor?) -> Void
+    let aoCompartilhar: () -> Void
     let aoFechar: () -> Void
-
-    @State private var compartilhando = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -41,9 +40,7 @@ struct FolhaVersiculos: View {
                 .opacity(marcadas.isEmpty ? 0.4 : 1)
             }
 
-            Button {
-                compartilhando = true
-            } label: {
+            Button(action: aoCompartilhar) {
                 Label("Compartilhar", systemImage: "square.and.arrow.up")
                     .font(.botao)
                     .foregroundStyle(.texto)
@@ -60,9 +57,6 @@ struct FolhaVersiculos: View {
         .detentes([.height(250)], noTextoGrande: [.medium, .large])
         .presentationBackgroundInteraction(.enabled)
         .presentationBackground(.card)
-        .sheet(isPresented: $compartilhando) {
-            TelaCompartilhar(conteudo: .versiculos(livro: livro, capitulo: capitulo, numeros: selecionados))
-        }
     }
 
     private func opcao(_ nome: String, @ViewBuilder bolinha: () -> some View,

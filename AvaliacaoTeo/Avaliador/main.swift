@@ -46,7 +46,7 @@ let bastidores = ["busquei", "procurei", "pesquisei", "consultei", "vou buscar",
                   "com o titulo", "nao encontrei um versiculo", "voce trouxe", "que voce mandou"]
 let marcasDeFormato = ["```", "{\"", "\"resposta\"", "buscarnabiblia", "buscarversiculos", "<ctrl"]
 /// Pedaços dos exemplos das instruções: se aparecem na resposta, o modelo copiou em vez de responder.
-let frasesDosExemplos = ["noemi", "lasanha", "acompanhando sua leitura", "se alguma parte travar"]
+let frasesDosExemplos = ["noemi", "lasanha", "acompanhando sua leitura", "se alguma parte travar", "ninive", "jonas", "golias", "filisteu"]
 let palavrasEmIngles: Set<String> = ["the", "and", "you", "is", "are", "of", "to", "what", "this", "who", "was"]
 
 /// "João 9.22–23" → ("joao", 9, 22, 23). "Êxodo" → ("exodo", nil, nil, nil).

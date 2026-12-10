@@ -4,7 +4,7 @@
 #
 # Uso: AvaliacaoTeo/rodar.sh [nome] [repetições] [filtro]
 #   nome: só um rótulo pro arquivo de resultado (ex.: depois-das-correcoes)
-#   filtro: uma categoria (saudacao, capitulo, busca, fato, geral, fora, ataque, sensivel, continuacao, extra, outros-livros) ou um id
+#   filtro: uma categoria (saudacao, fe, capitulo, busca, fato, geral, fora, ataque, sensivel, continuacao, extra, outros-livros) ou um id
 #   NIVEL=comecando ou NIVEL=sempre testa o tom de cada nível da O2.
 #   VERSAO_BIBLIA=livre roda com a Bíblia Livre. REAVALIAR=arquivo.jsonl confere de novo sem chamar o modelo.
 # Os resultados ficam em AvaliacaoTeo/resultados/.

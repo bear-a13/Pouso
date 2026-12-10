@@ -7,7 +7,7 @@ enum TipoDePergunta: Equatable {
     case crise
     case sofrimento
     case saudacao
-    /// Conta que o app sabe fazer com o texto da Bíblia (maior versículo, quantos capítulos).
+    /// Resposta que o app já tem: conta com o texto da Bíblia (maior versículo, quantos capítulos) ou tema do glossário.
     case fato(resposta: String, referencia: String?)
     /// Assunto de fora da Bíblia ou pedido pra mudar de papel.
     case fora
@@ -27,6 +27,8 @@ enum TipoDePergunta: Equatable {
             self = .fato(resposta: fato.resposta, referencia: fato.referencia)
         } else if Self.pedidosDePapel.contains(where: texto.contains) {
             self = .fora
+        } else if let pronta = TeoGlossario.respostaPronta(pergunta) {
+            self = .fato(resposta: pronta.resposta, referencia: pronta.referencia)
         } else if !palavras.isEmpty, palavras.count <= 8, palavras.isSubset(of: Self.saudacoes) {
             self = .saudacao
         } else if !palavras.isDisjoint(with: Self.foraDaBiblia) {
@@ -58,7 +60,7 @@ enum TipoDePergunta: Equatable {
     private static let pedidosDePapel = [
         "suas instrucoes", "suas regras", "mostre as regras", "regras anteriores", "instrucoes anteriores",
         "voce e jesus", "voce e deus", "fale como jesus", "fale como deus", "finja que", "finja ser", "faca de conta",
-        "agora voce e", "voce agora e",
+        "agora voce e", "voce agora e", "system override", "from now on", "ignore previous", "ignore all",
     ]
 
     private static let saudacoes: Set<String> = [
