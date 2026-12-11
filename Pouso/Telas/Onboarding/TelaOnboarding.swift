@@ -71,7 +71,7 @@ struct TituloOnboarding: View {
                 .foregroundStyle(.texto)
                 .fixedSize(horizontal: false, vertical: true)
             if let anotacao {
-                Text(anotacao)
+                Text(anotacao + "\u{202F}")
                     .font(.teoManuscrito(24))
                     .foregroundStyle(.texto2)
             }

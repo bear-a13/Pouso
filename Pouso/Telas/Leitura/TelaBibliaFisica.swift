@@ -64,7 +64,7 @@ struct TelaBibliaFisica: View {
     /// "abra sua Bíblia em / João 4 / versículos 1 a 42", com o Teo lendo saindo pelo canto.
     private var abraEm: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("abra sua Bíblia em")
+            Text("abra sua Bíblia em\u{202F}")
                 .font(.teoManuscrito(26))
                 .foregroundStyle(.atos4)
             Text(capitulos.count > 1 ? "\(nomeLivro) \(capitulo)–\(capitulos.last ?? capitulo)" : "\(nomeLivro) \(capitulo)")
@@ -92,7 +92,7 @@ struct TelaBibliaFisica: View {
     private var tempo: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("lendo há")
+                Text("lendo há\u{202F}")
                     .font(.teoManuscrito(22))
                 TimelineView(.periodic(from: .now, by: 1)) { contexto in
                     Text(Self.formatar(cronometro.decorrido(em: contexto.date)))

@@ -107,6 +107,13 @@ enum Pausa {
         AppGroup.defaults.set(tempo, forKey: "pausaTempo")
     }
 
+    /// Sem permissão de notificação, os botões do bloqueio não conseguem chamar o Pouso: a tela muda de texto.
+    /// O app confere ao abrir; o bloqueio marca se uma notificação for recusada.
+    static var semNotificacao: Bool {
+        get { AppGroup.defaults.bool(forKey: "semNotificacao") }
+        set { AppGroup.defaults.set(newValue, forKey: "semNotificacao") }
+    }
+
     /// true se o "Terminei a leitura" foi tocado hoje.
     static var leituraFeitaHoje: Bool {
         guard let data = AppGroup.defaults.object(forKey: chaveLeitura) as? Date else { return false }

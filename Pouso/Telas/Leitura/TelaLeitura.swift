@@ -38,6 +38,8 @@ struct TelaLeitura: View {
     @State private var arrastando = false
     /// Versículos tocados (sublinhados), à espera de cor ou compartilhar na folha.
     @State private var selecionados: Set<Int> = []
+    /// A 9c com os versículos escolhidos. A folha desce enquanto ela está aberta e volta depois.
+    @State private var compartilhando = false
     /// Cores dos versículos marcados do capítulo na tela.
     @State private var marcas: [Int: VersiculoMarcado.Cor] = [:]
     @State private var conversarComTeo = false
@@ -154,9 +156,14 @@ struct TelaLeitura: View {
                     Registros.marcar(selecionados, cor: cor, livro: livro, capitulo: atual, em: contexto)
                     carregarMarcas()
                     selecionados = []
+                } aoCompartilhar: {
+                    compartilhando = true
                 } aoFechar: {
                     selecionados = []
                 }
+            }
+            .sheet(isPresented: $compartilhando) {
+                TelaCompartilhar(conteudo: .versiculos(livro: livro, capitulo: atual, numeros: selecionados))
             }
             .onAppear(perform: carregarMarcas)
             .onChange(of: atual) {
@@ -183,8 +190,11 @@ struct TelaLeitura: View {
         .preferredColorScheme(esquema)
     }
 
+    /// Uma sheet por vez: com a leitura tocável atrás da folha, o iOS fecha sozinho
+    /// o que abrir por cima dela. Descer pra compartilhar não desfaz a escolha.
     private var folhaAberta: Binding<Bool> {
-        Binding(get: { !selecionados.isEmpty }, set: { if !$0 { selecionados = [] } })
+        Binding(get: { !selecionados.isEmpty && !compartilhando },
+                set: { if !$0, !compartilhando { selecionados = [] } })
     }
 
     private func carregarMarcas() {

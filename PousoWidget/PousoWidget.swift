@@ -1,9 +1,9 @@
 import SwiftUI
 import WidgetKit
 
-// E7 · Widget. Médio: a leitura de hoje (toque abre a leitura). Pequeno: a sequência (toque abre o Diário).
-// Os dados vêm do ResumoDoDia que o app grava no App Group. As cenas e frases do Teo
-// ficam em CenasDoWidget, junto com a galeria de teste do app.
+// E7 · Widgets (proposta 2B do Figma): a Sequência (pequeno, médio e tela bloqueada) e o Versículo do dia.
+// Os dados vêm do ResumoDoDia que o app grava no App Group. As vistas ficam em CenasDoWidget,
+// junto com a galeria de teste do app.
 
 struct Entrada: TimelineEntry {
     let date: Date
@@ -17,7 +17,7 @@ struct Provedor: TimelineProvider {
         completion(Entrada(date: .now, resumo: (ResumoDoDia.salvo ?? .exemplo).em(.now)))
     }
 
-    /// Uma entrada a cada troca de cena (blocos de 3 horas), no horário do pouso, na hora da noite,
+    /// Uma entrada a cada 3 horas, no horário do pouso, às 20h ("acaba hoje"),
     /// no fim do "um tempo" e na virada do dia. O iOS recebe o dia inteiro de uma vez.
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entrada>) -> Void) {
         let resumo = ResumoDoDia.salvo ?? .exemplo
@@ -33,7 +33,7 @@ struct Provedor: TimelineProvider {
                 if let data = calendario.date(bySettingHour: hora, minute: 0, second: 0, of: dia) { datas.insert(data) }
             }
             datas.insert(resumo.horaDaPausa(em: dia, calendario: calendario))
-            if let noite = calendario.date(bySettingHour: Momento.horaDaNoite, minute: 0, second: 0, of: dia) {
+            if let noite = calendario.date(bySettingHour: EstadoDaSequencia.horaDaNoite, minute: 0, second: 0, of: dia) {
                 datas.insert(noite)
             }
         }
@@ -47,49 +47,89 @@ struct Provedor: TimelineProvider {
     }
 }
 
-struct VistaDoWidget: View {
+@main
+struct WidgetsDoPouso: WidgetBundle {
+    var body: some Widget {
+        WidgetDaSequencia()
+        WidgetDoVersiculo()
+    }
+}
+
+// MARK: - Sequência (proposta 2B)
+
+struct VistaDaSequencia: View {
     let entrada: Entrada
     @Environment(\.widgetFamily) private var familia
 
     var body: some View {
-        let pequeno = familia == .systemSmall
-        let sorteio = Sorteio(resumo: entrada.resumo, data: entrada.date, pequeno: pequeno)
+        let resumo = entrada.resumo
         Group {
-            if pequeno {
-                WidgetPequeno(resumo: entrada.resumo, cena: sorteio.cena, frase: sorteio.frase)
+            switch familia {
+            case .systemSmall:
+                SequenciaPequeno(resumo: resumo, data: entrada.date)
                     .widgetURL(URL(string: "pouso://diario"))
-            } else {
-                WidgetMedio(resumo: entrada.resumo, data: entrada.date, cena: sorteio.cena, frase: sorteio.frase)
-                    .widgetURL(URL(string: entrada.resumo.feita ? "pouso://hoje" : "pouso://leitura"))
+            case .systemMedium:
+                SequenciaMedio(resumo: resumo, data: entrada.date)
+                    .widgetURL(URL(string: resumo.feita ? "pouso://hoje" : "pouso://leitura"))
+            case .accessoryCircular:
+                SequenciaCircular(resumo: resumo)
+            case .accessoryInline:
+                SequenciaEmLinha(resumo: resumo)
+            default:
+                SequenciaRetangular(resumo: resumo, data: entrada.date)
             }
         }
         .containerBackground(for: .widget) {
-            FundoDaCena(fundo: sorteio.cena.fundo, pequeno: pequeno)
+            FundoDaSequencia(resumo: resumo, data: entrada.date, medio: familia == .systemMedium)
         }
     }
 }
 
-@main
-struct PousoWidget: Widget {
+struct WidgetDaSequencia: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "PousoWidget", provider: Provedor()) { entrada in
-            VistaDoWidget(entrada: entrada)
+        StaticConfiguration(kind: "PousoSequencia", provider: Provedor()) { entrada in
+            VistaDaSequencia(entrada: entrada)
         }
-        .configurationDisplayName("Pouso")
-        .description("O Teo com a leitura de hoje e a sua sequência.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .configurationDisplayName("Sequência")
+        .description("Não deixa seu pouso acabar hoje.")
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
         .contentMarginsDisabled()
     }
 }
 
-#Preview(as: .systemMedium) {
-    PousoWidget()
-} timeline: {
-    Entrada(date: .now, resumo: .exemplo)
+// MARK: - Versículo do dia
+
+struct VistaDoVersiculo: View {
+    let entrada: Entrada
+    @Environment(\.widgetFamily) private var familia
+
+    var body: some View {
+        Group {
+            if familia == .accessoryRectangular {
+                VersiculoRetangular(resumo: entrada.resumo)
+            } else {
+                VersiculoMedio(resumo: entrada.resumo)
+            }
+        }
+        .widgetURL(URL(string: "pouso://hoje"))
+        .containerBackground(for: .widget) { Color.card }
+    }
+}
+
+struct WidgetDoVersiculo: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "PousoVersiculo", provider: Provedor()) { entrada in
+            VistaDoVersiculo(entrada: entrada)
+        }
+        .configurationDisplayName("Versículo do dia")
+        .description("Um versículo por dia, na versão que você escolheu.")
+        .supportedFamilies([.systemMedium, .accessoryRectangular])
+        .contentMarginsDisabled()
+    }
 }
 
 #Preview(as: .systemSmall) {
-    PousoWidget()
+    WidgetDaSequencia()
 } timeline: {
     Entrada(date: .now, resumo: .exemplo)
 }

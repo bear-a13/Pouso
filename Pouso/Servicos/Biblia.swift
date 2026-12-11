@@ -162,7 +162,7 @@ enum Biblia {
         essa este esta aqui tanto muito eles elas voce significa sera foram falou disse dizer explica \
         explicar quer queria acontece aconteceu sabe nao sim mas ele ela eles seu sua meu tua teu lhe \
         lhes dois tres quatro cinco numero numeros escreve escrever manda mande biblia versiculo \
-        versiculos capitulo capitulos texto leitura hoje depois melhor
+        versiculos capitulo capitulos texto leitura hoje depois melhor fez faz fazer mesmo existe pode tinha
         """.split(whereSeparator: \.isWhitespace).map { chave(String($0)) })
 
     /// Raiz da palavra (já em chave), pra "ardente" achar "ardia" e "tirou" achar "tira".
@@ -305,9 +305,14 @@ enum Biblia {
     /// Versículos que têm o termo (sem acento, sem maiúscula), na ordem da Bíblia. Pro Teo, no máximo um por livro
     /// (pra "eis-me aqui" trazer Abraão, Moisés e Samuel, e não três vezes Gênesis 22); a busca da aba Bíblia traz todos.
     /// A Almeida 1911 tem grafia antiga: a chave resolve "Abrahão", mas "Goliath" ainda não acha "Golias".
-    static func buscar(_ termo: String, limite: Int = 3, umPorLivro: Bool = true) -> [Achado] {
+    /// `inicioDePalavra`: na aba Bíblia, "atos" não acha "pratos" nem "sapatos".
+    static func buscar(_ termo: String, limite: Int = 3, umPorLivro: Bool = true,
+                       inicioDePalavra: Bool = false) -> [Achado] {
         let procurado = normalizar(termo)
         guard procurado.count >= 3 else { return [] }
+        if inicioDePalavra {
+            return achados(em: versaoAtual, limite: limite, umPorLivro: umPorLivro) { $0.contains(" " + procurado) }
+        }
         return achados(em: versaoAtual, limite: limite, umPorLivro: umPorLivro) { $0.contains(procurado) }
     }
 
@@ -326,6 +331,39 @@ enum Biblia {
             if !achados.isEmpty { return achados }
         }
         return []
+    }
+
+    /// Se a pergunta tem alguma palavra do capítulo (ou dos tópicos do guia). Nomes que estão em todo lugar não contam.
+    static func combina(_ pergunta: String, com codigo: String, _ capitulo: Int) -> Bool {
+        let guia = guia(codigo, capitulo)
+        let doGuia = radicais(([guia?.titulo] + (guia?.contexto?.topicos ?? [])).compactMap { $0 }.joined(separator: " "))
+        let doCapitulo = radicaisDoCapitulo(codigo, capitulo).reduce(doGuia) { $0.union($1) }
+        let palavras = radicais(pergunta, comSinonimos: true).subtracting(nomesDeTodoLugar)
+        // "pra onde Jesus foi?" não tem palavra própria: só faz sentido sobre o que a pessoa está lendo.
+        return palavras.isEmpty || !palavras.isDisjoint(with: doCapitulo)
+    }
+
+    /// Se a palavra aparece inteira no capítulo, em qualquer das duas versões.
+    static func aparece(_ palavra: String, _ codigo: String, _ capitulo: Int) -> Bool {
+        [almeida, livre].contains { versao in
+            let textos = versao.first { $0.codigo == codigo }?.capitulos[safe: capitulo - 1] ?? []
+            return (" " + normalizar(textos.joined(separator: " ")) + " ").contains(" " + normalizar(palavra) + " ")
+        }
+    }
+
+    /// Pro Teo, quando a pergunta cita alguém de fora da leitura ("quem foi Neemias?"): o capítulo da Bíblia
+    /// que mais fala do nome, e os primeiros versículos dele ali.
+    static func ondeMaisAparece(_ nome: String, limite: Int) -> [Achado] {
+        let procurado = " " + normalizar(nome) + " "
+        guard procurado.count >= 5 else { return [] }
+        // A Almeida escreve "Rachel": se o nome não aparece na versão escolhida, procura na outra.
+        let outra: Versao = versaoAtual == .almeida ? .livre : .almeida
+        var todos = achados(em: versaoAtual, limite: 2000, umPorLivro: false) { $0.contains(procurado) }
+        if todos.isEmpty { todos = achados(em: outra, limite: 2000, umPorLivro: false) { $0.contains(procurado) } }
+        let capitulos = Dictionary(grouping: todos) { "\($0.codigo) \($0.capitulo)" }
+        guard let maior = capitulos.values.map(\.count).max(),
+              let primeiro = todos.first(where: { capitulos["\($0.codigo) \($0.capitulo)"]?.count == maior }) else { return [] }
+        return Array(todos.filter { $0.codigo == primeiro.codigo && $0.capitulo == primeiro.capitulo }.prefix(limite))
     }
 
     /// O texto vem sempre da versão escolhida, mesmo quando a frase foi achada na outra.

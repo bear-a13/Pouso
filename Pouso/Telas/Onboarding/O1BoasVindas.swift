@@ -11,7 +11,7 @@ struct O1BoasVindas: View {
                 .movimento(.flutuando, largura: 290)
                 .frame(maxWidth: .infinity, minHeight: 420, alignment: .bottom)
                 .overlay(alignment: .topTrailing) {
-                    Text("oi! eu sou o Teo")
+                    Text("oi! eu sou o Teo\u{202F}")
                         .font(.teoManuscrito(28))
                         .foregroundStyle(.texto)
                         .padding(.top, 96)

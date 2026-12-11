@@ -7,6 +7,8 @@ struct TelaDiario: View {
     @Query(sort: \RegistroDoDia.data) private var registros: [RegistroDoDia]
     @State private var ajustes = Ajustes.shared
     @State private var compartilhando = false
+    /// Explicação da regra da sequência, uma vez só (some ao tocar "Entendi").
+    @State private var mostrarExplicacao = !AppGroup.defaults.bool(forKey: "explicacaoSequenciaVista")
     @State private var caminho: [RegistroDoDia] = []
     @State private var navegacao = Navegacao.shared
 
@@ -22,6 +24,21 @@ struct TelaDiario: View {
                 VStack(alignment: .leading, spacing: 22) {
                     cabecalho
                     numeros
+                    if mostrarExplicacao {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Os dias livres não quebram a sequência. Se um dia de leitura passar em branco, o seguinte é um recomeço, sem culpa.")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.texto)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button("Entendi") {
+                                mostrarExplicacao = false
+                                AppGroup.defaults.set(true, forKey: "explicacaoSequenciaVista")
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.acaoTextoPequeno)
+                        }
+                        .cartao()
+                    }
                     VStack(alignment: .leading, spacing: 12) {
                         RotuloSecao("Últimas semanas")
                         CalendarioDiario(registros: registros)
@@ -85,7 +102,7 @@ struct TelaDiario: View {
         let sequencia = Registros.sequencia(de: registros)
         return LinhaAdaptavel(espaco: 10) {
             CardNumero(valor: "\(sequencia)", legenda: sequencia == 1 ? "dia seguido" : "dias seguidos", cor: .hojeTexto)
-            CardNumero(valor: "\(Plano.lidos.count)", legenda: Plano.lidos.count == 1 ? "capítulo lido" : "capítulos lidos",
+            CardNumero(valor: "\(Plano.totalLidos)", legenda: Plano.totalLidos == 1 ? "capítulo lido" : "capítulos lidos",
                        cor: .iaTexto)
             CardNumero(valor: pausasCumpridas, legenda: "pausas cumpridas", cor: .acaoTexto)
         }

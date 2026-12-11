@@ -81,6 +81,8 @@ extension Font {
     // MARK: Caveat (anotações do Teo)
 
     /// "oi! eu sou o Teo", "bora!". Tamanho entre 20 e 34 conforme a tela.
+    /// A Caveat inclina a última letra pra fora da caixa do texto e ela sai cortada ("tá?" vira "tá"):
+    /// todo texto nela termina com um espaço fino, `\u{202F}`.
     static func teoManuscrito(_ tamanho: CGFloat = 24) -> Font {
         .custom(Fonte.caveat, size: tamanho, relativeTo: .title2)
     }
@@ -103,7 +105,7 @@ enum Fonte {
             Text("João 4").font(.tituloCard).foregroundStyle(.texto)
             Text("A mulher samaritana").font(.subtituloCapitulo).foregroundStyle(.texto)
             Text("“Quem beber da água que eu lhe der nunca terá sede.”").font(.citacao).foregroundStyle(.texto2)
-            Text("oi! eu sou o Teo").font(.teoManuscrito(30)).foregroundStyle(.iaTexto)
+            Text("oi! eu sou o Teo\u{202F}").font(.teoManuscrito(30)).foregroundStyle(.iaTexto)
             Text("Pare, pouse e leia.").font(.tituloOnboarding).foregroundStyle(.texto)
             Text("Ler agora · 5 min").font(.botao).foregroundStyle(.acaoTexto)
             HStack {

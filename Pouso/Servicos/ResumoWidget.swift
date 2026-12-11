@@ -27,6 +27,9 @@ enum ResumoWidget {
             ? "amanhã"
             : diasDaSemana[calendario.component(.weekday, from: diaSeguinte) - 1]
 
+        let versiculo = VersiculoDoDia.doDia(hoje, recomecando: recomeco)
+        let proximoVersiculo = VersiculoDoDia.doDia(diaSeguinte, recomecando: false)
+
         let selecao = Pausa.selecao
         let resumo = ResumoDoDia(
             dia: hoje,
@@ -48,7 +51,16 @@ enum ResumoWidget {
             recomeco: recomeco,
             hora: ajustes.hora,
             minuto: ajustes.minuto,
-            diasAtivos: ajustes.dias.sorted()
+            diasAtivos: ajustes.dias.sorted(),
+            capitulo: capitulos[0],
+            proximoCapitulo: seguinte[0],
+            totalCapitulos: Plano.totalCapitulos,
+            recorde: Registros.recorde(de: registros, ate: agora),
+            voltaQuando: quando,
+            versiculo: versiculo?.texto,
+            versiculoReferencia: versiculo?.referencia,
+            proximoVersiculo: proximoVersiculo?.texto,
+            proximaReferencia: proximoVersiculo?.referencia
         )
         resumo.salvar()
         WidgetCenter.shared.reloadAllTimelines()

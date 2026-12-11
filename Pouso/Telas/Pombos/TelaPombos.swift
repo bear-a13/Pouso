@@ -4,6 +4,8 @@ import SwiftUI
 // então a linha do Teo mostra a fala dele de hoje (a mesma do Hoje).
 struct TelaPombos: View {
     @State private var caminho: [Abertura] = []
+    /// Ressalva de uma vez por sessão: o Teo é IA e pode errar.
+    @State private var mostrarRessalva = true
 
     /// O que abre a conversa: o botão (sem pergunta) ou uma sugestão (já enviada).
     struct Abertura: Hashable {
@@ -36,6 +38,19 @@ struct TelaPombos: View {
                             tituloPombos
                             SeloIA()
                         }
+                    }
+
+                    if mostrarRessalva {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("O Teo é uma IA e pode errar. Dúvida maior? Fala com a sua liderança.")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.texto2)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button("Entendi") { mostrarRessalva = false }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.iaTextoPequeno)
+                        }
+                        .cartao()
                     }
 
                     VStack(spacing: 16) {

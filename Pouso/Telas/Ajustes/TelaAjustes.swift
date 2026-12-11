@@ -9,6 +9,9 @@ struct TelaAjustes: View {
     @State private var sobreOTeo = false
     @State private var selecao = Pausa.selecao
     @State private var permitirUmTempo = Pausa.permitirUmTempo
+    @State private var semNotificacao = Pausa.semNotificacao
+    @State private var tempoDeUsoOK = AuthorizationCenter.shared.authorizationStatus == .approved
+    @Environment(\.scenePhase) private var fase
 
     private var totalApps: Int { selecao.applicationTokens.count + selecao.categoryTokens.count }
 
@@ -38,16 +41,19 @@ struct TelaAjustes: View {
         .toolbarVisibility(.visible, for: .navigationBar)
         .toolbarVisibility(.hidden, for: .tabBar)
         .sheet(isPresented: $editarHorario, onDismiss: reagendar) { FolhaHorario() }
-        .sheet(isPresented: $sobreOTeo, onDismiss: atualizarAjustesDaTela) { FolhaSobreOTeo() }
+        .sheet(isPresented: $sobreOTeo) { FolhaSobreOTeo() }
         .familyActivityPicker(isPresented: $escolherApps, selection: $selecao)
         .onChange(of: selecao) {
             Pausa.selecao = selecao
             Pausa.atualizarSeAtiva()
         }
         .onChange(of: permitirUmTempo) { Pausa.permitirUmTempo = permitirUmTempo }
-        .onChange(of: ajustes.lembreteAntes) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.lembreteAntes) { ligouLembreteAntes() }
         .onChange(of: ajustes.capitulosPorDia) { Notificacoes.reagendar() }
-        .onChange(of: ajustes.versiculoDoDia) { Notificacoes.reagendar() }
+        .onChange(of: ajustes.versiculoDoDia) { ligouVersiculo() }
+        .onAppear(perform: checarPermissoes)
+        .onChange(of: fase) { if fase == .active { checarPermissoes() } }
+        .onReceive(AuthorizationCenter.shared.$authorizationStatus) { tempoDeUsoOK = $0 == .approved }
     }
 
     // MARK: - Partes
@@ -107,6 +113,43 @@ struct TelaAjustes: View {
             linha("Versículo do dia") {
                 Toggle("Versículo do dia", isOn: $ajustes.versiculoDoDia).labelsHidden()
             }
+            divisoria
+            Button {
+                Task {
+                    await Notificacoes.abrirAjustes()
+                    semNotificacao = await Notificacoes.conferirPermissao()
+                }
+            } label: {
+                linha("Notificações") {
+                    HStack(spacing: 6) {
+                        Text(semNotificacao ? "Desligadas" : "Ligadas")
+                            .font(.callout)
+                            .foregroundStyle(.texto2)
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.texto2)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Notificações, \(semNotificacao ? "desligadas" : "ligadas"). Abre os Ajustes do iPhone.")
+            divisoria
+            Button { Task { await TempoDeUso.pedir() } } label: {
+                linha("Tempo de Uso") {
+                    HStack(spacing: 6) {
+                        Text(tempoDeUsoOK ? "Autorizado" : "Não autorizado")
+                            .font(.callout)
+                            .foregroundStyle(.texto2)
+                        if !tempoDeUsoOK {
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(.texto2)
+                        }
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            // Autorizado não tem o que fazer: sem toque e sem seta, mas sem ficar apagado.
+            .allowsHitTesting(!tempoDeUsoOK)
+            .accessibilityLabel(tempoDeUsoOK ? "Tempo de Uso, autorizado." : "Tempo de Uso, não autorizado. Toca pra permitir.")
         }
         .tint(.freaks)
         .padding(.horizontal, 20)
@@ -142,7 +185,7 @@ struct TelaAjustes: View {
             HStack(spacing: 12) {
                 MiniaturaTeo(pose: .rostoCurioso, tamanho: 48, fundo: .fundo)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("sobre o Teo")
+                    Text("sobre o Teo\u{202F}")
                         .font(.teoManuscrito(22))
                         .foregroundStyle(.iaCardTexto)
                     Text("IA no seu iPhone. Cita a referência e não substitui sua liderança.")
@@ -170,15 +213,31 @@ struct TelaAjustes: View {
             .accessibilityHidden(true)
     }
 
+    /// Confere as notificações ao abrir e ao voltar dos Ajustes do iPhone. O Tempo de Uso vem pelo `onReceive`.
+    private func checarPermissoes() {
+        Task { semNotificacao = await Notificacoes.conferirPermissao() }
+    }
+
     private func reagendar() {
         try? Horario.trocar(hora: ajustes.hora, minuto: ajustes.minuto, dias: ajustes.dias)
         Notificacoes.reagendar()
     }
 
-    /// A tela de teste de desenvolvimento pode mudar os apps e o "um tempo".
-    private func atualizarAjustesDaTela() {
-        selecao = Pausa.selecao
-        permitirUmTempo = Pausa.permitirUmTempo
+    /// Quem disse "Agora não" no onboarding liga o lembrete por aqui. Sem permissão, o botão volta a desligar.
+    private func ligouLembreteAntes() {
+        guard ajustes.lembreteAntes else { return Notificacoes.reagendar() }
+        Task {
+            if await Notificacoes.pedirPermissao() { ajustes.lembreteAtivo = true } else { ajustes.lembreteAntes = false }
+            Notificacoes.reagendar()
+        }
+    }
+
+    private func ligouVersiculo() {
+        guard ajustes.versiculoDoDia else { return Notificacoes.reagendar() }
+        Task {
+            if await !Notificacoes.pedirPermissao() { ajustes.versiculoDoDia = false }
+            Notificacoes.reagendar()
+        }
     }
 }
 
@@ -212,16 +271,12 @@ private struct FolhaHorario: View {
 /// "Sobre o Teo": explicação curta do que ele é e do que não é.
 private struct FolhaSobreOTeo: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var mostrarTeste = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     MiniaturaTeo(pose: .rostoNeutro, tamanho: 64, fundo: .iaSuperficie)
-                        #if DEBUG
-                        .simultaneousGesture(LongPressGesture(minimumDuration: 10).onEnded { _ in mostrarTeste = true })
-                        #endif
                     Text("O Teo é uma IA que roda no seu iPhone, com o Apple Intelligence. O que você pergunta não sai do aparelho, e a conversa não fica guardada.")
                     Text("Ele te ajuda a entender a leitura e mostra a referência quando usa um versículo.")
                     Text("Ele pode errar. Não fala por Deus nem substitui sua igreja: pra dúvida maior, conversa com a sua liderança.")
@@ -242,7 +297,6 @@ private struct FolhaSobreOTeo: View {
             }
         }
         .presentationDetents([.medium])
-        .sheet(isPresented: $mostrarTeste) { ContentView() }
     }
 }
 
