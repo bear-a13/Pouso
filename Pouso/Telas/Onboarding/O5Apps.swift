@@ -15,9 +15,12 @@ struct O5Apps: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(total == 1 ? "1 app" : "\(total) apps")
                         .font(.tituloCard)
-                    Text("ficam em pausa até a leitura")
+                    Text("ficam em pausa até a leitura\u{202F}")
                         .font(.teoManuscrito(24))
-                    FluxoDeChips {
+                    // O iOS não conta pro app o tamanho do nome (privacidade), então o chip não se ajusta ao texto:
+                    // com largura fixa, em duas colunas, o nome aparece inteiro.
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)],
+                              alignment: .leading, spacing: 8) {
                         ForEach(Array(selecao.applicationTokens), id: \.self) { token in
                             chip { Label(token) }
                         }
@@ -71,6 +74,7 @@ struct O5Apps: View {
             .foregroundStyle(.acaoTextoPequeno)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(.sobreCor, in: .capsule)
     }
 }

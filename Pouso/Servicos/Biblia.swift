@@ -305,9 +305,14 @@ enum Biblia {
     /// Versículos que têm o termo (sem acento, sem maiúscula), na ordem da Bíblia. Pro Teo, no máximo um por livro
     /// (pra "eis-me aqui" trazer Abraão, Moisés e Samuel, e não três vezes Gênesis 22); a busca da aba Bíblia traz todos.
     /// A Almeida 1911 tem grafia antiga: a chave resolve "Abrahão", mas "Goliath" ainda não acha "Golias".
-    static func buscar(_ termo: String, limite: Int = 3, umPorLivro: Bool = true) -> [Achado] {
+    /// `inicioDePalavra`: na aba Bíblia, "atos" não acha "pratos" nem "sapatos".
+    static func buscar(_ termo: String, limite: Int = 3, umPorLivro: Bool = true,
+                       inicioDePalavra: Bool = false) -> [Achado] {
         let procurado = normalizar(termo)
         guard procurado.count >= 3 else { return [] }
+        if inicioDePalavra {
+            return achados(em: versaoAtual, limite: limite, umPorLivro: umPorLivro) { $0.contains(" " + procurado) }
+        }
         return achados(em: versaoAtual, limite: limite, umPorLivro: umPorLivro) { $0.contains(procurado) }
     }
 

@@ -17,6 +17,8 @@ struct TelaHoje: View {
     /// A Hoje é a aba da frente (de outra aba, a escolha do plano não conseguiria abrir).
     @State private var naTela = false
     @State private var mostrarProximoPlano = false
+    /// O Tempo de Uso continua autorizado? (as notificações, `semNotificacao`)
+    @State private var tempoDeUsoOK = AuthorizationCenter.shared.authorizationStatus == .approved
     @State private var semNotificacao = Pausa.semNotificacao
     @State private var mostrarTeste = false
     @State private var abrirAjustes = false
@@ -50,6 +52,8 @@ struct TelaHoje: View {
         .sheet(isPresented: $mostrarTeste, onDismiss: atualizar) { ContentView() }
         .navigationDestination(isPresented: $abrirAjustes) { TelaAjustes() }
         .onChange(of: fase) { if fase == .active { atualizar() } }
+        // A permissão chega depois que o app abre: ler uma vez só podia dar "não autorizado" e mostrar o aviso à toa.
+        .onReceive(AuthorizationCenter.shared.$authorizationStatus) { tempoDeUsoOK = $0 == .approved }
         // Confere ao abrir e ao voltar dos Ajustes do iPhone.
         .task(id: fase) { if fase == .active { semNotificacao = await Notificacoes.conferirPermissao() } }
         // O widget (E7) acompanha a Hoje.
@@ -223,6 +227,9 @@ struct TelaHoje: View {
                 }
             }
         }
+        if !tempoDeUsoOK, appsEscolhidos > 0 {
+            AvisoTempoDeUso { Task { await TempoDeUso.pedir() } }
+        }
     }
 
     private var appsEscolhidos: Int { Pausa.selecao.applicationTokens.count + Pausa.selecao.categoryTokens.count }
@@ -259,14 +266,17 @@ struct TelaHoje: View {
         let quantos = total == 1 ? "1 app" : "\(total) apps"
         switch estado {
         case .feita:
-            CardMetrica(icone: "checkmark.circle.fill", corIcone: .iconeLima, rotulo: "Apps", valor: "Liberados",
+            CardMetrica(icone: "checkmark.circle.fill", corIcone: .iconeLima, rotulo: "Apps",
+                        valor: total == 1 ? "Liberado" : "Liberados",
                         legenda: "até \(dia.proximoDiaAtivo.lowercased()), \(ajustes.horarioTexto)")
         case .umTempo(let fim):
-            CardMetrica(icone: "lock.open.fill", corIcone: .iconeLima, rotulo: "Apps", valor: "Liberados",
-                        legenda: "pausam de novo às \(fim.formatted(date: .omitted, time: .shortened))")
+            CardMetrica(icone: "lock.open.fill", corIcone: .iconeLima, rotulo: "Apps",
+                        valor: total == 1 ? "Liberado" : "Liberados",
+                        legenda: "\(total == 1 ? "pausa" : "pausam") de novo às \(fim.formatted(date: .omitted, time: .shortened))")
         case .normal, .recomeco:
             if !dia.ativoHoje {
-                CardMetrica(icone: "checkmark.circle.fill", corIcone: .iconeLima, rotulo: "Apps", valor: "Liberados",
+                CardMetrica(icone: "checkmark.circle.fill", corIcone: .iconeLima, rotulo: "Apps",
+                            valor: total == 1 ? "Liberado" : "Liberados",
                             legenda: "hoje é dia livre")
             } else if dia.antesDaPausa {
                 CardMetrica(icone: "lock.open.fill", corIcone: .acaoTexto, rotulo: "Apps", valor: quantos,

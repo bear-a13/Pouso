@@ -52,7 +52,7 @@ enum VersiculoDoDia {
 
     static let amor = [
         "ROM 8.28", "JER 29.11", "ZEP 3.17", "1JN 4.19", "JHN 3.16", "ROM 5.8", "PSA 139.14",
-        "1JN 4.18", "ISA 54.10",
+        "1JN 4.18", "JHN 15.13",
     ]
 
     static let reflexao = [
@@ -63,7 +63,7 @@ enum VersiculoDoDia {
     /// Para quem ficou dias sem ler: graça e recomeço, sem cobrança.
     static let recomeco = [
         "LAM 3.22", "LAM 3.23", "ISA 43.18", "ISA 43.19", "2CO 5.17", "1JN 1.9", "PSA 51.10",
-        "2CO 12.9", "PSA 103.12", "HEB 4.16", "PSA 145.14", "JHN 6.37", "LUK 15.20", "ROM 8.1",
+        "PSA 56.3", "PSA 103.12", "HEB 4.16", "PSA 145.14", "JHN 6.37", "LUK 15.20", "ROM 8.1",
         "PSA 34.18", "PSA 147.3", "PHP 1.6", "PRO 24.16", "PSA 145.18",
     ]
 

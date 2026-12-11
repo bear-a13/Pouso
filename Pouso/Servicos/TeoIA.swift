@@ -262,7 +262,7 @@ final class TeoIA {
         return TeoGlossario.assunto("quem era " + anterior.pergunta)
     }
 
-    /// Se o capítulo ajuda a falar do assunto. Em "quem era ele?" não: a pessoa já ouviu o capítulo e quer saber quem é.
+    // Se o capítulo ajuda a falar do assunto. Em "quem era ele?" não: a pessoa já ouviu o capítulo e quer saber quem é.
     private func naLeitura(_ termo: TeoGlossario.Termo, _ pergunta: String) -> Bool {
         guard TeoGlossario.assunto(pergunta) != nil else { return false }
         let topicos = Biblia.guia(livro, capitulo)?.contexto?.topicos ?? []

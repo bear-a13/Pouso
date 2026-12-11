@@ -37,6 +37,21 @@ nonisolated struct ResumoDoDia: Codable {
     /// Dias de leitura: 1 = domingo … 7 = sábado.
     var diasAtivos: [Int]
 
+    // Opcionais: um resumo gravado antes deles ainda abre.
+    /// O primeiro capítulo de hoje e do próximo dia, e quantos o livro tem (a barra "faltam 17").
+    var capitulo: Int?
+    var proximoCapitulo: Int?
+    var totalCapitulos: Int?
+    /// A maior sequência que a pessoa já fez.
+    var recorde: Int?
+    /// "amanhã" ou o próximo dia de leitura ("segunda").
+    var voltaQuando: String?
+    /// O versículo do dia e o do próximo dia, já na versão escolhida.
+    var versiculo: String?
+    var versiculoReferencia: String?
+    var proximoVersiculo: String?
+    var proximaReferencia: String?
+
     private static let chave = "resumoDoDia"
 
     static var salvo: ResumoDoDia? {
@@ -63,6 +78,11 @@ nonisolated struct ResumoDoDia: Codable {
             novo.leitura = proximaLeitura
             novo.titulo = proximoTitulo
             novo.minutos = proximosMinutos
+            novo.capitulo = proximoCapitulo
+        }
+        if let proximoVersiculo, let proximaReferencia {
+            novo.versiculo = proximoVersiculo
+            novo.versiculoReferencia = proximaReferencia
         }
         // Sem leitura num dia ativo, a sequência acaba (igual à conta do app).
         let ficouSem = !feita && ativoHoje

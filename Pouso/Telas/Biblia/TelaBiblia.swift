@@ -136,9 +136,18 @@ struct TelaBiblia: View {
     }
 
     private var resultados: some View {
-        let achados = Biblia.buscar(termo, limite: 50, umPorLivro: false)
+        let achados = Biblia.buscar(termo, limite: 50, umPorLivro: false, inicioDePalavra: true)
+        // Quem digita "atos" ou "joão" quase sempre quer o livro: ele vem antes dos versículos.
+        let procurado = Biblia.dobrar(termo.trimmingCharacters(in: .whitespaces))
+        let livrosAchados = procurado.count < 3 ? [] : Biblia.livros.filter { Biblia.dobrar($0.nome).hasPrefix(procurado) }
         return LazyVStack(alignment: .leading, spacing: 10) {
-            if achados.isEmpty {
+            ForEach(livrosAchados) { livro in
+                NavigationLink(value: livro.codigo) {
+                    CardLivro(nome: livro.nome, planoAtual: livro.codigo == Plano.livro)
+                }
+                .buttonStyle(.plain)
+            }
+            if achados.isEmpty && livrosAchados.isEmpty {
                 Text("Nada encontrado pra “\(termo)”.")
                     .font(.callout)
                     .foregroundStyle(.texto2)

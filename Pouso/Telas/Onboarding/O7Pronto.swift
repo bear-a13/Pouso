@@ -15,7 +15,7 @@ struct O7Pronto: View {
             .frame(width: 340, height: 326)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .topLeading) {
-                Text("bora!")
+                Text("bora!\u{202F}")
                     .font(.teoManuscrito(34))
                     .foregroundStyle(.hojeTexto)
                     .padding(.top, 32)

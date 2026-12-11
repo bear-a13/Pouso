@@ -12,7 +12,7 @@ struct TeoFala: View {
 
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Teo")
+                    Text("Teo\u{202F}")
                         .font(.teoNome)
                         .foregroundStyle(.hope8)
                     Text(texto)

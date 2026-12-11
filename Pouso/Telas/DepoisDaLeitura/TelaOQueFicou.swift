@@ -22,6 +22,18 @@ struct TelaOQueFicou: View {
     @FocusState private var escrevendo: Bool
 
     private var nomeLivro: String { Biblia.livro(registro.livro)?.nome ?? "" }
+
+    /// Um exemplo do que escrever, pra não travar na página em branco.
+    /// Gira pelo capítulo lido, pra variar de dia pra dia.
+    private var exemploSugerido: String {
+        // Nos Salmos Jesus não aparece.
+        let exemplos = [
+            "um versículo que te chamou atenção",
+            registro.livro == "PSA" ? nil : "o que Jesus fez neste capítulo",
+            "uma palavra pra levar pro seu dia",
+        ].compactMap { $0 }
+        return exemplos[abs(registro.capitulo) % exemplos.count]
+    }
     private var temAlgo: Bool { !frase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || foto != nil }
 
     var body: some View {
@@ -36,6 +48,11 @@ struct TelaOQueFicou: View {
                         .font(.corpo)
                         .foregroundStyle(.texto2)
                 }
+
+                Text("ex.: \(exemploSugerido)")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.texto2)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 campoDeTexto
                 areaDaFoto

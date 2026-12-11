@@ -10,9 +10,9 @@ struct O6Lembrete: View {
             TituloOnboarding(titulo: "Eu te aviso na hora")
 
             VStack(alignment: .leading, spacing: 14) {
-                Text("\(ajustes.diasTexto) às \(ajustes.horarioTexto)")
+                Text("\(ajustes.diasTexto) às \(ajustes.horarioTexto)\u{202F}")
                     .font(.teoManuscrito(26))
-                    .foregroundStyle(.hojeTexto)
+                    .foregroundStyle(.atos2)
 
                 // Prévia da notificação.
                 HStack(spacing: 12) {
@@ -24,7 +24,7 @@ struct O6Lembrete: View {
                             Spacer(minLength: 0)
                             Text("agora").font(.footnote).foregroundStyle(.texto2)
                         }
-                        Text("João 1 te espera. São só 5 minutos.")
+                        Text("João 1 te espera. \(tempoDeJoao1)")
                             .font(.subheadline)
                     }
                     .foregroundStyle(.texto)
@@ -54,6 +54,12 @@ struct O6Lembrete: View {
             Button("Ativar lembrete", action: ativar)
                 .buttonStyle(.principal)
         }
+    }
+
+    /// O tempo que a prévia anuncia é o mesmo da notificação de verdade.
+    private var tempoDeJoao1: String {
+        let minutos = Plano.minutos([1], livro: "JHN")
+        return minutos == 1 ? "É só 1 minuto." : "São só \(minutos) minutos."
     }
 
     /// Sem lembrete, mas com a permissão: os botões da tela de bloqueio chegam por notificação.

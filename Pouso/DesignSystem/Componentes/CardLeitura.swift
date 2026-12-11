@@ -42,7 +42,7 @@ struct CardLeitura: View {
             switch estado {
             case .feita(let frase, let amanha):
                 if let frase {
-                    Text("o que ficou pra você").font(.teoNome)
+                    Text("o que ficou pra você\u{202F}").font(.teoNome)
                     Text("“\(frase)”").font(.citacao)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {

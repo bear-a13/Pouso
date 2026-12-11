@@ -76,7 +76,7 @@ struct EditorDeHorario: View {
                         if dia < 7 { Spacer(minLength: 0) }
                     }
                 }
-                Text("Escolha os seus dias")
+                Text("Escolha os seus dias\u{202F}")
                     .font(.teoManuscrito(22))
                     .foregroundStyle(.texto2)
             }

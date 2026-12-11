@@ -9,6 +9,9 @@ struct TelaAjustes: View {
     @State private var sobreOTeo = false
     @State private var selecao = Pausa.selecao
     @State private var permitirUmTempo = Pausa.permitirUmTempo
+    @State private var semNotificacao = Pausa.semNotificacao
+    @State private var tempoDeUsoOK = AuthorizationCenter.shared.authorizationStatus == .approved
+    @Environment(\.scenePhase) private var fase
 
     private var totalApps: Int { selecao.applicationTokens.count + selecao.categoryTokens.count }
 
@@ -48,6 +51,9 @@ struct TelaAjustes: View {
         .onChange(of: ajustes.lembreteAntes) { ligouLembreteAntes() }
         .onChange(of: ajustes.capitulosPorDia) { Notificacoes.reagendar() }
         .onChange(of: ajustes.versiculoDoDia) { ligouVersiculo() }
+        .onAppear(perform: checarPermissoes)
+        .onChange(of: fase) { if fase == .active { checarPermissoes() } }
+        .onReceive(AuthorizationCenter.shared.$authorizationStatus) { tempoDeUsoOK = $0 == .approved }
     }
 
     // MARK: - Partes
@@ -107,6 +113,43 @@ struct TelaAjustes: View {
             linha("Versículo do dia") {
                 Toggle("Versículo do dia", isOn: $ajustes.versiculoDoDia).labelsHidden()
             }
+            divisoria
+            Button {
+                Task {
+                    await Notificacoes.abrirAjustes()
+                    semNotificacao = await Notificacoes.conferirPermissao()
+                }
+            } label: {
+                linha("Notificações") {
+                    HStack(spacing: 6) {
+                        Text(semNotificacao ? "Desligadas" : "Ligadas")
+                            .font(.callout)
+                            .foregroundStyle(.texto2)
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.texto2)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Notificações, \(semNotificacao ? "desligadas" : "ligadas"). Abre os Ajustes do iPhone.")
+            divisoria
+            Button { Task { await TempoDeUso.pedir() } } label: {
+                linha("Tempo de Uso") {
+                    HStack(spacing: 6) {
+                        Text(tempoDeUsoOK ? "Autorizado" : "Não autorizado")
+                            .font(.callout)
+                            .foregroundStyle(.texto2)
+                        if !tempoDeUsoOK {
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(.texto2)
+                        }
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            // Autorizado não tem o que fazer: sem toque e sem seta, mas sem ficar apagado.
+            .allowsHitTesting(!tempoDeUsoOK)
+            .accessibilityLabel(tempoDeUsoOK ? "Tempo de Uso, autorizado." : "Tempo de Uso, não autorizado. Toca pra permitir.")
         }
         .tint(.freaks)
         .padding(.horizontal, 20)
@@ -142,7 +185,7 @@ struct TelaAjustes: View {
             HStack(spacing: 12) {
                 MiniaturaTeo(pose: .rostoCurioso, tamanho: 48, fundo: .fundo)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("sobre o Teo")
+                    Text("sobre o Teo\u{202F}")
                         .font(.teoManuscrito(22))
                         .foregroundStyle(.iaCardTexto)
                     Text("IA no seu iPhone. Cita a referência e não substitui sua liderança.")
@@ -168,6 +211,11 @@ struct TelaAjustes: View {
             .frame(width: 40, height: 40)
             .background(fundo, in: .circle)
             .accessibilityHidden(true)
+    }
+
+    /// Confere as notificações ao abrir e ao voltar dos Ajustes do iPhone. O Tempo de Uso vem pelo `onReceive`.
+    private func checarPermissoes() {
+        Task { semNotificacao = await Notificacoes.conferirPermissao() }
     }
 
     private func reagendar() {

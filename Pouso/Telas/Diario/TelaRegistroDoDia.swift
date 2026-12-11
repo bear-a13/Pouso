@@ -40,7 +40,7 @@ struct TelaRegistroDoDia: View {
                         RotuloSecao("O que ficou")
                         VStack(alignment: .leading, spacing: 4) {
                             if let frase {
-                                Text("você escreveu").font(.teoManuscrito(20)).foregroundStyle(.texto2)
+                                Text("você escreveu\u{202F}").font(.teoManuscrito(20)).foregroundStyle(.texto2)
                                 Text("“\(frase)”")
                                     .font(.saudacao)
                                     .foregroundStyle(.texto)

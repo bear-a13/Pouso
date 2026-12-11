@@ -48,6 +48,29 @@ enum Registros {
         return total
     }
 
+    /// A maior sequência já feita, com a mesma regra: dia ativo sem leitura quebra, hoje ainda não.
+    static func recorde(de registros: [RegistroDoDia], ate agora: Date = .now) -> Int {
+        guard let primeiro = registros.first?.data else { return 0 }
+        let feitos = Set(registros.filter { $0.status == .feito }.map(\.data))
+        let calendario = Calendar.current
+        let ativos = Ajustes.shared.dias
+        let hoje = calendario.startOfDay(for: agora)
+        var dia = calendario.startOfDay(for: primeiro)
+        var atual = 0
+        var maior = 0
+        while dia <= hoje {
+            if feitos.contains(dia) {
+                atual += 1
+                maior = max(maior, atual)
+            } else if ativos.contains(calendario.component(.weekday, from: dia)), dia != hoje {
+                atual = 0
+            }
+            guard let seguinte = calendario.date(byAdding: .day, value: 1, to: dia) else { break }
+            dia = seguinte
+        }
+        return maior
+    }
+
     // MARK: Versículos marcados
 
     /// Os versículos marcados de um capítulo, em ordem.
